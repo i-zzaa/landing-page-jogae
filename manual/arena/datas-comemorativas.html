@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Datas comemorativas na agenda · Manual do Desafiaê</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.28.0/dist/umd/lucide.min.js"></script>
+<style>
+  /* CSS só desta página, com as variáveis do kit (peças copiadas de arena/agenda.html, arena/torneio.html, arena/painel.html e plataforma/painel-interno.html) */
+  .topo, .intro, .trilho-fluxo { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  .k-partida { --kb: var(--primary); --kf: var(--primary-soft); }
+  .k-torneio { --kb: var(--info); --kf: var(--info-soft); }
+  .k-evento { --kb: var(--success); --kf: var(--success-soft); }
+  .k-desafio { --kb: var(--warning); --kf: var(--warning-soft); }
+  .k-aula { --kb: var(--accent); --kf: var(--accent-soft); }
+  .k-reserva { --kb: var(--neutral); --kf: var(--neutral-soft); }
+  .k-treino { --kb: var(--success); --kf: var(--success-soft); }
+  /* novo: data comemorativa (proposta) — tracejado pra não parecer compromisso marcado */
+  .k-data { --kb: var(--primary-dark); --kf: var(--primary-wash); }
+
+  .btn.claro { font-weight: 500; }
+  .btn.terciario { background: transparent; color: var(--primary); height: auto; padding: 8px 0; font-weight: 500; }
+  .btn.contorno { background: var(--surface); color: var(--text); border: 1px solid var(--border); font-weight: 500; }
+  .scr-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+  .scr-hdr svg { width: 24px; height: 24px; }
+  .scr-hdr .t3 { flex: 1; text-align: center; }
+
+  /* calendário do aparelho (calendar.tsx) */
+  .mes-cab { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
+  .mes-cab .seta-mes { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; }
+  .mes-cab svg { width: 20px; height: 20px; }
+  .grade-mes-app { display: grid; grid-template-columns: repeat(7, 40px); }
+  .grade-mes-app span { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font: 500 14px/20px var(--font); border-radius: 999px; position: relative; }
+  .grade-mes-app.letras span { font: 400 12px/16px var(--font); color: var(--text-muted); }
+  .grade-mes-app .sel { background: var(--primary); color: var(--text-inverse); }
+  .grade-mes-app .pt::after { content: ""; position: absolute; bottom: 4px; left: calc(50% - 2px); width: 4px; height: 4px; border-radius: 2px; background: var(--primary); }
+  .grade-mes-app .sel.pt::after { background: var(--text-inverse); }
+  /* novo: anel tracejado no dia da data comemorativa */
+  .grade-mes-app .dc { box-shadow: inset 0 0 0 1.5px var(--primary-tint); }
+  .grade-mes-app .dc::before { content: ""; position: absolute; top: 2px; right: 3px; width: 8px; height: 8px; border-radius: 4px; background: var(--accent); border: 1.5px solid var(--background); }
+  .grade-mes-app .sel.dc { box-shadow: none; }
+  .grade-mes-app .sel.dc::before { border-color: var(--primary); }
+  .leg-app { display: flex; gap: 12px; align-items: center; }
+  .leg-app span { display: inline-flex; align-items: center; gap: 6px; font: 400 12px/16px var(--font); color: var(--text-muted); }
+  .leg-app i.p { width: 6px; height: 6px; border-radius: 3px; background: var(--primary); display: block; }
+  .leg-app i.d { width: 8px; height: 8px; border-radius: 4px; background: var(--accent); display: block; }
+  .entrada { display: flex; position: relative; }
+  .entrada .capa { width: 25%; flex: none; display: flex; align-items: center; justify-content: center; background: var(--kf); color: var(--kb); border-radius: 12px 0 0 12px; }
+  .entrada .capa svg { width: 24px; height: 24px; }
+  .entrada .txt { padding: 16px; display: grid; gap: 2px; min-width: 0; flex: 1; }
+  .entrada .meta { display: flex; align-items: center; gap: 8px; }
+  .entrada .meta .cap { flex: 1; }
+  .entrada.tracejada { border: 1.5px dashed var(--primary-tint); box-shadow: none; }
+  .entrada .chev { width: 20px; height: 20px; color: var(--text-muted); align-self: center; margin-right: 12px; flex: none; }
+  .pilula-jog { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--surface-alt); }
+  .pilula-jog svg { width: 12px; height: 12px; color: var(--text-muted); }
+
+  /* folha da data (Modal com View própria, como as folhas da agenda) */
+  .sheet.app { background: var(--background); padding: 20px 20px 34px; gap: 16px; }
+  .sheet.app::before { display: none; }
+  .sheet-cab { display: flex; align-items: flex-start; gap: 12px; }
+  .sheet-cab .grow { display: grid; gap: 2px; }
+  .sheet-cab > svg { width: 24px; height: 24px; flex: none; }
+  .ico-circ { width: 48px; height: 48px; border-radius: 999px; background: var(--primary-wash); color: var(--primary-dark); display: flex; align-items: center; justify-content: center; flex: none; }
+  .ico-circ svg { width: 20px; height: 20px; }
+  .ideia { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); }
+  .ideia svg { width: 16px; height: 16px; color: var(--warning); flex: none; margin-top: 2px; }
+  .faltam { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-dark); font: 500 12px/16px var(--font); align-self: flex-start; }
+  .faltam svg { width: 12px; height: 12px; }
+
+  /* assistente do torneio (arena/torneio.html) */
+  .screen-body.lista { padding: 0; gap: 0; }
+  .app-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 20px; min-height: 48px; }
+  .app-hdr .lado { min-width: 24px; display: flex; gap: 12px; align-items: center; justify-content: flex-end; }
+  .app-hdr .lado:first-child { justify-content: flex-start; }
+  .app-hdr .lado svg { width: 24px; height: 24px; }
+  .app-hdr .lado .passo-conta { font: 500 14px/20px var(--font); color: var(--text-muted); white-space: nowrap; }
+  .app-hdr .titulo { flex: 1; text-align: center; font: 600 18px/26px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .corpo { padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .rodape { flex: none; padding: 12px 20px 34px; display: flex; flex-direction: column; gap: 8px; background: var(--background); }
+  .segapp { display: flex; background: var(--surface-alt); border-radius: 8px; padding: 4px; gap: 4px; }
+  .segapp span { flex: 1; text-align: center; padding: 8px 4px; border-radius: 6px; font: 500 14px/20px var(--font); color: var(--text-muted); }
+  .segapp span.on { background: var(--primary); color: var(--text-inverse); }
+  .campo-rot { font: 500 14px/20px var(--font); color: var(--text-muted); }
+  /* ChoiceCards (components/ChoiceCards.tsx): cartões lado a lado, no lugar do seletor cinza */
+  .escolhas { display: flex; gap: 8px; }
+  .escolha { flex: 1; min-height: 76px; display: grid; gap: 4px; align-content: start; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .escolha.on { border-color: var(--primary); background: var(--primary-wash); }
+  .escolha .topo-e { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  .escolha .tit { display: flex; align-items: center; gap: 4px; font: 500 14px/20px var(--font); }
+  .escolha .tit svg { width: 16px; height: 16px; color: var(--primary); }
+  .radio-e { width: 20px; height: 20px; border-radius: 10px; border: 2px solid var(--text-muted); display: flex; align-items: center; justify-content: center; flex: none; }
+  .escolha.on .radio-e { border-color: var(--primary); }
+  .escolha.on .radio-e::after { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--primary); }
+  /* SelectableRow: "Quem entra" do desafio de missões */
+  .linha-sel { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .linha-sel.on { border-color: var(--primary); background: var(--primary-wash); }
+  .linha-sel .grow { display: grid; gap: 2px; }
+  .linha-sel.on .radio-e { border-color: var(--primary); }
+  .linha-sel.on .radio-e::after { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--primary); }
+  .input .val { color: var(--text); }
+  .preenchido { box-shadow: 0 0 0 3px var(--primary-tint); }
+  .veio-de { display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--primary-wash); }
+  .veio-de svg { width: 16px; height: 16px; color: var(--primary-dark); flex: none; }
+
+  /* notificações (arena/painel.html) */
+  .notif { display: flex; align-items: flex-start; gap: 12px; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-card); }
+  .notif .txt { flex: 1; display: grid; gap: 2px; }
+  .notif > svg { width: 20px; height: 20px; color: var(--text-muted); flex: none; }
+  .notif.novo { box-shadow: 0 0 0 3px var(--primary-tint); }
+  .push { position: absolute; left: 10px; right: 10px; top: 52px; z-index: 9; display: flex; gap: 10px; padding: 12px; border-radius: 18px; background: rgba(245,245,245,.96); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
+  .push img { width: 36px; height: 36px; border-radius: 9px; background: var(--secondary); padding: 6px; flex: none; }
+  .push .txt { flex: 1; display: grid; gap: 1px; min-width: 0; }
+  .push .cab { display: flex; justify-content: space-between; }
+
+  .toast-app { position: absolute; left: 20px; right: 20px; bottom: 108px; z-index: 6; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--secondary); color: var(--text-inverse); }
+  .toast-app svg { width: 18px; height: 18px; flex: none; }
+  .toast-app .acao-t { margin-left: auto; color: var(--primary); font: 500 14px/20px var(--font); }
+
+  /* painel web da agenda (calendar.web.tsx) */
+  .shell { min-width: 0; }
+  .wcab { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .wcab .textos { display: grid; gap: 4px; }
+  .wcab .acoes { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+  .sino { padding: 4px; position: relative; display: flex; }
+  .sino svg { width: 24px; height: 24px; }
+  .legenda { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .legenda span { display: inline-flex; align-items: center; gap: 4px; font: 400 12px/16px var(--font); color: var(--text-muted); }
+  .legenda i { width: 10px; height: 10px; border-radius: 3px; border: 1px solid var(--kb); background: var(--kf); display: block; }
+  .legenda .k-data i { border-style: dashed; }
+  .wseg { display: inline-flex; background: var(--neutral-soft); border-radius: 12px; padding: 4px; }
+  .wseg span { height: 30px; display: inline-flex; align-items: center; gap: 4px; padding: 0 12px; border-radius: 8px; font: 500 14px/20px var(--font); color: var(--text-muted); }
+  .wseg span.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow-card); }
+  .wcorpo { display: flex; gap: 24px; align-items: flex-start; min-height: 0; }
+  .wlinha { display: flex; gap: 12px; align-items: stretch; }
+  .wlinha .h { width: 54px; padding-top: 16px; font: 500 14px/20px var(--font); color: var(--text-muted); flex: none; }
+  .wcart { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 12px; background: var(--kf); border-left: 3px solid var(--kb); }
+  .wcart.ativo { border: 1px solid var(--kb); border-left-width: 3px; }
+  .wcart.tracejada { border: 1.5px dashed var(--primary-tint); }
+  .wcart .ic-b { width: 34px; height: 34px; border-radius: 999px; background: var(--surface); display: flex; align-items: center; justify-content: center; color: var(--kb); flex: none; }
+  .wcart .ic-b svg { width: 20px; height: 20px; }
+  .wcart .grow { display: grid; gap: 2px; }
+  .wpainel { flex: none; display: grid; gap: 12px; align-self: flex-start; }
+  .wpainel .ptopo { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .wpainel .ptopo > svg { width: 20px; height: 20px; color: var(--text-muted); flex: none; }
+  .tipo { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; background: var(--kf); color: var(--kb); font: 500 12px/16px var(--font); }
+  .tipo svg { width: 16px; height: 16px; }
+  .plinha { display: flex; align-items: center; gap: 8px; }
+  .plinha svg { width: 16px; height: 16px; color: var(--text-muted); flex: none; }
+  .acoes-p { display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .cal560 { width: 560px; flex: none; display: grid; gap: 24px; align-self: flex-start; }
+  .mnav { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; }
+  .mnav span.b { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; justify-content: center; }
+  .mnav svg { width: 20px; height: 20px; }
+  .gm { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .gm.letras span { text-align: center; font: 400 12px/16px var(--font); color: var(--text-muted); padding-bottom: 8px; }
+  .gm .d { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 12px; font: 500 14px/20px var(--font); position: relative; }
+  .gm .d.sel { background: var(--primary); color: var(--text-inverse); }
+  .gm .d.dc { box-shadow: inset 0 0 0 1.5px var(--primary-tint); }
+  .gm .d.dc::before { content: ""; position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 4px; background: var(--accent); }
+  .gm .d.sel.dc { box-shadow: none; }
+  .gm .pts { display: flex; gap: 3px; height: 5px; }
+  .gm .pts i { width: 5px; height: 5px; border-radius: 999px; background: var(--primary); display: block; }
+  .gm .d.sel .pts i { background: var(--text-inverse); }
+  .proximas { display: grid; gap: 0; }
+  .proximas .pl { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+  .proximas .pl:first-of-type { border-top: 0; }
+  .proximas .dia { width: 44px; text-align: center; display: grid; flex: none; }
+
+  /* painel interno (plataforma/painel-interno.html) */
+  .pi { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--background); position: relative; }
+  .pi.rel { overflow: hidden; }
+  .pi-barra { background: var(--secondary); padding: 0 32px; flex: none; }
+  .pi-linha { display: flex; align-items: center; gap: 32px; min-height: 56px; }
+  .pi-marca { display: flex; align-items: center; gap: 8px; flex: none; }
+  .pi-marca img { width: 32px; height: 32px; object-fit: contain; }
+  .pi-marca b { font: 500 16px/24px var(--font); color: var(--text-inverse); }
+  .pi-selo { padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.14); color: var(--text-inverse); font: 400 12px/16px var(--font); }
+  .pi-abas { display: flex; gap: 24px; align-self: stretch; align-items: flex-end; flex: 1; min-width: 0; overflow: hidden; }
+  .pi-tab { padding: 12px 0; border-bottom: 2px solid transparent; font: 400 14px/20px var(--font); color: var(--text-inverse-muted); white-space: nowrap; }
+  .pi-tab.on { border-bottom-color: var(--primary); color: var(--primary); font-weight: 500; }
+  .pi-mail { font: 400 12px/16px var(--font); color: var(--text-inverse-muted); white-space: nowrap; }
+  .pi-sair { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); color: var(--text-inverse); font: 400 14px/20px var(--font); flex: none; }
+  .pi-sair svg { width: 16px; height: 16px; }
+  .pi-pg { padding: 32px; display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 1504px; margin: 0 auto; min-height: 0; }
+  .pi-pg > * { flex: none; }
+  .pi-cab { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }
+  .tb { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .hr { display: flex; gap: 12px; padding: 12px 16px; font: 500 12px/16px var(--font); color: var(--text-muted); }
+  .r { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--border); }
+  .r.off > *:not(.acao) { opacity: .5; }
+  .cl { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .cl b { font: 500 14px/20px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cl span { font: 400 12px/16px var(--font); color: var(--text-muted); }
+  .acao { display: flex; justify-content: flex-end; }
+  .t-dc > :nth-child(1) { flex: 1; min-width: 0; } .t-dc > :nth-child(2) { width: 230px; } .t-dc > :nth-child(3) { width: 130px; }
+  .t-dc > :nth-child(4) { width: 190px; } .t-dc > :nth-child(5) { width: 110px; } .t-dc > :nth-child(6) { width: 90px; } .t-dc > :nth-child(7) { width: 90px; }
+  .pill { display: inline-flex; align-self: flex-start; padding: 2px 8px; border-radius: 999px; font: 500 12px/16px var(--font); white-space: nowrap; }
+  .pill.livre { background: var(--success-soft); color: var(--success); font-weight: 400; }
+  .pill.usado { background: var(--neutral-soft); color: var(--text); font-weight: 400; }
+  .pill.info { background: var(--info-soft); color: var(--info); }
+  .pill.neutro { background: var(--neutral-soft); color: var(--text); }
+  .tbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .busca { width: 320px; max-width: 100%; }
+  .bt { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 16px; border-radius: 999px; font: 500 14px/20px var(--font); white-space: nowrap; }
+  .bt svg { width: 16px; height: 16px; }
+  .bt.esc { background: var(--secondary); color: var(--text-inverse); }
+  .bt.fant { background: var(--surface); border: 1px solid var(--border); }
+  .bt.cont-claro { background: var(--surface); border: 1px solid var(--border); padding: 0 12px; }
+  .veu { position: absolute; inset: 0; background: var(--overlay); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 5; }
+  .dlg { width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 20px; background: var(--background); }
+  .dlg .input { height: 48px; font-size: 15px; }
+  .dlg .input.area { height: auto; min-height: 64px; }
+  .dlg .input svg { margin-left: auto; }
+  .bts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .lin3 { display: grid; grid-template-columns: 1fr 1.3fr 1.3fr; gap: 8px; }
+  .lin2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .previa { display: flex; align-items: center; gap: 8px; font: 400 12px/16px var(--font); color: var(--text-muted); }
+  .previa svg { width: 14px; height: 14px; }
+
+  .acordeao-r { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .acordeao-r.aberto { display: grid; gap: 12px; }
+  .acordeao-r svg { width: 20px; height: 20px; }
+  .acordeao-r .row svg { color: var(--primary); }
+  .regras-ac { margin: 0; padding-left: 16px; display: grid; gap: 8px; font: 400 13px/19px var(--font); color: var(--text-muted); }
+  .bloco-dec { max-width: 1180px; margin: 0 auto 64px; padding: 0 24px; }
+  .bloco-dec .card { display: grid; gap: 12px; } .bloco-dec ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 21px; } .bloco-dec em { font-style: normal; color: #777; }
+  .proposta { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-dark); font: 600 11px/16px var(--font); letter-spacing: .04em; text-transform: uppercase; margin-left: 6px; vertical-align: 2px; }
+  @media (max-width: 600px) { .intro h1 { font-size: 26px; line-height: 34px; } }
+</style>
+</head>
+<body>
+
+<header id="proto" data-lado="arena" data-fluxo="datas-comemorativas"></header>
+
+<section class="intro">
+  <div class="lado"></div>
+  <h1>Datas comemorativas na agenda</h1>
+  <p>A agenda marca as datas que rendem um evento — Dia das Mães, Dia das Crianças, Natal, Dia Mundial da Corrida e outras —, avisa você com antecedência e, num toque, abre o torneio, o evento ou o desafio de missões já com o nome e a data.</p>
+  <ul class="regras">
+    <li>A lista de datas é do Desafiaê. Data de corrida e caminhada só aparece se você tem a modalidade, e algumas datas têm uma ideia pra arena e outra pra assessoria.</li>
+    <li>A data não é compromisso: não ocupa horário nem entra na contagem do dia.</li>
+    <li>O aviso chega por notificação às 9h, normalmente 30 dias antes (45 nas de corrida), uma vez por ano. Recebem o dono, o administrador e o gerente; o professor não vê as datas.</li>
+    <li>"Não lembrar desta data" tira a data da agenda e do aviso só naquele ano.</li>
+    <li>Vale em qualquer plano ativo da arena ou da assessoria.</li>
+  </ul>
+  <div class="plataforma"></div>
+</section>
+
+<!-- ======================= CELULAR ======================= -->
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="passos">
+
+    <!-- 1 Push -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Aviso antes da data</b><span>Quando falta a antecedência da data, às 9h, você recebe a notificação, uma vez por ano. Toque nela para abrir a agenda no dia da data.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="push">
+          <img src="../img/logo-simbolo-laranja.png" alt="">
+          <div class="txt">
+            <div class="cab"><p class="capm">DESAFIAÊ</p><p class="cap muted">agora</p></div>
+            <p class="b2m">Natal em 30 dias</p>
+            <p class="b2">Sexta, 25/12. Ideia pra Arena Maré Alta: Torneio de Natal. Toque pra ver na agenda.</p>
+          </div>
+        </div>
+        <div class="screen-body com-abas">
+          <p class="t1" style="padding: 12px 0 0">Notificações</p>
+          <div class="chips nowrap"><span class="chip on-laranja">Todas</span><span class="chip">Convites</span><span class="chip">Alertas</span></div>
+          <div class="notif novo"><span class="ico-circ" style="width:40px;height:40px"><i data-lucide="party-popper"></i></span><div class="txt"><p class="b1m">Natal em 30 dias</p><p class="b2 muted">Sexta, 25/12. Ideia pra Arena Maré Alta: Torneio de Natal. Toque pra ver na agenda.</p><p class="cap muted">Hoje · 09:00</p></div><i data-lucide="trash-2"></i></div>
+          <div class="notif"><div class="txt"><p class="b1m">Nova reserva pra aprovar</p><p class="b2 muted">Duda Martins pediu a Quadra 2 amanhã às 18:00.</p><p class="cap muted">Hoje · 07:40</p></div><i data-lucide="trash-2"></i></div>
+          <div class="notif"><div class="txt"><p class="b1m muted">Inscrição confirmada</p><p class="b2 muted">Bia e Carol pagaram a inscrição na Copa Maré Alta de Futevôlei.</p><p class="cap muted">24/11 · 21:05</p></div><i data-lucide="trash-2"></i></div>
+        </div>
+        <div class="tabbar" data-abas="arena" data-ativa="painel"></div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 2 Calendário -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Calendário com a data marcada</b><span>O dia da data ganha um anel e uma bolinha amarela. Na lista do dia, a data vem primeiro, tracejada e sem horário. No fim da lista ficam as regras das datas.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body com-abas" style="gap:0">
+          <p class="t1" style="padding:16px 0">Calendário</p>
+          <div class="mes-cab"><span class="seta-mes"><i data-lucide="chevron-left"></i></span><p class="b1m">Dezembro 2026</p><span class="seta-mes"><i data-lucide="chevron-right"></i></span></div>
+          <div class="grade-mes-app letras" style="margin-top:8px"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+          <div class="grade-mes-app" data-mes-app data-sel="25" data-pts="3,5,9,12,15,19,22,25,29" data-dc="25,31"></div>
+          <div class="leg-app" style="margin-top:4px"><span><i class="p"></i>Compromisso</span><span><i class="d"></i>Data comemorativa</span></div>
+          <div class="col g8" style="margin-top:12px">
+            <p class="b2m muted">sexta-feira, 25 de dezembro</p>
+            <div class="card sem-pad entrada tracejada k-data">
+              <div class="capa"><i data-lucide="party-popper"></i></div>
+              <div class="txt">
+                <p class="b2m">Natal</p>
+                <p class="b2 muted">Data comemorativa</p>
+                <div class="meta"><p class="cap muted">Ideia: Torneio de Natal</p></div>
+              </div>
+              <i data-lucide="chevron-right" class="chev"></i>
+            </div>
+            <div class="card sem-pad entrada k-reserva">
+              <div class="capa"><i data-lucide="clock"></i></div>
+              <div class="txt">
+                <p class="b2m">Bloqueio · Arena fechada</p>
+                <div class="meta"><p class="cap muted">Dia todo · Todas as quadras</p></div>
+              </div>
+            </div>
+            <div class="card acordeao-r"><span class="row" style="gap:8px"><i data-lucide="list-checks"></i><p class="b1m">Regras das datas comemorativas</p></span><i data-lucide="chevron-down"></i></div>
+          </div>
+        </div>
+        <div class="tabbar" data-abas="arena" data-ativa="calendario"></div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 3 Folha -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Folha da data</b><span>Toque na data para ver quanto falta, a ideia de evento e os atalhos. "Não lembrar desta data" tira a data da agenda e do aviso só neste ano.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body com-abas" style="gap:0">
+          <p class="t1" style="padding:16px 0">Calendário</p>
+          <div class="mes-cab"><span class="seta-mes"><i data-lucide="chevron-left"></i></span><p class="b1m">Dezembro 2026</p><span class="seta-mes"><i data-lucide="chevron-right"></i></span></div>
+          <div class="grade-mes-app letras" style="margin-top:8px"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+          <div class="grade-mes-app" data-mes-app data-sel="25" data-pts="3,5,9,12,15,19,22,25,29" data-dc="25,31"></div>
+        </div>
+        <div class="tabbar" data-abas="arena" data-ativa="calendario"></div>
+        <div class="sheet-veu"></div>
+        <div class="sheet app">
+          <div class="sheet-cab"><span class="ico-circ"><i data-lucide="party-popper"></i></span><div class="grow"><p class="t3">Natal</p><p class="b2 muted">sexta-feira, 25 de dezembro</p><span class="faltam"><i data-lucide="clock"></i>Faltam 29 dias</span></div><i data-lucide="x"></i></div>
+          <div class="ideia"><i data-lucide="lightbulb"></i><p class="b2">Torneio de Natal com categoria mista e amigo secreto entre as duplas. Bom pro fim de semana antes, quando muita gente já viajou no dia.</p></div>
+          <div class="col g8">
+            <button class="btn claro"><i data-lucide="trophy"></i>Criar torneio</button>
+            <button class="btn contorno"><i data-lucide="calendar-plus"></i>Criar evento</button>
+            <button class="btn terciario">Não lembrar desta data em 2026</button>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 4 Novo torneio -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Novo torneio já preenchido</b><span>"Criar torneio" abre o assistente de sempre com o nome sugerido e a data. Mude o que quiser: dá para puxar para o fim de semana anterior, por exemplo.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Novo torneio</span><span class="lado"><span class="passo-conta">1 de 3</span><i data-lucide="x"></i></span></div>
+          <div class="corpo">
+            <div class="veio-de"><i data-lucide="party-popper"></i><p class="cap">Sugestão da data Natal (25/12). Mude o que quiser.</p></div>
+            <div class="input preenchido"><span class="val">Torneio de Natal</span></div>
+            <div class="field"><span class="campo-rot">Modalidade</span><div class="input"><span class="val">Futevôlei</span><i data-lucide="chevron-down"></i></div></div>
+            <div class="col g8">
+              <p class="t3">Datas</p>
+              <div class="field"><span class="campo-rot">Data inicial</span><div class="input preenchido"><i data-lucide="calendar" style="color:var(--primary)"></i><span class="val">25/12/2026 às 08:00</span></div></div>
+              <div class="field"><span class="campo-rot">Data final</span><div class="input preenchido"><i data-lucide="calendar" style="color:var(--primary)"></i><span class="val">25/12/2026 às 18:00</span></div></div>
+            </div>
+            <div class="input area" style="min-height:52px"><span class="ph">Descrição (opcional)</span></div>
+            <div class="col g8">
+              <p class="t3">Regulamento</p>
+              <p class="cap muted">Vem do regulamento da modalidade em Modalidades. O que você mudar aqui vale só pra este torneio.</p>
+              <div class="input area" style="min-height:120px"><span class="val b2">Tolerância de 15 min de atraso; depois disso é W.O. Jogos em set único de 18 pontos.</span></div>
+            </div>
+            <div class="col g8"><p class="t3">Visibilidade</p>
+              <div class="escolhas">
+                <div class="escolha on"><div class="topo-e"><span class="tit"><i data-lucide="globe"></i>Público</span><span class="radio-e"></span></div><p class="cap muted">Qualquer atleta acha e se inscreve.</p></div>
+                <div class="escolha"><div class="topo-e"><span class="tit"><i data-lucide="lock"></i>Privado</span><span class="radio-e"></span></div><p class="cap muted">Fica fora da busca. Só a arena e os moderadores veem.</p></div>
+              </div>
+            </div>
+          </div>
+          <div style="flex:1"></div>
+        </div>
+        <div class="rodape"><button class="btn">Continuar</button></div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 5 Não lembrar -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><b>Não lembrar desta data</b><span>A data sai da agenda e o aviso não vem mais neste ano. Mudou de ideia? Toque em "Desfazer". No ano seguinte a data volta sozinha.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body com-abas" style="gap:0">
+          <p class="t1" style="padding:16px 0">Calendário</p>
+          <div class="mes-cab"><span class="seta-mes"><i data-lucide="chevron-left"></i></span><p class="b1m">Dezembro 2026</p><span class="seta-mes"><i data-lucide="chevron-right"></i></span></div>
+          <div class="grade-mes-app letras" style="margin-top:8px"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+          <div class="grade-mes-app" data-mes-app data-sel="25" data-pts="3,5,9,12,15,19,22,25,29" data-dc="31"></div>
+          <div class="col g8" style="margin-top:16px">
+            <p class="b2m muted">sexta-feira, 25 de dezembro</p>
+            <div class="card sem-pad entrada k-reserva">
+              <div class="capa"><i data-lucide="clock"></i></div>
+              <div class="txt">
+                <p class="b2m">Bloqueio · Arena fechada</p>
+                <div class="meta"><p class="cap muted">Dia todo · Todas as quadras</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="toast-app"><i data-lucide="bell-off"></i><p class="b2">Natal: sem lembrete em 2026.</p><span class="acao-t">Desfazer</span></div>
+        <div class="tabbar" data-abas="arena" data-ativa="calendario"></div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 6 Assessoria agenda -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">6</div>
+        <div class="passo-txt"><span class="ramo">Assessoria</span><b>Agenda da assessoria</b><span>Na assessoria, a agenda abre pela aba Treinos. A data aparece igual, junto dos treinos do dia.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body" style="gap:0">
+          <div class="row" style="padding:12px 0;gap:12px"><i data-lucide="arrow-left" class="ic24"></i><p class="t1">Calendário</p></div>
+          <div class="mes-cab"><span class="seta-mes"><i data-lucide="chevron-left"></i></span><p class="b1m">Dezembro 2026</p><span class="seta-mes"><i data-lucide="chevron-right"></i></span></div>
+          <div class="grade-mes-app letras" style="margin-top:8px"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+          <div class="grade-mes-app" data-mes-app data-sel="31" data-pts="1,2,3,5,8,9,10,12,15,16,17,19,22,23,24,29,30,31" data-dc="25,31"></div>
+          <div class="col g8" style="margin-top:16px">
+            <p class="b2m muted">quinta-feira, 31 de dezembro</p>
+            <div class="card sem-pad entrada tracejada k-data">
+              <div class="capa"><i data-lucide="party-popper"></i></div>
+              <div class="txt">
+                <p class="b2m">Réveillon</p>
+                <p class="b2 muted">Data comemorativa</p>
+                <div class="meta"><p class="cap muted">Ideia: Desafio de fim de ano</p></div>
+              </div>
+              <i data-lucide="chevron-right" class="chev"></i>
+            </div>
+            <div class="card sem-pad entrada k-treino">
+              <div class="capa"><i data-lucide="footprints"></i></div>
+              <div class="txt">
+                <p class="b2m">Rodagem leve 6 km</p>
+                <p class="b2 muted">Turma Iniciantes · 14 alunos</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 7 Folha assessoria -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">7</div>
+        <div class="passo-txt"><span class="ramo">Assessoria</span><b>Folha na assessoria</b><span>Na assessoria, os atalhos são o desafio de missões e a prova.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body" style="gap:0">
+          <div class="row" style="padding:12px 0;gap:12px"><i data-lucide="arrow-left" class="ic24"></i><p class="t1">Calendário</p></div>
+          <div class="mes-cab"><span class="seta-mes"><i data-lucide="chevron-left"></i></span><p class="b1m">Dezembro 2026</p><span class="seta-mes"><i data-lucide="chevron-right"></i></span></div>
+          <div class="grade-mes-app letras" style="margin-top:8px"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+          <div class="grade-mes-app" data-mes-app data-sel="31" data-pts="1,2,3,5,8,9,10,12,15,16,17,19,22,23,24,29,30,31" data-dc="25,31"></div>
+        </div>
+        <div class="sheet-veu"></div>
+        <div class="sheet app">
+          <div class="sheet-cab"><span class="ico-circ"><i data-lucide="party-popper"></i></span><div class="grow"><p class="t3">Réveillon</p><p class="b2 muted">quinta-feira, 31 de dezembro</p><span class="faltam"><i data-lucide="clock"></i>Faltam 35 dias</span></div><i data-lucide="x"></i></div>
+          <div class="ideia"><i data-lucide="lightbulb"></i><p class="b2">Desafio de fim de ano: dezembro inteiro de missões, fechando com um treinão na última manhã do ano.</p></div>
+          <div class="col g8">
+            <button class="btn claro"><i data-lucide="target"></i>Criar desafio de missões</button>
+            <button class="btn contorno"><i data-lucide="flag"></i>Criar prova</button>
+            <button class="btn terciario">Não lembrar desta data em 2026</button>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 8 Novo desafio -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">8</div>
+        <div class="passo-txt"><span class="ramo">Assessoria</span><b>Novo desafio já preenchido</b><span>O desafio de missões termina na data e começa 4 semanas antes (ou hoje, se isso já passou), com o nome sugerido. Tudo continua editável.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Novo desafio</span><span class="lado"><span class="passo-conta">1 de 3</span><i data-lucide="x"></i></span></div>
+          <div class="corpo">
+            <div class="veio-de"><i data-lucide="party-popper"></i><p class="cap">Sugestão da data Réveillon (31/12). Mude o que quiser.</p></div>
+            <div class="field"><span class="campo-rot">Nome</span><div class="input preenchido"><span class="val">Desafio de fim de ano</span></div></div>
+            <div class="field"><span class="campo-rot">Capa</span><div class="input" style="height:120px;justify-content:center;flex-direction:column;gap:4px"><i data-lucide="image-plus"></i><span class="ph b2">Adicionar capa</span></div></div>
+            <div class="input area" style="min-height:52px"><span class="ph">Descrição (opcional)</span></div>
+            <div class="grid2">
+              <div class="field"><span class="campo-rot">Começa</span><div class="input preenchido"><i data-lucide="calendar" style="color:var(--primary)"></i><span class="val">04/12/2026</span></div></div>
+              <div class="field"><span class="campo-rot">Termina</span><div class="input preenchido"><i data-lucide="calendar" style="color:var(--primary)"></i><span class="val">31/12/2026</span></div></div>
+            </div>
+            <div class="col g8"><p class="t3">Quem entra</p>
+              <div class="linha-sel on"><div class="grow"><p class="b1m">Meus alunos</p><p class="cap muted">Todos com plano ativo recebem o convite</p></div><span class="radio-e"></span></div>
+              <div class="linha-sel"><div class="grow"><p class="b1m">Meus alunos e quem tiver o link</p><p class="cap muted">Bom pra trazer amigo e aluno novo</p></div><span class="radio-e"></span></div>
+            </div>
+          </div>
+          <div style="flex:1"></div>
+        </div>
+        <div class="rodape"><button class="btn">Próximo</button></div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======================= NAVEGADOR ======================= -->
+<section class="trilho-fluxo web" data-plataforma="navegador">
+  <div class="passos">
+
+    <!-- W1 Mês -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Calendário · Mês</b><span>No navegador, clique na data para abrir o painel com a ideia e os atalhos. Embaixo da lista do dia ficam as três próximas datas e as regras.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser longo">
+        <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>app.desafiae.com/calendar</div></div>
+        <div class="browser-body">
+          <div class="shell" data-area="agenda" data-item="Calendário">
+            <div class="shell-conteudo">
+              <div class="wcab">
+                <div class="textos"><p class="t1">Calendário</p><p class="b2 muted">Arena Maré Alta · 38 compromissos</p></div>
+                <div class="acoes">
+                  <div class="legenda"><span class="k-partida"><i></i>Partida</span><span class="k-torneio"><i></i>Torneio</span><span class="k-evento"><i></i>Evento</span><span class="k-desafio"><i></i>Desafio</span><span class="k-aula"><i></i>Aula</span><span class="k-reserva"><i></i>Reserva</span><span class="k-data"><i></i>Data comemorativa</span></div>
+                  <div class="wseg"><span>Dia</span><span>Semana</span><span class="on">Mês</span></div>
+                  <span class="sino"><i data-lucide="bell"></i><span class="badge-dot">1</span></span>
+                </div>
+              </div>
+              <div class="wcorpo">
+                <div class="cal560">
+                  <div class="card">
+                    <div class="mnav"><span class="b"><i data-lucide="chevron-left"></i></span><p class="t3">Dezembro de 2026</p><span class="b"><i data-lucide="chevron-right"></i></span></div>
+                    <div class="gm letras"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+                    <div class="gm" data-mes-web data-sel="25" data-pts="3:2,5:1,9:3,12:2,15:1,19:3,22:2,25:1,29:2" data-dc="25,31"></div>
+                  </div>
+                  <div class="card wpainel k-data" style="width:100%">
+                    <div class="ptopo"><span class="tipo"><i data-lucide="party-popper"></i>Data comemorativa</span><i data-lucide="x"></i></div>
+                    <div class="col g4"><p class="t3">Natal</p><span class="faltam"><i data-lucide="clock"></i>Faltam 29 dias</span></div>
+                    <div class="plinha"><i data-lucide="calendar-days"></i><p class="b2">sexta-feira, 25 de dezembro</p></div>
+                    <div class="ideia"><i data-lucide="lightbulb"></i><p class="b2">Torneio de Natal com categoria mista e amigo secreto entre as duplas. Bom pro fim de semana antes, quando muita gente já viajou no dia.</p></div>
+                    <div class="acoes-p">
+                      <div class="row" style="gap:8px"><button class="btn claro" style="flex:1"><i data-lucide="trophy"></i>Criar torneio</button><button class="btn contorno" style="flex:1"><i data-lucide="calendar-plus"></i>Criar evento</button></div>
+                      <button class="btn terciario">Não lembrar desta data em 2026</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="grow col">
+                  <div class="row sb" style="align-items:baseline"><p class="t2">sexta-feira, 25 de dezembro</p><p class="b2 muted">1 compromisso</p></div>
+                  <div class="col g8">
+                    <div class="wlinha k-data"><p class="h"></p><div class="wcart ativo tracejada"><span class="ic-b"><i data-lucide="party-popper"></i></span><div class="grow"><p class="b2m">Natal</p><p class="cap muted">Data comemorativa · Ideia: Torneio de Natal</p></div></div></div>
+                    <div class="wlinha k-reserva"><p class="h">Dia todo</p><div class="wcart"><span class="ic-b"><i data-lucide="ban"></i></span><div class="grow"><p class="b2m">Arena fechada</p><p class="cap muted">Todas as quadras</p></div></div></div>
+                  </div>
+                  <div class="card proximas" style="margin-top:12px">
+                    <p class="t3" style="padding-bottom:8px">Próximas datas</p>
+                    <div class="pl"><div class="dia"><p class="t3">31</p><p class="cap muted">DEZ</p></div><div class="grow cl"><b>Réveillon</b><span>Ideia: Torneio de virada</span></div><i data-lucide="chevron-right" class="ic muted"></i></div>
+                    <div class="pl"><div class="dia"><p class="t3">09</p><p class="cap muted">FEV</p></div><div class="grow cl"><b>Carnaval</b><span>Ideia: Torneio a fantasia</span></div><i data-lucide="chevron-right" class="ic muted"></i></div>
+                    <div class="pl"><div class="dia"><p class="t3">08</p><p class="cap muted">MAR</p></div><div class="grow cl"><b>Dia Internacional da Mulher</b><span>Ideia: Torneio feminino</span></div><i data-lucide="chevron-right" class="ic muted"></i></div>
+                  </div>
+                  <div class="card acordeao-r aberto" style="margin-top:12px">
+                    <div class="row sb"><span class="row" style="gap:8px"><i data-lucide="list-checks"></i><p class="b1m">Regras das datas comemorativas</p></span><i data-lucide="chevron-up"></i></div>
+                    <ul class="regras-ac">
+                      <li>As datas vêm de uma lista do Desafiaê: Dia das Mães, Dia das Crianças, Natal, Dia Mundial da Corrida e outras. Data de corrida e caminhada só aparece pra quem tem a modalidade.</li>
+                      <li>No dia, a agenda mostra a data com uma ideia de evento. Ela não é compromisso: não ocupa horário nem entra na contagem do dia.</li>
+                      <li>Criar torneio, evento, desafio de missões ou prova abre já com o nome e a data. Tudo continua editável.</li>
+                      <li>O aviso chega antes da data (normalmente 30 dias; nas de corrida, 45), às 9h, uma vez por ano. Recebem o dono, o administrador e o gerente; o professor não vê as datas.</li>
+                      <li>"Não lembrar desta data" tira a data da agenda e do aviso só naquele ano. No ano seguinte ela volta.</li>
+                      <li>Vale em qualquer plano ativo da arena ou da assessoria.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="duvidas">
+  <h2>Dúvidas comuns</h2>
+  <div class="lista">
+    <details><summary>Posso incluir uma data minha?</summary><p>Ainda não. A lista é do Desafiaê; se faltar uma data importante pra sua modalidade, escreva pra suporte@desafiae.com.</p></details>
+    <details><summary>O torneio precisa ser no dia da data?</summary><p>Não. O nome e a data vêm preenchidos, mas tudo é editável — muita arena faz no fim de semana anterior.</p></details>
+    <details><summary>Dispensei uma data sem querer. E agora?</summary><p>Toque em "Desfazer" logo depois. Se passou, a data volta sozinha no ano seguinte.</p></details>
+    <details><summary>Quem da equipe recebe o aviso?</summary><p>O dono, o administrador e o gerente. O professor não vê as datas nem recebe o aviso.</p></details>
+    <details><summary>Preciso de algum plano?</summary><p>Qualquer plano ativo da arena ou da assessoria.</p></details>
+  </div>
+</section>
+
+<script>
+  /* meses de dezembro de 2026 (começa numa terça) */
+  (function () {
+    function lista(s) { return (s || '').split(',').filter(Boolean); }
+    document.querySelectorAll('[data-mes-app]').forEach(function (g) {
+      var pts = lista(g.dataset.pts), dc = lista(g.dataset.dc), sel = g.dataset.sel, html = '<span></span><span></span>';
+      for (var d = 1; d <= 31; d++) {
+        var c = []; if (String(d) === sel) c.push('sel'); if (pts.indexOf(String(d)) >= 0) c.push('pt'); if (dc.indexOf(String(d)) >= 0) c.push('dc');
+        html += '<span class="' + c.join(' ') + '">' + d + '</span>';
+      }
+      html += '<span></span><span></span>';
+      g.innerHTML = html;
+    });
+    document.querySelectorAll('[data-mes-web]').forEach(function (g) {
+      var pts = {}; lista(g.dataset.pts).forEach(function (p) { var a = p.split(':'); pts[a[0]] = +a[1]; });
+      var dc = lista(g.dataset.dc), sel = g.dataset.sel, html = '<span></span><span></span>';
+      for (var d = 1; d <= 31; d++) {
+        var c = ['d']; if (String(d) === sel) c.push('sel'); if (dc.indexOf(String(d)) >= 0) c.push('dc');
+        var p = ''; for (var i = 0; i < (pts[d] || 0); i++) p += '<i></i>';
+        html += '<div class="' + c.join(' ') + '"><span>' + d + '</span><span class="pts">' + p + '</span></div>';
+      }
+      html += '<span></span><span></span>';
+      g.innerHTML = html;
+    });
+  })();
+</script>
+<script src="../kit.js"></script>
+
+</body>
+</html>

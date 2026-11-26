@@ -7,6 +7,7 @@
       ['cadastro', 'Cadastrar sua arena'],
       ['painel', 'Painel do dia'],
       ['agenda', 'Agenda, reservas e horário relâmpago'],
+      ['datas-comemorativas', 'Datas comemorativas na agenda'],
       ['quadras', 'Quadras e preços'],
       ['aulas', 'Aulas e check-in'],
       ['mensalidade', 'Planos de alunos e mensalidade'],
