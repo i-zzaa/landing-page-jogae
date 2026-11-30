@@ -84,7 +84,7 @@
       "destination": "/api/og?type=mission-challenge&id=:id"
     },
     {
-      "source": "/:type(match|challenge|tournament|arena-challenge|arena|turma|player)/:id",
+      "source": "/:type(match|challenge|tournament|arena-challenge|arena|turma|player|mission-challenge)/:id",
       "destination": "/abrir"
     },
     {

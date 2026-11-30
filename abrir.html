@@ -147,7 +147,7 @@
 <script>
   // Quem tem o app instalado nem chega aqui: o iOS abre o app direto pelo
   // apple-app-site-association. Esta pagina e o destino dos rewrites de
-  // /match, /challenge, /tournament, /arena-challenge e /arena (vercel.json) pra quem
+  // /match, /challenge, /tournament, /arena-challenge, /arena e /mission-challenge (vercel.json) pra quem
   // nao tem o app — o botao repassa o mesmo caminho pelo esquema do app.
   var icons = {
     ball: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.3l3.6 2.6-1.4 4.3h-4.4L8.4 9.9 12 7.3z"/><path d="M12 3v4.3M5 8l3.4 1.9M19 8l-3.4 1.9M7 19l1.9-5M17 19l-1.9-5"/></svg>',
@@ -163,6 +163,7 @@
     player: { eyebrow:'Perfil', title:'Conheça quem <span>joga aqui</span>', lead:'Veja o nível, as modalidades e os jogos pelo app. Dá pra desafiar direto de lá.', label:'Perfil', card:'Bora jogar junto?', icon:'ball' },
     turma: { eyebrow:'Aula', title:'Tem aula <span>te esperando</span>', lead:'Veja o horário, as vagas e se a aula entra no seu plano. Inscrição pelo app.', label:'Aula', card:'Bora pra aula?', icon:'ball' },
     'arena-challenge': { eyebrow:'Desafio entre arenas', title:'Arena contra <span>arena</span>', lead:'Acompanhe o confronto, as equipes e o placar pelo app.', label:'Desafio entre arenas', card:'Quem leva essa?', icon:'shield' },
+    'mission-challenge': { eyebrow:'Desafio de missões', title:'Bora pro <span>desafio</span>?', lead:'Veja as missões, os prêmios e o ranking, e entre no desafio pelo app.', label:'Desafio de missões', card:'Bora participar?', icon:'trophy' },
     // perfil da arena ou da assessoria — e o link do convite de aluno (0397)
     arena: { eyebrow:'Arena e assessoria', title:'Vem jogar e treinar <span>com a gente</span>', lead:'Veja modalidades, planos, aulas e treinos, e entre como aluno pelo app.', label:'Convite', card:'Entre como aluno', icon:'pin' }
   };
