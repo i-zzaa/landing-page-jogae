@@ -35,14 +35,31 @@
     var params = new URLSearchParams(window.location.search);
     var target = 'desafiae://arena-mercado-pago?' + params.toString();
 
+    // Conexao feita no navegador (painel web): o app marca o state com a origem
+    // — 'web:' = desafiae.com, 'web-stg:' = staging (lib/mercadoPago.ts,
+    // mpOAuthState). A volta vai pro painel web, nunca pra um endereco de fora
+    // desta lista. 'player' (jogador e fotografo) cai em Recebimentos dele; o
+    // resto e o id da arena.
+    var WEB = { 'web': 'https://desafiae.com', 'web-stg': 'https://desafiae-staging.vercel.app' };
+    var marca = /^(web|web-stg):(.+)$/.exec(params.get('state') || '');
+    var noNavegador = !!(marca && WEB[marca[1]]);
+    if (noNavegador) {
+      var volta = new URLSearchParams({ code: params.get('code') || '', state: marca[2] });
+      target = WEB[marca[1]] + (marca[2] === 'player' ? '/player-mercado-pago' : '/arena-mercado-pago') + '?' + volta.toString();
+      document.getElementById('msg').textContent = 'Voltando pro Desafiaê…';
+    }
+
     var fallback = document.getElementById('fallback');
     fallback.href = target;
+    fallback.textContent = noNavegador ? 'Clique aqui se a página não abrir sozinha' : fallback.textContent;
     fallback.style.display = 'inline-block';
 
     if (params.get('code')) {
       window.location.replace(target);
     } else {
-      document.getElementById('msg').textContent = 'Não recebemos o código de autorização. Volte ao app e tente conectar de novo.';
+      document.getElementById('msg').textContent = noNavegador
+        ? 'Não recebemos o código de autorização. Volte ao Desafiaê e tente conectar de novo.'
+        : 'Não recebemos o código de autorização. Volte ao app e tente conectar de novo.';
     }
   </script>
 </body>
