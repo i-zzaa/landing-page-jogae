@@ -73,16 +73,25 @@ export default async function middleware(request) {
     });
   }
 
-  if (!url.pathname.startsWith('/manual')) return segue();
+  // Só /regras passa livre; qualquer outro caminho que chega aqui é o manual. O
+  // pathname vem como foi digitado (/%6Danual abre o manual na Vercel), por isso
+  // decodifica antes e, na dúvida, tranca.
+  let caminho;
+  try {
+    caminho = decodeURIComponent(url.pathname);
+  } catch {
+    caminho = '/manual';
+  }
+  if (caminho === '/regras' || caminho === '/regras.html') return segue();
 
   if (await cookieValido(lerCookie(request, COOKIE), process.env.MANUAL_COOKIE_SECRET)) return segue();
 
   // pedido de imagem/estilo sem sessão não vira página de login
-  if (/\.(jpg|jpeg|png|webp|gif|svg|css|js|ico)$/i.test(url.pathname)) {
+  if (/\.(jpg|jpeg|png|webp|gif|svg|css|js|ico)$/i.test(caminho)) {
     return new Response(null, { status: 401 });
   }
 
-  const volta = url.pathname === '/manual' ? '/manual/' : url.pathname;
+  const volta = caminho === '/manual' ? '/manual/' : caminho;
   const destino = new URL('/acesso-manual', url.origin);
   destino.searchParams.set('volta', volta);
   return new Response(null, {
