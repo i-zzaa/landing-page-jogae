@@ -1,0 +1,19 @@
+middleware.js
+  s_e1f451a367a825::t_050a0d42a2b518 76-85,90,94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "19791b136d222bea27a14dfe925f2a50e2880fef",
+  "prompts": {},
+  "sessions": {
+    "s_e1f451a367a825": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cbcd9bc6-8f4a-41ed-9d63-f2d2d6965217",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
