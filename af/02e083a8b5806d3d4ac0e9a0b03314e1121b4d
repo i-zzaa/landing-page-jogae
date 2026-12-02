@@ -1,0 +1,19 @@
+manual/jogador/recordes.html
+  s_f6c19671d4edf4::t_ae4aef4b49c624 33,197
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "af02e083a8b5806d3d4ac0e9a0b03314e1121b4d",
+  "prompts": {},
+  "sessions": {
+    "s_f6c19671d4edf4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4eabcf87-ca7a-4c8a-a0e6-8d9b79299a26",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
