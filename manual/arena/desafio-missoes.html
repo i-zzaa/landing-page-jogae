@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Desafio de missões · Manual do Desafiaê</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.28.0/dist/umd/lucide.min.js"></script>
+<style>
+  /* só desta página: título de cada faixa e as peças das telas montadas (mission-challenge-form, mission-challenge/[id], mission-entrants/[id]) */
+  .topo, .intro, .trilho-fluxo { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  .faixa-t { position: sticky; left: 0; max-width: min(1180px, calc(100vw - 48px)); margin: 0 auto 16px; display: grid; gap: 4px; }
+  .faixa-t h2 { margin: 0; font: 600 20px/28px var(--font); }
+  .faixa-t p { margin: 0; max-width: 68ch; color: #555; font-size: 14px; line-height: 22px; }
+  .trilho-fluxo + .trilho-fluxo { padding-top: 0; }
+
+  .screen-body.lista { padding: 0; gap: 0; }
+  .app-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 20px; min-height: 48px; }
+  .app-hdr .lado { min-width: 24px; display: flex; gap: 12px; align-items: center; justify-content: flex-end; }
+  .app-hdr .lado:first-child { justify-content: flex-start; }
+  .app-hdr .lado svg { width: 24px; height: 24px; }
+  .app-hdr .titulo { flex: 1; text-align: center; font: 600 18px/26px var(--font); white-space: nowrap; }
+  .passos-form { display: flex; gap: 4px; padding: 0 20px; }
+  .passos-form i { flex: 1; height: 3px; border-radius: 2px; background: var(--border); display: block; }
+  .passos-form i.on { background: var(--primary); }
+  .corpo { padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .rodape { flex: none; margin-top: auto; padding: 12px 20px 34px; display: flex; flex-direction: column; gap: 8px; background: var(--background); }
+  .linha-sel { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .linha-sel.on { border-color: var(--primary); background: var(--primary-wash); }
+  .linha-sel .grow { display: grid; gap: 2px; }
+  .radio-e { width: 20px; height: 20px; border-radius: 10px; border: 2px solid var(--text-muted); display: flex; align-items: center; justify-content: center; flex: none; }
+  .linha-sel.on .radio-e { border-color: var(--primary); }
+  .linha-sel.on .radio-e::after { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--primary); }
+  .caixa { padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; gap: 12px; }
+  .caixa .grow { display: grid; gap: 2px; }
+  .linha-uni { display: flex; align-items: center; gap: 12px; }
+  .linha-uni .ico { width: 40px; height: 40px; border-radius: 12px; background: var(--primary-wash); color: var(--primary); display: flex; align-items: center; justify-content: center; flex: none; }
+  .linha-uni .ico svg { width: 20px; height: 20px; }
+  .linha-uni > svg { width: 20px; height: 20px; color: var(--text-muted); }
+  .acordeao { display: flex; align-items: center; gap: 8px; }
+  .acordeao svg { width: 20px; height: 20px; }
+  .acordeao .row svg { color: var(--primary); }
+
+  .capa-escura { background: var(--secondary); color: #fff; border-radius: 12px; padding: 16px; display: grid; gap: 4px; }
+  .capa-escura .topo-c { display: flex; justify-content: space-between; align-items: center; }
+  .capa-escura .sup { font: 500 10px/14px var(--font); letter-spacing: .04em; text-transform: uppercase; color: var(--text-inverse-muted); }
+  .capa-escura .t3 { color: #fff; }
+  .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stats3 .stat { padding: 10px 12px; }
+  .stats3 .stat .v { font-size: 18px; line-height: 24px; }
+  .stat.destaque .v { color: var(--primary); }
+  .sheet.app { position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; background: var(--background); border-radius: 24px 24px 0 0; padding: 20px 20px 34px; display: flex; flex-direction: column; gap: 8px; }
+  .sheet.app::before { display: none; }
+  .acao-l { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .acao-l:last-child { border-bottom: 0; }
+  .acao-l .grow { display: grid; gap: 2px; }
+  .acao-l > svg { width: 20px; height: 20px; flex: none; }
+  .acao-l.perigo, .acao-l.perigo > svg { color: var(--danger); }
+
+  .lista-ins { padding: 0; }
+  .lin-ins { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--border); }
+  .lin-ins:first-child { border-top: 0; }
+  .lin-ins .grow { display: grid; gap: 0; }
+  .lin-ins .dir { display: grid; gap: 4px; justify-items: end; }
+  .lin-ins .peca { display: inline-flex; gap: 3px; align-items: center; font: 400 12px/16px var(--font); color: var(--success); }
+  .lin-ins .peca svg { width: 14px; height: 14px; }
+  .lin-ins > svg { width: 16px; height: 16px; color: var(--text-muted); flex: none; }
+  .grupo-cab { display: flex; justify-content: space-between; align-items: baseline; }
+  .seg.mini > span { height: 30px; line-height: 30px; font-size: 12px; padding: 0 10px; }
+  .tag.sm { padding: 2px 8px; }
+  @media (max-width: 600px) { .intro h1 { font-size: 26px; line-height: 34px; } .faixa-t { max-width: calc(100vw - 32px); } }
+</style>
+</head>
+<body>
+
+<header id="proto" data-lado="arena" data-fluxo="desafio-missoes"></header>
+
+<section class="intro">
+  <div class="lado"></div>
+  <h1>Desafio de missões</h1>
+  <p>Monte um desafio com uma missão por dia — corrida, caminhada, força, mobilidade, dança e outras —, convide os alunos e deixe o resto com o app: pontos, ranking, lembrete, resumo da semana e fechamento são automáticos. Vale para arena e assessoria, grátis ou com entrada paga, com uniforme se você quiser.</p>
+  <ul class="regras">
+    <li>Quem cria é a gestão ou um professor, em qualquer plano ativo. Entram os alunos com plano ativo ou atrasado e, se você escolher, qualquer atleta com o link. O desafio vai até 93 dias.</li>
+    <li>Cada dia tem no máximo uma missão, com tipo, tempo mínimo e pontos. Dia sem missão é livre: qualquer atividade com o tempo mínimo do dia livre vale os pontos dele. Foto da atividade e incentivo a um colega valem pontos extras (um de cada por dia).</li>
+    <li>Ranking por pontos; no empate, mais missões cumpridas e depois a maior sequência. Lembrete às 18h pra quem não cumpriu, resumo na segunda às 8h e fechamento às 12h do dia seguinte ao último dia.</li>
+    <li>Os prêmios automáticos (mais pontos, mais missões, mais incentivos) saem no fechamento. Com prêmio escolhido pela organização, o resultado só aparece quando você escolhe e divulga.</li>
+    <li>Entrada paga: todo mundo paga por Pix ou cartão e o dinheiro cai na conta que recebe da organização. Quem se inscreve tem 48h pra pagar. O valor muda até a primeira entrada.</li>
+    <li>Quem sai do desafio não recebe o valor de volta; desafio cancelado devolve a todos. A organização marca pago por fora, troca a peça e remove: removido antes do primeiro dia, quem pagou pelo app recebe de volta; depois, não.</li>
+    <li>O desafio aberto aparece na aba Eventos do perfil, no "Acontecendo na arena" e em Próximos eventos do Painel, até 30 dias depois de o resultado ser divulgado.</li>
+    <li>Patrocínios, despesas, resultado e o relatório em PDF são só da gestão (dono, administrador e gerente).</li>
+  </ul>
+  <div class="plataforma"></div>
+</section>
+
+<!-- ======================= CELULAR ======================= -->
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="faixa-t"><h2>Criar o desafio</h2><p>Três passos: informações, missões, pontos e prêmios.</p></div>
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Criar</b><span>No botão laranja do meio, toque em "Desafios de missões". A lista mostra os seus desafios; "Novo desafio" começa um.</span><span class="ramo">Atalho</span><span>Numa data comemorativa da agenda, "Criar desafio de missões" já abre com o nome e as datas.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-01-criar.jpg" alt="Folha Criar da assessoria com a opção Desafios de missões, uma missão por dia, com ranking"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Informações</b><span>Nome, capa (16:9) e foto do resumo (quadrada), descrição, começo e fim, e quem entra: "Meus alunos" (todos com plano ativo recebem o convite) ou "Meus alunos e quem tiver o link".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-02-informacoes.jpg" alt="Novo desafio, passo Informações, com nome, datas de 19/11 a 16/12 e Meus alunos escolhido"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- montada: entrada e uniforme (mission-challenge-form.tsx, passo 1) -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Entrada e uniforme</b><span>Ainda em Informações, escolha "Grátis" ou "Paga". Paga: digite o valor por pessoa e, se quiser, "Repassar a taxa de serviço" pra quem entra. Sem conta que recebe conectada (Mercado Pago ou Asaas), o desafio pago não publica. "Uniforme do desafio" é opcional: modelos, tamanhos, fotos e o prazo pra escolher; vem incluso na entrada.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Novo desafio</span><span class="lado"><i data-lucide="x"></i></span></div>
+          <div class="passos-form"><i class="on"></i><i></i><i></i></div>
+          <div class="corpo">
+            <div class="col g8"><p class="t3">Quem entra</p>
+              <div class="linha-sel"><div class="grow"><p class="b1m">Meus alunos</p><p class="cap muted">Todos com plano ativo recebem o convite</p></div><span class="radio-e"></span></div>
+              <div class="linha-sel on"><div class="grow"><p class="b1m">Meus alunos e quem tiver o link</p><p class="cap muted">Bom pra trazer amigo e aluno novo</p></div><span class="radio-e"></span></div>
+            </div>
+            <div class="col g8"><p class="t3">Entrada</p>
+              <div class="chips"><span class="chip">Grátis</span><span class="chip on-laranja">Paga</span></div>
+              <p class="b2m">Valor por pessoa</p>
+              <div class="input foco"><span>49,90</span></div>
+              <div class="caixa"><div class="grow"><p class="b2m">Repassar a taxa de serviço</p><p class="cap muted">Quem entra paga a taxa do Desafiaê por cima do valor.</p></div><span class="toggle"></span></div>
+            </div>
+            <div class="card linha-uni"><span class="ico"><i data-lucide="shirt"></i></span><div class="grow col g4"><p class="b1m">Uniforme do desafio</p><p class="cap muted">Opcional. Cada um escolhe modelo e tamanho ao entrar.</p></div><i data-lucide="chevron-right"></i></div>
+            <div class="card acordeao"><span class="row grow" style="gap:8px"><i data-lucide="list-checks"></i><p class="b1m">Regras do desafio</p></span><i data-lucide="chevron-down"></i></div>
+          </div>
+          <div class="rodape"><button class="btn">Próximo</button></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Missão do dia</b><span>No passo Missões, toque num dia: escolha o tipo, dê o nome, o tempo mínimo (zero = qualquer tempo) e os pontos. A nota embaixo diz qual treino do relógio conta sozinho. "Deixar o dia livre" tira a missão.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-03-missao-do-dia.jpg" alt="Folha da quinta-feira, 19/11, com Corrida ou caminhada, 30 minutos de mínimo e 10 pontos"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><b>Semanas</b><span>Troque de semana nos chips, dê um nome a ela se quiser ("Sair da inércia") e use "Copiar pra semana 2" pra repetir a programação.</span><span class="ramo">Atalho</span><span>"Colar a programação": cole o texto que você já mandou no grupo. Cada linha com data vira a missão do dia, "Livre" vira dia livre e "Semana 2 – Nome" dá o nome da semana. Confira os avisos e toque em "Usar esta programação".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-04-semanas.jpg" alt="Passo Missões com a Semana 1 escolhida, corrida ou caminhada na quinta e dias livres no fim de semana"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">6</div>
+        <div class="passo-txt"><b>Pontos e prêmios</b><span>Pontos e tempo mínimo do dia livre, pontos da foto e do incentivo (de 0 a 20) e os prêmios: "Mais pontos", "Mais missões" e "Mais incentivos" são automáticos; "Escolha" é seu. "Publicar e convidar" manda o convite aos alunos com plano ativo; depois disso o período não muda. "Salvar rascunho" guarda sem ninguém ver.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-05-pontos-premios.jpg" alt="Pontos e prêmios com o dia livre de 5 pontos e 20 minutos e o prêmio Maior pontuação por mais pontos"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="faixa-t"><h2>Acompanhar e gerenciar</h2><p>Quem cumpriu, quem pagou e o que entrou e saiu de dinheiro.</p></div>
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Desafios de missões</b><span>A lista mostra cada desafio com o período, as missões, os participantes e a situação: Rascunho, Em andamento, Aguardando resultado, Encerrado ou Cancelado.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-07-lista.jpg" alt="Lista com o Desafio Verão Raiz e o Desafio Cerrado Raiz, os dois em andamento"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- montada: Geral + folha Gerenciar desafio (mission-challenge/[id].tsx) -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Geral e Gerenciar desafio</b><span>No desafio, a gestão vê os inscritos, quem já pagou, o recebido e o resultado, e baixa o relatório em PDF. O botão "Gerenciar desafio" no rodapé abre Editar (nome, período, missões, entrada e prêmios), Uniforme (total por modelo e tamanho), Patrocínios e despesas e Cancelar desafio — quem pagou é estornado.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Desafio</span><span class="lado"><i data-lucide="share-2"></i><i data-lucide="x"></i></span></div>
+          <div class="corpo">
+            <div class="capa-escura"><div class="topo-c"><span class="sup">Cerrado Raiz Running</span><span class="tag info sm">Em andamento</span></div><p class="t3">Desafio Verão Raiz</p><p class="cap" style="color:var(--text-inverse-muted)">01/12 a 26/12 · 6 participantes</p></div>
+            <p class="t3">Geral</p>
+            <div class="stats3"><div class="stat"><span class="r">Inscritos</span><span class="v">6</span></div><div class="stat"><span class="r">Atletas que pagaram</span><span class="v">5 de 6</span></div><div class="stat destaque"><span class="r">Recebido</span><span class="v">R$ 199,60</span></div></div>
+          </div>
+        </div>
+        <div class="sheet-veu"></div>
+        <div class="sheet app">
+          <div class="row sb"><p class="t3">Gerenciar desafio</p><i data-lucide="x" class="ic24"></i></div>
+          <div>
+            <div class="acao-l"><i data-lucide="pencil"></i><div class="grow"><p class="b1m">Editar</p><p class="cap muted">Nome, período, missões, entrada e prêmios</p></div></div>
+            <div class="acao-l"><i data-lucide="shirt"></i><div class="grow"><p class="b1m">Uniforme</p><p class="cap muted">Total por modelo e tamanho e quem já retirou</p></div></div>
+            <div class="acao-l"><i data-lucide="receipt"></i><div class="grow"><p class="b1m">Patrocínios e despesas</p><p class="cap muted">Lance o patrocínio e o que você gastou</p></div></div>
+            <div class="acao-l perigo"><i data-lucide="circle-x"></i><div class="grow"><p class="b1m">Cancelar desafio</p><p class="cap muted">Quem pagou é estornado</p></div></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- montada: Inscritos (mission-entrants/[id].tsx) -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Inscritos</b><span>O cartão "Inscritos" abre a lista: busca, filtros "Falta pagar", "Sem uniforme" e "Por fora", e a ordem por situação ou de A a Z. Cada pessoa mostra se é aluno ou veio pelo link, quem pagou por ela, a etiqueta do pagamento e a peça do uniforme. Toque para marcar a entrega do uniforme, trocar a peça ou remover.</span><span class="ramo">Pago por fora</span><span>"Adicionar inscrito": busque o atleta (só quem tem conta), escolha a peça se o uniforme pede e confirme. Ele entra na hora, é avisado e fica fora do Recebido, sem estorno pelo app.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Inscritos</span><span class="lado"><i data-lucide="x"></i></span></div>
+          <div class="corpo" style="gap:12px">
+            <div class="input"><i data-lucide="search"></i><span class="ph">Buscar inscrito</span></div>
+            <div class="chips nowrap"><span class="chip on">Todos 6</span><span class="chip">Falta pagar 1</span><span class="chip">Sem uniforme 0</span><span class="chip">Por fora 1</span></div>
+            <div class="row sb"><p class="cap muted">6 de 6 inscritos</p><div class="seg mini"><span class="on">Situação</span><span>A–Z</span></div></div>
+            <div class="grupo-cab"><p class="b1m">Pagos pelo app</p><p class="cap muted">4 atletas</p></div>
+            <div class="card lista-ins">
+              <div class="lin-ins"><span class="avatar md">JS</span><div class="grow"><p class="b2m">Juliana Souza</p><p class="cap muted">Aluno · 24/11 08:12</p></div><div class="dir"><span class="tag ok sm">Pago</span><span class="peca"><i data-lucide="shirt"></i>M</span></div><i data-lucide="chevron-right"></i></div>
+              <div class="lin-ins"><span class="avatar md">TA</span><div class="grow"><p class="b2m">Thiago Alves</p><p class="cap muted">Pago por Juliana · 24/11 08:12</p></div><div class="dir"><span class="tag ok sm">Pago</span><span class="peca"><i data-lucide="shirt"></i>G</span></div><i data-lucide="chevron-right"></i></div>
+              <div class="lin-ins"><span class="avatar md">RC</span><div class="grow"><p class="b2m">Rafael Costa</p><p class="cap muted">Pelo link · 25/11 19:40</p></div><div class="dir"><span class="tag ok sm">Pago</span><span class="peca"><i data-lucide="shirt"></i>M</span></div><i data-lucide="chevron-right"></i></div>
+              <div class="lin-ins"><span class="avatar md">BL</span><div class="grow"><p class="b2m">Beatriz Lima</p><p class="cap muted">Aluno · 26/11 07:05</p></div><div class="dir"><span class="tag ok sm">Pago</span><span class="peca"><i data-lucide="shirt"></i>P</span></div><i data-lucide="chevron-right"></i></div>
+            </div>
+            <div class="grupo-cab"><p class="b1m">Pagos por fora</p><p class="cap muted">1 atleta</p></div>
+            <div class="card lista-ins">
+              <div class="lin-ins"><span class="avatar md">LM</span><div class="grow"><p class="b2m">Lucas Moreira</p><p class="cap muted">Aluno · 27/11 10:30</p></div><div class="dir"><span class="tag ok sm">Pago por fora</span><span class="peca"><i data-lucide="shirt"></i>GG</span></div><i data-lucide="chevron-right"></i></div>
+            </div>
+            <div class="grupo-cab"><p class="b1m">Pagamento aberto</p><p class="cap muted">1 atleta</p></div>
+            <div class="card lista-ins">
+              <div class="lin-ins"><span class="avatar md">PG</span><div class="grow"><p class="b2m">Pedro Gomes</p><p class="cap muted">Paga até 29/11 18:20</p></div><div class="dir"><span class="tag info sm">Pagamento aberto</span><span class="peca"><i data-lucide="shirt"></i>M</span></div><i data-lucide="chevron-right"></i></div>
+            </div>
+          </div>
+          <div class="rodape"><button class="btn"><i data-lucide="user-plus"></i>Adicionar inscrito</button></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Participantes</b><span>A aba Participantes mostra a semana de cada um: relógio, à mão (tracejado), dia livre, não cumprida e anulada, com a posição no ranking. Toque num registro para ver a foto e "Anular registro": os pontos saem e a pessoa é avisada. Dá pra desfazer até divulgar o resultado. No Mural, os "..." de cada foto tiram ou devolvem a foto.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-08-participantes.jpg" alt="Aba Participantes da Semana 2 com seis atletas e os registros por relógio, à mão e não cumpridos"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="faixa-t"><h2>Fechamento</h2><p>O que acontece quando o último dia termina.</p></div>
+  <div class="passos">
+    <!-- montada: escolher e divulgar (mission-challenge/[id].tsx, status fechado) -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Escolher e divulgar</b><span>Às 12h do dia seguinte ao último dia o desafio fecha e os prêmios automáticos saem sozinhos. Se há prêmio da organização, toque em "Escolher" em cada um e depois em "Divulgar resultado". Até lá, os atletas veem "O resultado sai quando a organização divulgar".</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Desafio</span><span class="lado"><i data-lucide="share-2"></i><i data-lucide="x"></i></span></div>
+          <div class="corpo">
+            <div class="capa-escura"><div class="topo-c"><span class="sup">Cerrado Raiz Running</span><span class="tag aviso sm">Aguardando resultado</span></div><p class="t3">Desafio Cerrado Raiz</p><p class="cap" style="color:var(--text-inverse-muted)">16/11 a 12/12 · 6 participantes</p></div>
+            <div class="card bege"><p class="b2">O desafio fechou. Escolha quem ganha os prêmios da organização e divulgue o resultado.</p></div>
+            <p class="t3">Prêmios</p>
+            <div class="card col" style="gap:0;padding:0 16px">
+              <div class="acao-l"><i data-lucide="trophy" style="color:var(--primary)"></i><div class="grow"><p class="b2m">Raiz de Ouro</p><p class="cap muted">Mais pontos · automático · Juliana Souza</p></div></div>
+              <div class="acao-l"><i data-lucide="trophy" style="color:var(--primary)"></i><div class="grow"><p class="b2m">Raiz Constante</p><p class="cap muted">Mais missões cumpridas · automático · Juliana Souza</p></div></div>
+              <div class="acao-l"><i data-lucide="trophy" style="color:var(--primary)"></i><div class="grow"><p class="b2m">Raiz Superação</p><p class="cap muted">Escolha da organização</p></div><button class="btn sm inline contorno">Escolher</button></div>
+            </div>
+          </div>
+          <div class="rodape"><button class="btn off">Divulgar resultado</button></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= NAVEGADOR ======================= -->
+<section class="trilho-fluxo web" data-plataforma="navegador">
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Novo desafio</b><span>No menu Disputas › Desafios de missões, clique em "Novo desafio". O assistente é o mesmo do app, em três passos.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/missoes/missoes-w1-informacoes-1440.jpg" alt="Novo desafio no navegador, passo Informações, com o Desafio de Verão de 17/11 a 14/12"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Missões</b><span>Clique num dia para abrir a janela da missão: tipo, nome, tempo mínimo e pontos. "Salvar missão" volta pra semana.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/missoes/missoes-w2-folha-missao-1440.jpg" alt="Janela da terça-feira, 17/11, com Mobilidade, 20 minutos e 10 pontos"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="duvidas">
+  <h2>Dúvidas comuns</h2>
+  <div class="lista">
+    <details><summary>Professor pode criar desafio?</summary><p>Pode, e também gerencia os inscritos. Patrocínios, despesas, recebido e o relatório ficam só com o dono, o administrador e o gerente.</p></details>
+    <details><summary>Posso mudar o período depois de publicar?</summary><p>Não. Pelo Editar você ainda muda o nome e as missões dos dias que não passaram; o período fica.</p></details>
+    <details><summary>E se alguém marcar missão que não fez?</summary><p>O "Fiz a missão" é autodeclarado. Abra o registro em Participantes e toque em "Anular registro": os pontos saem do ranking e a pessoa é avisada.</p></details>
+    <details><summary>Recebi a entrada em dinheiro. Como ponho a pessoa no desafio?</summary><p>Em Inscritos, "Adicionar inscrito": busque a pessoa e marque como pago por fora. Ela entra na hora, sem passar pelo app.</p></details>
+    <details><summary>Quem sai recebe o dinheiro de volta?</summary><p>Não. Só a entrada que um amigo pagou volta pra quem pagou, se a pessoa sair antes do primeiro dia. Se você cancelar o desafio, todos recebem de volta.</p></details>
+    <details><summary>Ganho um vídeo pra divulgar?</summary><p>Sim. Todo desafio aberto ganha um vídeo de "como se inscrever", com a capa, as datas, a entrada, as missões e os prêmios, pra baixar e postar.</p></details>
+  </div>
+</section>
+
+<script src="../kit.js"></script>
+</body>
+</html>

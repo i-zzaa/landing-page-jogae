@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vendas e recebimentos · Manual do Desafiaê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.28.0/dist/umd/lucide.min.js"></script>
+<style>
+  /* CSS só desta página, com as variáveis do kit */
+  .hdr svg { width: 24px; height: 24px; }
+  /* opção de provedor (components/receiving/ReceivingScreen.tsx, ProviderOption + ChargingList) */
+  .provedor { border: 2px solid var(--primary); background: var(--primary-wash); border-radius: 12px; padding: 16px; display: grid; gap: 12px; }
+  .cobranca { background: var(--surface-alt); border-radius: 10px; padding: 4px 12px; }
+  .cobranca > div { padding: 8px 0; border-bottom: 1px solid var(--border); display: grid; gap: 2px; }
+  .cobranca > div:last-child { border-bottom: 0; }
+  .ic-quad { width: 44px; height: 44px; border-radius: 10px; background: var(--primary-wash); color: var(--primary); display: flex; align-items: center; justify-content: center; flex: none; }
+  .ic-quad.ok { background: var(--success-soft); color: var(--success); }
+  .ic-quad svg { width: 22px; height: 22px; }
+  .rodape-app { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 34px; background: var(--background); }
+  /* painel web: menu próprio do fotógrafo (Painel, Dinheiro, Ajustes) */
+  .shell-sub h3 { color: var(--text-inverse); }
+  .lista-ok { display: grid; gap: 6px; }
+  .lista-ok .row { gap: 8px; } .lista-ok svg { width: 16px; height: 16px; color: var(--success); }
+  .lateral { width: 250px; flex: none; }
+</style>
+</head>
+<body>
+<header id="proto" data-lado="fotografo" data-fluxo="vendas"></header>
+
+<section class="intro">
+  <div class="lado">Fotógrafo</div>
+  <h1>Vendas e recebimentos</h1>
+  <p>O atleta compra no navegador, por Pix ou cartão, e a sua parte cai direto no seu Mercado Pago. No painel você acompanha quanto entrou no mês e, em cada pasta, quem comprou o quê, com o WhatsApp pra falar com a pessoa.</p>
+  <ul class="regras">
+    <li>Cada venda é dividida na hora: a sua parte cai no seu Mercado Pago e a taxa do Desafiaê (10%) sai do que você recebe. A arena não recebe nada. A tarifa do Mercado Pago é à parte.</li>
+    <li>Sem o Mercado Pago conectado você monta a pasta, mas não publica.</li>
+    <li>Desconectado, a pasta publicada continua no ar, mas ninguém consegue comprar. O que já foi pago continua na sua conta.</li>
+    <li>O painel mostra quanto entrou no mês (já sem a taxa), quantos atletas foram encontrados nas pastas do mês e quantos deles compraram.</li>
+    <li>Em Vendas, cada atleta que comprou aparece com o nome completo, o WhatsApp que deu na compra e as miniaturas do que levou. Quem comprou sem conta aparece igual, agrupado pelo e-mail. Use o contato só pra falar das fotos.</li>
+    <li>Compra feita antes de a compra pedir o WhatsApp aparece sem o número.</li>
+  </ul>
+  <div class="plataforma"></div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="passos">
+
+    <!-- 1 RECEBIMENTOS SEM CONTA (montada) -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Conectar o Mercado Pago</b><span>No painel, "Escolher a conta de recebimento" (ou Recebimentos, no perfil) abre esta tela. O Mercado Pago já vem escolhido, com o que cada forma de pagamento custa. Toque em "Continuar com Mercado Pago", autorize no site deles e você volta pro app com a conta conectada.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body">
+          <div class="hdr"><span class="lado"></span><span class="titulo">Recebimentos</span><span class="lado"><i data-lucide="x"></i></span></div>
+          <p class="b2 muted">É pra onde vai o valor das suas vendas de fotos e vídeos. O dinheiro cai direto na sua conta, já sem a taxa do Desafiaê.</p>
+          <div class="provedor">
+            <div class="row"><span class="radio on"></span><div class="grow"><p class="b1m">Mercado Pago</p><p class="cap muted">Use a sua conta Mercado Pago. Você autoriza no site deles e já pode vender suas fotos e vídeos.</p></div></div>
+            <div class="cobranca">
+              <div><span class="cap muted">Taxa do Mercado Pago</span><span class="b2m">Sai do que você recebe</span></div>
+              <div><span class="cap muted">Pix</span><span class="b2m">Cliente paga o preço anunciado</span></div>
+              <div><span class="cap muted">Cartão</span><span class="b2m">Cliente paga o preço anunciado; a taxa do cartão sai de você</span></div>
+              <div><span class="cap muted">Dinheiro</span><span class="b2m">Na conta Mercado Pago</span></div>
+            </div>
+          </div>
+          <p class="nota"><i data-lucide="info"></i>Sem conta aprovada, a venda de fotos e vídeos não liga.</p>
+        </div>
+        <div class="rodape-app"><div class="btn">Continuar com Mercado Pago</div></div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 2 CONECTADO -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Conta conectada</b><span>De volta, Recebimentos mostra "Conectado" e o e-mail da conta. Abrindo a tela de novo, você vê a conta ativa, "Trocar conta" (pra autorizar outra conta do Mercado Pago) e "Desconectar".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotografo/44-recebimentos-conectado.jpg" alt="Perfil com Recebimentos conectado em lente.jornada@exemplo.com e o aceite do direito de imagem marcado"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 3 PAINEL -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>O mês no painel</b><span>O card preto mostra quanto entrou no mês pra você, já sem a taxa, as vendas, os atletas encontrados e quantos % deles compraram. Embaixo vêm os avisos: pasta que não está no ar (e o que falta pra publicar) e pasta cuja busca por rosto acaba em poucos dias, com o link pra divulgar. Em "Suas pastas", cada uma diz quantos compraram e quanto rendeu.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotografo/40-painel.jpg" alt="Painel de Lucas Prado Fotografia com R$ 24,14 em novembro, os avisos das pastas e Suas pastas"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 4 VENDAS -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Vendas da pasta</b><span>Abra a pasta e role até "Vendas": uma linha por atleta, com o nome completo, quantos arquivos levou, quanto você recebeu e as miniaturas. "WhatsApp" abre a conversa com o número que ele deu na compra.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotografo/41-vendas-whatsapp.jpg" alt="Pasta Open de Verão Maré Alta com a venda de Bruna Mendes, 2 fotos, R$ 19,44 e o botão WhatsApp"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 5 SEM WHATSAPP -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>Compra sem WhatsApp</b><span>Quem comprou antes de a compra pedir o número aparece com "Sem WhatsApp: comprou antes de a compra pedir o número."</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotografo/42-vendas-sem-whatsapp.jpg" alt="Venda de Julia Costa com 2 fotos e o aviso Sem WhatsApp"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 6 EDITAR PREÇOS -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">6</div>
+        <div class="passo-txt"><b>Mudar os preços</b><span>Em "Preços", "Editar" abre a foto, o vídeo, o pacote e as faixas de desconto da pasta, com quanto você recebe em cada um. "Salvar preços" vale pras próximas compras; "Cancelar" desiste.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotografo/43-editar-precos.jpg" alt="Preços da pasta em edição com foto, vídeo, pacote e duas faixas de desconto"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="navegador">
+  <div class="passos">
+
+    <!-- 1 RECEBIMENTOS SEM CONTA (montada) -->
+    <div class="passo web">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Recebimentos, sem conta</b><span>Em Dinheiro › Recebimentos, o card do Mercado Pago mostra como funciona e o que cada forma de pagamento custa. À direita, a taxa do Desafiaê nas vendas de fotos e vídeos. Clique em "Conectar com Mercado Pago" e autorize no site deles: você volta direto pro painel.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser">
+        <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>app.desafiae.com/player-mercado-pago</div></div>
+        <div class="browser-body">
+          <div class="shell">
+            <div class="shell-menu">
+              <div class="shell-trilho"><img class="logo" src="../img/logo-simbolo-laranja.png" alt=""><div class="it"><i data-lucide="layout-dashboard"></i>Painel</div><div class="it ativo"><i data-lucide="wallet"></i>Dinheiro</div><div class="esp"></div><div class="it"><i data-lucide="settings"></i>Ajustes</div></div>
+              <div class="shell-sub"><h3>Dinheiro</h3><div class="it ativo">Recebimentos</div></div>
+              <svg class="shell-fio"></svg>
+            </div>
+            <div class="shell-conteudo">
+              <div class="painel-cab"><div class="textos"><p class="t1">Recebimentos</p><p class="b2 muted">Onde caem as suas vendas de fotos e vídeos</p></div></div>
+              <div class="row top" style="gap:16px">
+                <div class="card col" style="width:330px">
+                  <div class="row"><span class="ic-quad"><i data-lucide="wallet"></i></span><div><p class="b1m">Mercado Pago</p><p class="cap muted">Conta que você já tem</p></div></div>
+                  <div class="lista-ok"><div class="row"><i data-lucide="check"></i><span class="b2">Você autoriza no site do Mercado Pago</span></div><div class="row"><i data-lucide="check"></i><span class="b2">Recebe a partir da autorização</span></div></div>
+                  <div class="cobranca">
+                    <div><span class="cap muted">Taxa do Mercado Pago</span><span class="b2m">Sai do que você recebe</span></div>
+                    <div><span class="cap muted">Pix</span><span class="b2m">Cliente paga o preço anunciado</span></div>
+                    <div><span class="cap muted">Cartão</span><span class="b2m">Cliente paga o preço anunciado; a taxa do cartão sai de você</span></div>
+                    <div><span class="cap muted">Dinheiro</span><span class="b2m">Na conta Mercado Pago</span></div>
+                  </div>
+                  <span class="btn contorno inline" style="align-self:flex-start">Conectar com Mercado Pago</span>
+                </div>
+                <div class="grow"></div>
+                <div class="card col g8 lateral"><p class="t3">Taxa do Desafiaê</p><div><p class="t2 laranja">10%</p><p class="cap muted">Vendas de fotos e vídeos</p></div><p class="cap muted">Sai do que você recebe; a arena não recebe nada.</p></div>
+              </div>
+              <p class="nota"><i data-lucide="info"></i>Sem conta aprovada, a venda de fotos e vídeos não liga.</p>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 2 RECEBIMENTOS CONECTADO (montada) -->
+    <div class="passo web">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Recebimentos, conectado</b><span>Conectada, a tela mostra o Mercado Pago "Ativo" com o e-mail da conta, "Trocar conta" e "Desconectar". Embaixo, o lembrete de que, desconectado, a pasta segue no ar mas ninguém consegue comprar.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser">
+        <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>app.desafiae.com/player-mercado-pago</div></div>
+        <div class="browser-body">
+          <div class="shell">
+            <div class="shell-menu">
+              <div class="shell-trilho"><img class="logo" src="../img/logo-simbolo-laranja.png" alt=""><div class="it"><i data-lucide="layout-dashboard"></i>Painel</div><div class="it ativo"><i data-lucide="wallet"></i>Dinheiro</div><div class="esp"></div><div class="it"><i data-lucide="settings"></i>Ajustes</div></div>
+              <div class="shell-sub"><h3>Dinheiro</h3><div class="it ativo">Recebimentos</div></div>
+              <svg class="shell-fio"></svg>
+            </div>
+            <div class="shell-conteudo">
+              <div class="painel-cab"><div class="textos"><p class="t1">Recebimentos</p><p class="b2 muted">Onde caem as suas vendas de fotos e vídeos</p></div></div>
+              <div class="card row">
+                <span class="ic-quad ok"><i data-lucide="circle-check"></i></span>
+                <div class="grow"><div class="row" style="gap:8px"><p class="b1m">Mercado Pago</p><span class="tag ok">Ativo</span></div><p class="b2 muted">lucas@exemplo.com</p></div>
+                <span class="b2m laranja">Trocar conta</span><span class="b2m laranja">Desconectar</span>
+              </div>
+              <p class="cap muted">Desconectado, a pasta publicada continua no ar, mas ninguém consegue comprar. O que já foi pago continua na sua conta.</p>
+              <div class="row top"><div class="grow"></div><div class="card col g8 lateral"><p class="t3">Taxa do Desafiaê</p><div><p class="t2 laranja">10%</p><p class="cap muted">Vendas de fotos e vídeos</p></div><p class="cap muted">Sai do que você recebe; a arena não recebe nada.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 3 INÍCIO -->
+    <div class="passo web">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Início do painel</b><span>Em Painel › Início ficam o mês (quanto entrou pra você, vendas, encontrados e quantos compraram), os avisos das pastas e "Suas pastas" em cards, com a situação ("No ar" ou "Sem publicar") e quanto cada uma rendeu. À direita, os torneios da cidade e o card do seu perfil público. "Nova pasta" fica no topo.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/fotografo/50-web-inicio.jpg" alt="Início do painel web de Lucas Prado Fotografia com R$ 36,21 em dezembro, avisos, Suas pastas e Torneios em Brasília"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 4 VENDAS EM TABELA -->
+    <div class="passo web">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Vendas em tabela</b><span>Na pasta, "Vendas" vira tabela: Atleta (nome e quantos arquivos), WhatsApp (clique pra abrir a conversa), Levou (as miniaturas) e quanto você recebe. À direita, os atletas encontrados, os arquivos, o total de vendas, o link e os preços.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/fotografo/51-web-pasta-vendas.jpg" alt="Pasta Open de Verão Maré Alta no painel web com a tabela de vendas de Julia Costa, o WhatsApp e as miniaturas"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="duvidas">
+  <h2>Dúvidas comuns</h2>
+  <div class="lista">
+    <details><summary>Quanto o Desafiaê cobra?</summary><p>10% de cada venda, já descontados do que você recebe. A tarifa do Mercado Pago é à parte, e no cartão ela sai de você. O desconto do plano não vale pra venda de fotos.</p></details>
+    <details><summary>Quando o dinheiro cai?</summary><p>A sua parte cai direto na sua conta Mercado Pago a cada venda paga, já sem a taxa.</p></details>
+    <details><summary>Desconectei o Mercado Pago. O que acontece com as pastas?</summary><p>Elas continuam no ar, mas ninguém consegue comprar até você conectar de novo. O que já foi pago continua na sua conta.</p></details>
+    <details><summary>Posso trocar a conta do Mercado Pago?</summary><p>Sim. Em Recebimentos, "Trocar conta" pede a autorização da outra conta.</p></details>
+    <details><summary>Quem comprou sem conta aparece nas vendas?</summary><p>Aparece igual a quem tem conta, com o nome, o WhatsApp e o que levou, agrupado pelo e-mail.</p></details>
+    <details><summary>Posso usar o WhatsApp de quem comprou pra divulgar meu trabalho?</summary><p>Não. O atleta é avisado no pagamento que o contato vai pra você falar sobre as fotos: entrega, foto que faltou. Use só pra isso.</p></details>
+  </div>
+</section>
+
+<script src="../kit.js"></script>
+</body>
+</html>

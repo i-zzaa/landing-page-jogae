@@ -105,6 +105,24 @@
   .form720 { width: 100%; max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
   .contador { display: inline-flex; align-items: center; gap: 16px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--border); justify-self: start; }
   .contador svg { width: 20px; height: 20px; }
+  /* topo da aula: data em bloco, mascote da modalidade e barra de vagas */
+  .aula-topo { display: grid; gap: 10px; }
+  .aula-topo .linha { display: flex; align-items: flex-start; gap: 12px; }
+  .bloco-data { width: 52px; flex: none; padding: 6px 0; border-radius: 10px; background: var(--primary); color: var(--text-inverse); display: flex; flex-direction: column; align-items: center; }
+  .bloco-data b { font: 600 20px/24px var(--font); }
+  .bloco-data span { font: 400 11px/14px var(--font); }
+  .aula-topo .mascote { width: 48px; height: 66px; object-fit: contain; flex: none; }
+  .barra-vagas { height: 6px; border-radius: 999px; background: var(--surface-alt); overflow: hidden; }
+  .barra-vagas i { display: block; height: 100%; background: var(--primary); border-radius: 999px; }
+  /* foto do aluno com o selo de como entrou */
+  .ava-selo { position: relative; flex: none; }
+  .ava-selo .selo { position: absolute; right: -3px; bottom: -3px; width: 16px; height: 16px; border-radius: 999px; border: 2px solid var(--surface); display: flex; align-items: center; justify-content: center; color: var(--text-inverse); background: var(--primary); }
+  .ava-selo .selo.avulso { background: var(--secondary); }
+  .ava-selo .selo svg { width: 9px; height: 9px; }
+  .linha-mod { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+  .linha-mod .ic-mod { width: 40px; height: 40px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; flex: none; }
+  .linha-mod .ic-mod svg { width: 20px; height: 20px; }
+  .toggle-l { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 </style>
 </head>
 <body>
@@ -113,18 +131,23 @@
 <section class="intro">
   <div class="lado"></div>
   <h1>Aulas e check-in</h1>
-  <p>Você cria as turmas com professor, dias, horário e vagas, e as aulas aparecem na agenda da arena. No dia, você, a recepção ou o professor faz a chamada pela lista ou lendo o QR do ingresso do aluno. Tudo fica em Ajustes, em "Aulas".</p>
+  <p>Você cria as turmas com professor, dias, horário e vagas, e as aulas aparecem na agenda da arena. No dia, você, a recepção ou o professor faz a chamada pela lista ou lendo o QR do ingresso do aluno. Tudo fica em Ajustes, em "Aulas". Cada turma escolhe quando abre para agendar, e em "Planos de alunos" você liga a reposição de aulas, para o aluno que desmarca no prazo repor em outra aula.</p>
   <ul class="regras">
     <li>Aulas valem em todos os planos da arena, a partir do Básico.</li>
     <li>Se a turma usa quadra, a aula ocupa o horário na agenda. Se a quadra já estiver ocupada em alguma data, o app mostra o que está lá e você decide se segue.</li>
-    <li>Turma aberta: quem tem plano que cobre a turma se inscreve a partir de 24 horas antes; sem plano, paga a aula avulsa pelo app, se a turma tiver preço avulso.</li>
-    <li>Turma fixa: só os alunos da lista que você monta. Eles entram sozinhos em todas as aulas, sem plano e sem a janela de 24 horas; ninguém de fora entra e não tem aula avulsa. O aluno fixo pode desmarcar uma aula e voltar para ela enquanto não começou.</li>
+    <li>Turma aberta: quem tem plano que cobre a turma se inscreve quando a aula abre para agendar; sem plano, paga a aula avulsa pelo app, se a turma tiver preço avulso.</li>
+    <li>Janela de agendamento: cada turma escolhe quando a aula abre para agendar, 24 horas (o padrão), 2, 3 ou 7 dias antes, e fecha no início dela. Vale para a inscrição e a reposição do aluno, para "Aulas perto de você", para o aviso de inscrição aberta e para TotalPass e Wellhub.</li>
+    <li>Turma fixa: só os alunos da lista que você monta. Eles entram sozinhos em todas as aulas, sem plano e sem a janela de agendamento; ninguém de fora entra e não tem aula avulsa. O aluno fixo pode desmarcar uma aula e voltar para ela enquanto não começou.</li>
     <li>A turma aceita um, vários ou qualquer nível. Quem se inscreve sozinho precisa ter um desses níveis na modalidade; quando a arena põe o aluno na lista ou na aula, o nível não é conferido.</li>
     <li>A equipe (gestão, recepção ou o professor da aula) pode pôr um aluno na aula até ela acabar. Com plano que cobre a turma, conta no plano; sem plano, o acerto é com a arena, fora do app.</li>
     <li>Só conta como presença quem fez check-in na aula. Estar inscrito não basta. Gestão, recepção e professor marcam a presença do dia da aula até 48 horas depois do fim.</li>
     <li>Com TotalPass ou Wellhub (plano Elite), cada um tem um limite de vagas por turma, que conta na lotação. Na turma fixa, eles só pegam a vaga de quem desmarcou.</li>
     <li>O professor vê só as aulas e turmas dele e não cria nem edita turma. Cobrar mensalidade vencida é com a gestão da arena.</li>
     <li>Ao cancelar uma aula ou encerrar uma turma, os inscritos são avisados, e quem pagou aula avulsa recebe o dinheiro de volta. Quem está inscrito recebe um lembrete 1 hora antes da aula.</li>
+    <li>Na aula, cada aluno aparece com a foto e um selo no canto: chapéu laranja para quem é da turma (plano ou turma fixa) e ingresso escuro para quem entrou avulso, pela equipe ou com reposição.</li>
+    <li>Reposição de aulas (opcional, desligada até você ligar, só a gestão configura): quem desmarca no prazo uma aula do plano, da turma fixa ou posta pela equipe ganha 1 reposição. Você escolhe até quantas horas antes dá para desmarcar (padrão 2h), a validade em dias contada da aula perdida (padrão 30) e, se quiser, um limite por mês. Fora do prazo, na lista de espera e na aula avulsa não há reposição.</li>
+    <li>A reposição vale numa aula da mesma arena até a validade: numa turma que um plano do aluno cobre ou, sem plano, numa turma da mesma modalidade. Confere o nível, a janela de agendamento e a vaga (lotada, vai para a lista de espera) e não conta no limite da semana do plano.</li>
+    <li>Aula cancelada pela arena sempre dá reposição a quem estava inscrito pelo plano ou pela turma fixa, mesmo com a reposição desligada. Encerrar a turma não dá. O aluno é avisado 3 dias antes de a reposição vencer.</li>
   </ul>
   <div class="plataforma"></div>
 </section>
@@ -197,7 +220,7 @@
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">3</div>
-        <div class="passo-txt"><b>Nova turma</b><span>Preencha nome, modalidade, níveis, professor, quadra, dias, horário, período, vagas, quem entra, fila, aula avulsa e os planos que dão acesso. Se você começou pela agenda, quadra, dia e hora já vêm preenchidos.</span><span class="ramo">Alternativa</span><span>Em "Quem entra", escolha "Fixa" para a turma ser só dos alunos da lista: aparece "Alunos da turma", com "Adicionar alunos". Com TotalPass ou Wellhub conectados, a turma também tem o número de vagas que cada um pode vender (0 tira a turma daquele app).</span></div>
+        <div class="passo-txt"><b>Nova turma</b><span>Preencha nome, modalidade, níveis, professor, quadra, dias, horário, período, vagas, quem entra, fila, aula avulsa e os planos que dão acesso. Em "Abre pra agendar", escolha quando a aula abre para inscrição: 24 horas (o padrão), 2, 3 ou 7 dias antes. Se você começou pela agenda, quadra, dia e hora já vêm preenchidos.</span><span class="ramo">Alternativa</span><span>Em "Quem entra", escolha "Fixa" para a turma ser só dos alunos da lista: aparece "Alunos da turma", com "Adicionar alunos". Na turma fixa, a janela vale só para as vagas dos agregadores. Com TotalPass ou Wellhub conectados, a turma também tem o número de vagas que cada um pode vender (0 tira a turma daquele app) e até quando quem reservou por eles cancela sem contar falta.</span></div>
       </div>
       <div class="phone longo"><div class="screen">
         <div class="screen-body" style="gap:16px">
@@ -213,10 +236,11 @@
           <div class="col g8"><p class="b2m muted">Termina em (opcional)</p><div class="campo-sel"><i data-lucide="calendar" class="ic-l"></i><span class="ph">Selecione data e hora</span></div></div>
           <p class="cap muted" style="margin-top:-8px">Sem data final, a turma segue sem prazo: as aulas ficam sempre marcadas com um ano de antecedência.</p>
           <div class="col"><p class="t3">Vagas</p><div class="stepper"><i data-lucide="minus"></i><p class="t3">8</p><i data-lucide="plus"></i></div></div>
-          <div class="col g8"><p class="t3" style="margin-bottom:4px">Quem entra</p><div class="seg-app"><span class="on">Aberta</span><span>Fixa</span></div><p class="cap muted">Quem tem plano se inscreve até 24h antes; sem plano, paga a aula avulsa.</p></div>
+          <div class="col g8"><p class="t3" style="margin-bottom:4px">Quem entra</p><div class="seg-app"><span class="on">Aberta</span><span>Fixa</span></div><p class="cap muted">Quem tem plano se inscreve quando a aula abre pra agendar; sem plano, paga a aula avulsa.</p></div>
           <div class="row top" style="gap:8px"><span class="caixa on"><i data-lucide="check"></i></span><p class="b2">Lista de espera quando lotar</p></div>
           <div class="col g8"><div class="input">45,00</div><p class="cap muted">Quem não tem plano que cubra a turma paga a aula avulsa pelo app. Sem preço, só quem tem plano.</p></div>
           <div class="col g8"><div><p class="t3" style="margin-bottom:12px">Planos que dão acesso</p><p class="cap muted">Sem nenhum marcado, vale qualquer plano da modalidade.</p></div><div class="chips"><span class="chip sel-app">Futevôlei 2x</span><span class="chip">Livre futevôlei</span></div></div>
+          <div class="col g8"><div><p class="t3" style="margin-bottom:12px">Abre pra agendar</p><p class="cap muted">Quando alunos e agregadores (TotalPass, Wellhub) podem agendar a aula. Fecha no início dela.</p></div><div class="campo-sel"><i data-lucide="calendar-clock" class="ic-l"></i><span>2 dias antes</span><i data-lucide="chevron-down"></i></div></div>
           <div class="input area"><span class="ph">Observações (opcional)</span></div>
           <div class="rodape-tela"><button class="btn claro">Criar turma</button></div>
         </div>
@@ -280,27 +304,31 @@
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">6</div>
-        <div class="passo-txt"><b>Aula</b><span>Os alunos aparecem por situação. No dia, toque em "Marcar chegada" (ou "Desfazer"); dá para acertar a presença até 48 horas depois do fim. Antes de a aula começar, o X tira o aluno. "Adicionar aluno", em Inscritos, põe na aula quem pediu no balcão ou chegou na hora: com plano que cobre a turma, entra pelo plano; sem plano, entra "Pela equipe" e o acerto é fora do app. A gestão pode editar ou cancelar só esta aula.</span><span class="ramo">Alternativa</span><span>Na turma fixa, quem desmarcou fica em "Não vão"; "Pôr de volta" devolve o aluno para a aula.</span></div>
+        <div class="passo-txt"><b>Aula</b><span>Os alunos aparecem por situação. No dia, toque em "Marcar chegada" (ou "Desfazer"); dá para acertar a presença até 48 horas depois do fim. Antes de a aula começar, o X tira o aluno. "Adicionar aluno", em Inscritos, põe na aula quem pediu no balcão ou chegou na hora: com plano que cobre a turma, entra pelo plano; sem plano, entra "Pela equipe" e o acerto é fora do app. A gestão pode editar ou cancelar só esta aula: ao cancelar, os inscritos são avisados, quem é do plano ou da turma fixa ganha uma reposição e quem pagou avulsa recebe o estorno.</span><span>No topo, a data em bloco, o mascote da modalidade e a barra de vagas. Cada aluno vem com a foto e o selo de como entrou: chapéu laranja para aluno da turma (plano ou turma fixa), ingresso escuro para quem entrou avulso, pela equipe ou com reposição; a linha embaixo do nome diz qual.</span><span class="ramo">Alternativa</span><span>Na turma fixa, quem desmarcou fica em "Não vão"; "Pôr de volta" devolve o aluno para a aula.</span></div>
       </div>
       <div class="phone longo"><div class="screen">
         <div class="screen-body" style="gap:12px">
           <div class="scr-hdr"><i data-lucide="arrow-left"></i><p class="t3">Futevôlei intermediário</p><i data-lucide="x"></i></div>
-          <div class="card col g4"><p class="t3">28/09 · 19:00 – 20:00</p><p class="b2 muted">Futevôlei · Léo Andrade · Quadra 2</p><p class="b2 muted">6/8 vagas · 1 na fila</p></div>
+          <div class="card aula-topo">
+            <div class="linha"><div class="bloco-data"><b>28</b><span>SET</span><span>seg.</span></div><div class="grow col" style="gap:2px"><p class="t3">19:00 – 20:00</p><p class="b2m laranja">Futevôlei</p><p class="cap muted">Léo Andrade · Quadra 2</p></div><img class="mascote" src="../img/mascote-futevolei.png" alt=""></div>
+            <div class="barra-vagas"><i style="width:75%"></i></div>
+            <p class="cap muted">6/8 vagas · 1 na fila</p>
+          </div>
           <div class="col g8">
             <p class="t3" style="margin-bottom:4px">Inscritos (5)</p>
-            <div class="card aluno" style="padding:12px 16px"><div class="grow"><p class="b1m">Bia Moreira</p><p class="cap muted">Plano · presente às 18:52</p></div><button class="btn terciario claro" style="width:auto">Desfazer</button></div>
-            <div class="card aluno" style="padding:12px 16px"><div class="grow"><p class="b1m">Duda Martins</p><p class="cap muted">Vinculado</p></div><button class="btn contorno-laranja claro mini">Marcar chegada</button><i data-lucide="x"></i></div>
-            <div class="card aluno" style="padding:12px 16px"><div class="grow"><p class="b1m">Nanda Ribeiro</p><p class="cap muted">Plano</p></div><button class="btn contorno-laranja claro mini">Marcar chegada</button><i data-lucide="x"></i></div>
-            <div class="card aluno" style="padding:12px 16px"><div class="grow"><p class="b1m">Gui Barros</p><p class="cap muted">Avulsa</p></div><button class="btn contorno-laranja claro mini">Marcar chegada</button><i data-lucide="x"></i></div>
-            <div class="card aluno" style="padding:12px 16px"><div class="grow"><p class="b1m">Pedro Salles</p><p class="cap muted">Plano</p></div><button class="btn contorno-laranja claro mini">Marcar chegada</button><i data-lucide="x"></i></div>
+            <div class="card aluno" style="padding:12px 16px"><span class="ava-selo"><span class="avatar md">B</span><span class="selo"><i data-lucide="graduation-cap"></i></span></span><div class="grow"><p class="b1m">Bia Moreira</p><p class="cap muted">Plano · presente às 18:52</p></div><button class="btn terciario claro" style="width:auto">Desfazer</button></div>
+            <div class="card aluno" style="padding:12px 16px"><span class="ava-selo"><span class="avatar md">D</span><span class="selo"><i data-lucide="graduation-cap"></i></span></span><div class="grow"><p class="b1m">Duda Martins</p><p class="cap muted">Vinculado</p></div><button class="btn contorno-laranja claro mini">Marcar chegada</button><i data-lucide="x"></i></div>
+            <div class="card aluno" style="padding:12px 16px"><span class="ava-selo"><span class="avatar md">N</span><span class="selo"><i data-lucide="graduation-cap"></i></span></span><div class="grow"><p class="b1m">Nanda Ribeiro</p><p class="cap muted">Plano</p></div><button class="btn contorno-laranja claro mini">Marcar chegada</button><i data-lucide="x"></i></div>
+            <div class="card aluno" style="padding:12px 16px"><span class="ava-selo"><span class="avatar md">G</span><span class="selo avulso"><i data-lucide="ticket"></i></span></span><div class="grow"><p class="b1m">Gui Barros</p><p class="cap muted">Avulsa</p></div><button class="btn contorno-laranja claro mini">Marcar chegada</button><i data-lucide="x"></i></div>
+            <div class="card aluno" style="padding:12px 16px"><span class="ava-selo"><span class="avatar md">P</span><span class="selo"><i data-lucide="graduation-cap"></i></span></span><div class="grow"><p class="b1m">Pedro Salles</p><p class="cap muted">Plano</p></div><button class="btn contorno-laranja claro mini">Marcar chegada</button><i data-lucide="x"></i></div>
           </div>
           <div class="col g8">
             <p class="t3" style="margin-bottom:4px">Aguardando pagamento (1)</p>
-            <div class="card aluno" style="padding:12px 16px"><div class="grow"><p class="b1m">Vini Rocha</p><p class="cap muted">Avulsa</p></div><i data-lucide="x"></i></div>
+            <div class="card aluno" style="padding:12px 16px"><span class="ava-selo"><span class="avatar md">V</span><span class="selo avulso"><i data-lucide="ticket"></i></span></span><div class="grow"><p class="b1m">Vini Rocha</p><p class="cap muted">Avulsa</p></div><i data-lucide="x"></i></div>
           </div>
           <div class="col g8">
             <p class="t3" style="margin-bottom:4px">Lista de espera (1)</p>
-            <div class="card aluno" style="padding:12px 16px"><div class="grow"><p class="b1m">Caio Nunes</p><p class="cap muted">Avulsa</p></div><i data-lucide="x"></i></div>
+            <div class="card aluno" style="padding:12px 16px"><span class="ava-selo"><span class="avatar md">C</span><span class="selo avulso"><i data-lucide="ticket"></i></span></span><div class="grow"><p class="b1m">Caio Nunes</p><p class="cap muted">Avulsa</p></div><i data-lucide="x"></i></div>
           </div>
           <div class="rodape-tela"><button class="btn claro"><i data-lucide="camera"></i>Check-in pela câmera</button><button class="btn contorno-laranja claro">Editar só esta aula</button><button class="btn terciario claro">Cancelar esta aula</button></div>
         </div>
@@ -425,6 +453,39 @@
       </div></div>
     </div>
 
+
+    <div class="seta"></div>
+
+    <!-- 12 Planos de alunos: reposição -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">12</div>
+        <div class="passo-txt"><b>Reposição de aulas</b><span>Em Ajustes, abra "Planos de alunos". O primeiro card é "Reposição de aulas", que começa desligada. Toque nele para configurar (só a gestão vê e mexe).</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/reposicao/10-planos-reposicao-desligada.jpg" alt="Planos de alunos com o card Reposição de aulas Desligada acima do plano Futevolei 2x E2E de R$ 180,00 por mês"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 13 Regra da reposição -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">13</div>
+        <div class="passo-txt"><b>Ligar a reposição</b><span>Ligue "Aluno pode repor aula" e ajuste "Desmarcar até" (horas antes da aula; depois disso a aula não vira reposição), "Validade" (dias depois da aula perdida) e, se quiser, "Limite por mês". Toque em "Salvar": o card passa a resumir a regra, como "Desmarcar até 2h antes · vale 30 dias · sem limite por mês".</span><span class="ramo">Alternativa</span><span>"Estender reposições" dá mais dias a todas as reposições livres que vencem num período; cada aluno recebe um aviso com a nova data.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/reposicao/12-regra-ligada.jpg" alt="Tela Reposição de aulas com Aluno pode repor aula ligado, Desmarcar até 2h antes, Validade 30 dias, Limite por mês desligado, o aviso de aula cancelada pela arena e os botões Salvar e Estender reposições"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 14 Reposições do aluno -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">14</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>Reposições de um aluno</b><span>Em "Meus atletas", o card do aluno mostra quantas reposições ele tem. Toque na linha para ver as guardadas e as usadas no mês, "Estender" uma delas ou "Dar reposição" na mão, com um motivo opcional que vai no aviso. A validade da reposição dada é a da regra, contada do dia.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/reposicao/42-reposicao-dada.jpg" alt="Folha Reposições de Bia Reposicao E2E com uma reposição Dada pela arena, Chuva no sábado, vence em 22/12, o link Estender e o botão Dar reposição"></div></div>
+    </div>
   </div>
 </section>
 
@@ -521,7 +582,7 @@
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">3</div>
-        <div class="passo-txt"><b>Nova turma</b><span>É o mesmo formulário do celular, numa coluna. O botão de criar fica no topo da página.</span></div>
+        <div class="passo-txt"><b>Nova turma</b><span>É o mesmo formulário do celular, numa coluna, com "Abre pra agendar" depois dos planos. O botão de criar fica no topo da página.</span></div>
       </div>
       <div class="browser-wrap"><div class="browser longo">
         <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>app.desafiae.com/arena-class-form</div></div>
@@ -541,10 +602,11 @@
                 <div class="col g8"><p class="b2m muted">Termina em (opcional)</p><div class="campo-sel"><i data-lucide="calendar" class="ic-l"></i><span class="ph">Selecione data e hora</span></div></div>
                 <p class="cap muted">Sem data final, a turma segue sem prazo: as aulas ficam sempre marcadas com um ano de antecedência.</p>
                 <div class="col"><p class="t3">Vagas</p><div class="stepper"><i data-lucide="minus"></i><p class="t3">8</p><i data-lucide="plus"></i></div></div>
-          <div class="col g8"><p class="t3" style="margin-bottom:4px">Quem entra</p><div class="seg-app"><span class="on">Aberta</span><span>Fixa</span></div><p class="cap muted">Quem tem plano se inscreve até 24h antes; sem plano, paga a aula avulsa.</p></div>
+          <div class="col g8"><p class="t3" style="margin-bottom:4px">Quem entra</p><div class="seg-app"><span class="on">Aberta</span><span>Fixa</span></div><p class="cap muted">Quem tem plano se inscreve quando a aula abre pra agendar; sem plano, paga a aula avulsa.</p></div>
                 <div class="row top" style="gap:8px"><span class="caixa on"><i data-lucide="check"></i></span><p class="b2">Lista de espera quando lotar</p></div>
                 <div class="col g8"><div class="input">45,00</div><p class="cap muted">Quem não tem plano que cubra a turma paga a aula avulsa pelo app. Sem preço, só quem tem plano.</p></div>
                 <div class="col g8"><div><p class="t3" style="margin-bottom:12px">Planos que dão acesso</p><p class="cap muted">Sem nenhum marcado, vale qualquer plano da modalidade.</p></div><div class="chips"><span class="chip sel-app">Futevôlei 2x</span><span class="chip">Livre futevôlei</span></div></div>
+                <div class="col g8"><div><p class="t3" style="margin-bottom:12px">Abre pra agendar</p><p class="cap muted">Quando alunos e agregadores (TotalPass, Wellhub) podem agendar a aula. Fecha no início dela.</p></div><div class="campo-sel"><i data-lucide="calendar-clock" class="ic-l"></i><span>2 dias antes</span><i data-lucide="chevron-down"></i></div></div>
                 <div class="input area"><span class="ph">Observações (opcional)</span></div>
               </div>
             </div>
@@ -610,10 +672,47 @@
 
     <div class="seta"></div>
 
-    <!-- W5 Sem plano -->
+    <!-- W5 Reposição -->
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">5</div>
+        <div class="passo-txt"><b>Reposição de aulas no painel</b><span>Em Pessoas, "Planos de alunos", o card "Reposição de aulas" fica acima dos planos e mostra a regra. Clique nele para abrir a regra no painel ao lado, com "Salvar" e "Estender reposições". A regra vale para as aulas desmarcadas depois de salvar.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser">
+        <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>app.desafiae.com/arena-student-plans</div></div>
+        <div class="browser-body">
+          <div class="shell" data-area="pessoas" data-item="Planos de alunos">
+            <div class="shell-conteudo" style="gap:0">
+              <div class="wcab"><div class="textos"><p class="t1">Planos de alunos</p><p class="b2 muted">Arena Maré Alta · 2 planos · 18 alunos</p></div><div class="acoes"><button class="btn inline claro">Novo plano</button><span class="sino"><i data-lucide="bell"></i></span></div></div>
+              <div class="wcorpo" style="margin-top:24px">
+                <div class="grow col g16">
+                  <div class="card linha-mod"><span class="ic-mod"><i data-lucide="calendar-sync"></i></span><div class="grow col" style="gap:2px"><p class="b1m">Reposição de aulas</p><p class="cap muted">Desmarcar até 2h antes · vale 30 dias · sem limite por mês</p></div><i data-lucide="chevron-right" class="ic muted"></i></div>
+                  <div class="row" style="gap:16px;align-items:stretch">
+                    <div class="card col g8 grow"><div class="row sb"><p class="b1m">Futevôlei 2x</p><span class="tag ok">Ativo</span></div><p class="cap muted">Futevôlei</p><p class="t3 laranja">R$ 180,00 <span class="b2 muted">/mês</span></p><p class="cap muted">2x por semana · 11 alunos ativos</p></div>
+                    <div class="card col g8 grow"><div class="row sb"><p class="b1m">Livre futevôlei</p><span class="tag ok">Ativo</span></div><p class="cap muted">Futevôlei</p><p class="t3 laranja">R$ 260,00 <span class="b2 muted">/mês</span></p><p class="cap muted">Sem limite · 7 alunos ativos</p></div>
+                  </div>
+                </div>
+                <div class="card wpainel w340">
+                  <div class="ptopo"><div class="grow"><p class="t2">Reposição de aulas</p><p class="cap muted">Vale pras aulas desmarcadas depois de salvar.</p></div><i data-lucide="x"></i></div>
+                  <div class="toggle-l"><div class="col" style="gap:2px"><p class="b1m">Aluno pode repor aula</p><p class="cap muted">Quem desmarca no prazo ganha uma reposição pra usar em outra aula.</p></div><span class="toggle on"></span></div>
+                  <div class="col g8"><div><p class="t3">Desmarcar até</p><p class="cap muted">Horas antes da aula. Depois disso a aula não vira reposição.</p></div><div class="stepper"><i data-lucide="minus"></i><p class="b1m">2h antes</p><i data-lucide="plus"></i></div></div>
+                  <div class="col g8"><div><p class="t3">Validade</p><p class="cap muted">Dias depois da aula perdida pra fazer a reposição.</p></div><div class="stepper"><i data-lucide="minus"></i><p class="b1m">30 dias</p><i data-lucide="plus"></i></div></div>
+                  <div class="toggle-l"><div class="col" style="gap:2px"><p class="t3">Limite por mês</p><p class="cap muted">Máximo de reposições que o aluno faz no mês.</p><p class="b2 muted">Sem limite</p></div><span class="toggle"></span></div>
+                  <div class="acoes-p"><button class="btn claro">Salvar</button><button class="btn contorno-laranja claro">Estender reposições</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- W6 Sem plano -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">6</div>
         <div class="passo-txt"><span class="ramo">Alternativa</span><b>Arena sem plano ativo</b><span>Aparece o mesmo cadeado do celular, inclusive se você abrir uma turma, aula ou chamada por um link direto.</span></div>
       </div>
       <div class="browser-wrap"><div class="browser">
@@ -639,10 +738,14 @@
   <div class="lista">
     <details><summary>Qual plano libera as aulas?</summary><p>Qualquer plano da arena, a partir do Básico. Sem plano ativo, a tela de aulas mostra um cadeado com o convite para o plano.</p></details>
     <details><summary>O professor pode criar ou editar turmas?</summary><p>Não. O professor vê só as aulas e turmas dele, faz a chamada e pode pôr um aluno na aula. Criar e editar turma é com a gestão da arena.</p></details>
-    <details><summary>Qual a diferença entre turma aberta e turma fixa?</summary><p>Na aberta, quem tem plano que cobre a turma se inscreve até 24 horas antes, e quem não tem paga a aula avulsa. Na fixa, só entram os alunos da lista que você monta: eles ficam inscritos em todas as aulas, sem plano, e podem desmarcar uma aula e voltar enquanto ela não começou.</p></details>
+    <details><summary>Qual a diferença entre turma aberta e turma fixa?</summary><p>Na aberta, quem tem plano que cobre a turma se inscreve quando a aula abre para agendar, e quem não tem paga a aula avulsa. Na fixa, só entram os alunos da lista que você monta: eles ficam inscritos em todas as aulas, sem plano, e podem desmarcar uma aula e voltar enquanto ela não começou.</p></details>
     <details><summary>Esqueci de marcar a presença. E agora?</summary><p>Dá para acertar a presença até 48 horas depois do fim da aula. Gestão, recepção e professor podem marcar.</p></details>
     <details><summary>Aluno inscrito conta como presença?</summary><p>Não. Só conta como presença quem fez check-in na aula, pela lista ou pelo QR do ingresso.</p></details>
     <details><summary>O que acontece com os alunos se eu cancelar uma aula?</summary><p>Os inscritos são avisados, e quem pagou aula avulsa recebe o dinheiro de volta. O mesmo vale quando você encerra a turma.</p></details>
+    <details><summary>Com quanta antecedência o aluno consegue agendar a aula?</summary><p>A turma escolhe em "Abre pra agendar": 24 horas (o padrão), 2, 3 ou 7 dias antes. A inscrição fecha no início da aula. A mesma janela vale para TotalPass e Wellhub, para a reposição e para "Aulas perto de você".</p></details>
+    <details><summary>Como funciona a reposição de aulas?</summary><p>Ligue em "Planos de alunos", em "Reposição de aulas". Quem desmarca no prazo que você define ganha 1 reposição, que vale numa aula da sua arena até a validade e não conta no limite da semana do plano. Aula avulsa, lista de espera e desmarcar fora do prazo não dão reposição.</p></details>
+    <details><summary>Cancelei uma aula por causa da chuva. Os alunos perdem a aula?</summary><p>Não. Aula cancelada pela arena sempre dá reposição a quem estava inscrito pelo plano ou pela turma fixa, mesmo com a reposição desligada. Quem pagou avulsa recebe o estorno.</p></details>
+    <details><summary>Posso dar uma reposição ou aumentar o prazo de alguém?</summary><p>Sim. Em "Meus atletas", abra as reposições do aluno: "Dar reposição" dá uma na mão (o motivo vai no aviso) e "Estender" aumenta a validade. Para estender de uma vez todas as que vencem num período, use "Estender reposições", na regra.</p></details>
     <details><summary>Dá para fazer a chamada pelo computador?</summary><p>Sim, pela lista de alunos da aula. A leitura do QR com a câmera é só no celular.</p></details>
   </div>
 </section>

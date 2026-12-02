@@ -345,10 +345,7 @@
   .lv-prox { align-self: center; padding: 8px 16px; font-weight: 500; color: var(--primary); }
 
   /* chave do app (TournamentMatchCard) nas telas novas */
-  .arvore2 { position: relative; }
-  .arvore2 svg.fios { position: absolute; left: 0; top: 0; overflow: visible; }
   .rodada-rot { position: absolute; font: 500 12px/16px var(--font); color: var(--text-muted); text-align: center; }
-  .arvore2 .mcard { height: 104px; }
   .tlin { display: flex; align-items: center; gap: 8px; }
   .tlin .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 500 14px/20px var(--font); color: var(--text-muted); }
   .tlin.win .nm { color: var(--text); }
@@ -392,24 +389,30 @@
 <section class="intro">
   <div class="lado"></div>
   <h1>Jogar um torneio</h1>
-  <p>Você acha um torneio aberto (que pode ter mais de uma modalidade), escolhe a categoria em que se encaixa, cria a sua equipe (e vira capitão), convida e aprova quem pede para entrar, paga o ingresso (em valor único ou por lote), espera a aprovação da organização e acompanha chaveamento, partidas, craque e o ranking da categoria, inclusive pelo link ao vivo. No fim desta página está o passo a passo de quem foi convidado pela arena para moderar: lançar placar, escolher o craque do jogo e fazer o check-in.</p>
+  <p>Você acha um torneio aberto (que pode ter mais de uma modalidade), escolhe a categoria em que se encaixa, cria a sua equipe (e vira capitão), convida e aprova quem pede para entrar, paga o ingresso (em valor único ou por lote), espera a aprovação da organização e acompanha chaveamento, partidas, craque e o ranking da categoria, inclusive pelo link ao vivo. Quando a sua dupla fecha, você ganha a revelação e posta que vai jogar. Na categoria por sorteio você se inscreve sozinho e, se ela sorteia por listas, diz em que lado ou lista joga. Mesmo sem jogar, você segue equipes e entra no bolão do torneio. No fim desta página está o passo a passo de quem foi convidado pela arena para moderar (lançar placar, escolher o craque do jogo e fazer o check-in) ou para organizar o torneio.</p>
   <ul class="regras">
     <li>O torneio pode ter várias modalidades. Cada categoria tem uma modalidade só, data e hora próprias (dentro do período do torneio), regulamento e premiação do 1º ao 3º.</li>
     <li>A categoria pode limitar quem joga: níveis aceitos, só nível validado por uma arena, gênero (livre, masculino, feminino ou misto) e idade. O servidor confere cada pessoa que entra na equipe; na mista, a equipe precisa de um homem e uma mulher.</li>
     <li>A inscrição é por categoria: quem cria a equipe vira capitão, convida o elenco e aprova quem pede para entrar.</li>
     <li>Na dupla, o nome da equipe é sempre o dos dois ("Bia e Carla"; na mista, a mulher primeiro). De 3 pessoas para cima, o capitão escolhe o nome.</li>
     <li>Até o chaveamento, o capitão tira integrante e passa a capitania, e qualquer um sai. Capitão que sai passa a capitania para o confirmado mais antigo.</li>
-    <li>Equipe completa e paga fica "Aguardando aprovação" até a arena ou o moderador aprovar. Só equipe aprovada entra no chaveamento, e mudar a formação derruba a aprovação.</li>
+    <li>Equipe completa e paga fica "Aguardando aprovação" até a arena ou o organizador do torneio aprovar. Só equipe aprovada entra no chaveamento, e mudar a formação derruba a aprovação.</li>
     <li>Com ingresso por lote, cada atleta paga o lote aberto na hora do próprio pagamento. Abrir o pagamento guarda a sua vaga por 30 minutos com o preço travado.</li>
     <li>Quem pagou pelo app e sai, é tirado ou tem a equipe removida recebe o estorno automático, no Pix ou no cartão.</li>
     <li>O ingresso é pago por Pix ou cartão, direto para a arena. Quando a arena repassa a taxa, o preço que aparece já inclui a taxa de serviço.</li>
-    <li>Só a arena organizadora cancela o torneio, e só antes de começar. Quem pagou recebe o estorno automaticamente, no Pix ou no cartão.</li>
-    <li>O moderador lança placar e aprova equipes, mas não cancela torneio. A arena pode chamar um moderador a qualquer momento, inclusive no dia e durante o torneio, até ele encerrar.</li>
+    <li>Só a organização (a arena organizadora ou o organizador do torneio) cancela o torneio, e só antes de começar. Quem pagou recebe o estorno automaticamente, no Pix ou no cartão.</li>
+    <li>O moderador só opera o jogo: lança placar, cuida da mesa e do check-in e gera o chaveamento. Não aprova equipe, não gera Pix e não cancela torneio. A arena pode chamar um moderador a qualquer momento, inclusive no dia e durante o torneio, até ele encerrar.</li>
+    <li>A arena também pode chamar um atleta como organizador do torneio: ele cuida de tudo daquele torneio pela arena (inscrições, pagamentos, chaveamento e placar) com a própria conta, sem ver o resto da arena.</li>
     <li>Na dupla eliminação ninguém sai depois de um jogo só: quem perde na chave principal cai na repescagem e só sai na segunda derrota.</li>
     <li>O craque do jogo em torneio não é votado: quem lança o placar escolhe, se quiser, e pode trocar até a data de fim do torneio. A coroa da categoria vai para quem foi escolhido mais vezes.</li>
     <li>O ranking do torneio é sempre de uma categoria, e quem pontua é a equipe. Na liga vale a tabela (pontos, depois vitórias, depois saldo); no mata-mata e na dupla eliminação, a posição vem da fase em que a equipe caiu, e quem cai na mesma fase divide a posição (5º a 8º).</li>
     <li>A colocação do ranking da categoria é a mesma que vale pontos no circuito.</li>
     <li>Só conta de atleta participa. Conta de arena não entra em torneio.</li>
+    <li>A categoria pode ter limite de vagas. Toda equipe inscrita ocupa vaga, completa ou não, paga ou não; quando enche, aparece "Inscrições esgotadas" e ninguém cria equipe até a arena abrir mais vagas ou alguém sair. Se a arena esconde o limite, você não vê quantas vagas sobram nem os totais de equipes e confirmadas da categoria.</li>
+    <li>Na categoria por sorteio, cada atleta se inscreve e paga sozinho, e as duplas saem quando a organização gera o chaveamento, equilibrando o nível. No sorteio por listas, cada dupla tem um atleta de cada lista (Direita e Esquerda, ou os nomes que a arena der), e a organização pode trocar você de lista até o sorteio.</li>
+    <li>Na primeira vez que a sua equipe fixa fica completa e paga, cada um recebe "Sua dupla fechou" ("Sua equipe fechou" de 3 para cima) e vê a revelação, que dá para postar.</li>
+    <li>Na categoria "Sem 2 de vantagem", no set por pontos quem chega no alvo primeiro vence: 18 x 17 no futevôlei vale.</li>
+    <li>Qualquer atleta que vê o torneio segue as equipes que quiser e recebe aviso quando o jogo delas vai para a quadra e quando sai o resultado. O bolão do torneio é grátis e sem dinheiro: campeão certo vale 5 pontos e jogo certo vale 1, e quem termina em 1º ganha o selo "Campeão do bolão" no perfil. Não mexe no seu ranking.</li>
   </ul>
   <div class="plataforma"></div>
 </section>
@@ -550,10 +553,65 @@
 
     <div class="seta"></div>
 
-    <!-- 5 nova equipe -->
+    <!-- vagas (print E2E) -->
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">12</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>Vagas da categoria</b><span>Quando a arena limita as vagas e mostra o limite, o card da categoria diz quantas já foram ocupadas ("4 de 6 duplas"; no sorteio, "4 de 6 atletas · 3 duplas"). Categoria cheia aparece com "Inscrições esgotadas".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/limite/limite-torneio-vagas.jpg" alt="Categorias disponíveis com Misto Estreante 4 de 6 duplas, Masculino A+B com Inscrições esgotadas e Feminino C 4 de 6 atletas"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- categoria esgotada (print E2E) -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">13</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>Inscrições esgotadas</b><span>Dentro da categoria cheia, o aviso diz "Todas as vagas desta categoria foram preenchidas. Se a arena abrir mais vagas, a inscrição volta." e o botão fica "Inscrições esgotadas". Toda equipe inscrita ocupa vaga, mesmo incompleta ou sem pagar.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/limite/limite-categoria-esgotada.jpg" alt="Categoria Masculino A+B com o aviso de vagas preenchidas e o botão Inscrições esgotadas desligado"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- limite oculto (print E2E) -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">14</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>Limite oculto</b><span>Se a arena escondeu o limite, o topo da categoria mostra só a inscrição: os totais de equipes e confirmadas não aparecem, e você só sabe que encheu quando aparece "Inscrições esgotadas". Com vaga, "Criar equipe" funciona normalmente.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/limite/limite-atleta-oculto.jpg" alt="Categoria Masculino A+B com só o valor da inscrição no topo, sem equipes nem confirmadas, e o botão Criar equipe"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- sorteio por listas: lado (print E2E) -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">15</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>Categoria por sorteio</b><span>Na categoria por sorteio você se inscreve sozinho em "Inscrever-se" e paga o seu ingresso; a dupla sai quando a organização gera o chaveamento. Se a categoria sorteia por listas pelo lado e você joga dos dois lados, a folha pergunta "Em que lado você joga?": escolha "Direita" ou "Esquerda". A organização pode trocar você de lista até o sorteio.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/sorteio-listas/listas-escolhe-lado.jpg" alt="Folha Em que lado você joga? com Direita e Esquerda e o botão Inscrever-se"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- sorteio por listas: minha inscrição (print E2E) -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">16</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>Sua lista</b><span>Em "Minha inscrição" você vê a situação, você de um lado e "A sortear" do outro, e "Sua lista" com "Trocar", enquanto puder. "Como sai a dupla" explica: cada dupla tem um atleta de cada lista, e o sorteio junta o mais forte de uma lista com o mais fraco da outra. Você recebe um aviso quando a dupla for sorteada.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/sorteio-listas/listas-minha-inscricao.jpg" alt="Minha inscrição aguardando pagamento, com Você na Esquerda, A sortear na Direita, Sua lista Esquerda e Como sai a dupla"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 5 nova equipe -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">17</div>
         <div class="passo-txt"><b>Nova equipe</b><span>Em "Quem joga com você?", busque o parceiro pelo nome ou troque para "E-mail". Na dupla o nome da equipe é automático, sempre o nome dos dois; na mista, a mulher vem primeiro. Você vira o capitão. Em equipe de 3 ou mais, quem dá o nome é o capitão.</span></div>
       </div>
       <div class="phone print"><div class="screen"><img src="../img/prints/equipes/equipes-01-criar.jpg" alt="Tela Nova equipe com Quem joga com você?, busca por Nome ou E-mail e o card Nome da equipe"></div></div>
@@ -564,7 +622,7 @@
     <!-- parceiro escolhido -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">13</div>
+        <div class="passo-num">18</div>
         <div class="passo-txt"><b>Parceiro escolhido</b><span>Escolhido o parceiro, o card "Nome da equipe" já mostra o nome da dupla ("Atleta 35 e Atleta 36"). Ele vale quando o parceiro aceitar. Toque em "Criar e convidar" para criar a equipe e mandar o convite.</span></div>
       </div>
       <div class="phone print"><div class="screen"><img src="../img/prints/equipes/equipes-02-parceiro-escolhido.jpg" alt="Parceiro Atleta E2E 36 selecionado e o nome da equipe Atleta 35 e Atleta 36, com o botão Criar e convidar Atleta"></div></div>
@@ -575,7 +633,7 @@
     <!-- 6 equipe capitão -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">14</div>
+        <div class="passo-num">19</div>
         <div class="passo-txt"><b>Equipe (visão do capitão)</b><span>A equipe nasce "Em formação", com o convite pendente e o seu valor em "Pagar". Até o parceiro aceitar, o título mostra só o seu nome. Quando sobra vaga, você também convida por nome ou e-mail daqui, e aprova ou recusa quem pediu para entrar.</span></div>
       </div>
       <div class="phone print"><div class="screen"><img src="../img/prints/equipes/equipes-03-equipe-criada.jpg" alt="Equipe em formação com Pagar R$ 50,00, Atleta E2E 36 com convite pendente e o capitão Atleta E2E 35"></div></div>
@@ -586,7 +644,7 @@
     <!-- cancelar convite -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">15</div>
+        <div class="passo-num">20</div>
         <div class="passo-txt"><span class="ramo">Alternativa</span><b>Cancelar convite</b><span>Os três pontinhos ao lado de quem foi convidado abrem "Cancelar convite" (o convite some e a vaga fica livre) e "Ver perfil".</span></div>
       </div>
       <div class="phone print"><div class="screen"><img src="../img/prints/equipes/equipes-04-sheet-convite.jpg" alt="Folha do convidado com Cancelar convite e Ver perfil"></div></div>
@@ -597,7 +655,7 @@
     <!-- 7 pagamento pix -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">16</div>
+        <div class="passo-num">21</div>
         <div class="passo-txt"><b>Pagamento (Pix)</b><span>O QR do Pix aparece ao abrir a tela. Pague no app do seu banco: assim que o pagamento cai, a tela troca sozinha para o ingresso.</span></div>
       </div>
       <div class="phone longo"><div class="screen">
@@ -622,7 +680,7 @@
     <!-- 8 cartão -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">17</div>
+        <div class="passo-num">22</div>
         <div class="passo-txt"><span class="ramo">Alternativa</span><b>Pagamento com cartão</b><span>Na aba "Cartão", o pagamento abre no Mercado Pago, no navegador, e volta para o app no fim. Se o Pix expirar, toque em "Gerar novo QR".</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -649,7 +707,7 @@
     <!-- lote virou -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">18</div>
+        <div class="passo-num">23</div>
         <div class="passo-txt"><span class="ramo">Alternativa</span><b>O lote virou</b><span>Se o lote mudou entre a sua entrada na equipe e o seu pagamento, a tela da equipe avisa ("O Lote 1 virou") e mostra o preço novo. Em "Sua inscrição" aparece o lote que você vai pagar e quantos ingressos restam nele. Quem já pagou fica com o lote em que pagou.</span></div>
       </div>
       <div class="phone print"><div class="screen"><img src="../img/prints/lote/lote-03-equipe.jpg" alt="Equipe Dupla 8 com o aviso O Lote 1 virou e Sua inscrição no Lote 2 por R$ 132,00"></div></div>
@@ -660,7 +718,7 @@
     <!-- vaga guardada -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">19</div>
+        <div class="passo-num">24</div>
         <div class="passo-txt"><span class="ramo">Alternativa</span><b>Vaga guardada</b><span>Com lotes, abrir o pagamento guarda a sua vaga no lote por 30 minutos, com o preço travado, no Pix ou no cartão. O relógio no topo mostra quanto tempo falta. Se o tempo acabar, a vaga volta para o lote e você reserva de novo, pelo preço do lote aberto naquela hora.</span></div>
       </div>
       <div class="phone print"><div class="screen"><img src="../img/prints/lote/lote-04-pagamento.jpg" alt="Pagamento com o aviso Sua vaga no Lote 2 está guardada e o relógio em 26:17, valor R$ 132,00 e QR do Pix"></div></div>
@@ -671,7 +729,7 @@
     <!-- 9 ingresso -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">20</div>
+        <div class="passo-num">25</div>
         <div class="passo-txt"><b>Ingresso</b><span>Com o ingresso pago, você vê o QR do check-in. O ícone de girar abre o ingresso deitado.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -714,7 +772,7 @@
     <!-- 10 ingresso deitado -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">21</div>
+        <div class="passo-num">26</div>
         <div class="passo-txt"><b>Ingresso deitado</b><span>A tela fica na horizontal, com um canhoto de resumo. Depois do check-in aparece "Check-in feito".</span></div>
       </div>
       <div class="phone deitado"><div class="screen" data-sem-status>
@@ -760,10 +818,65 @@
     <!-- aguardando aprovacao -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">22</div>
-        <div class="passo-txt"><b>Esperando a aprovação</b><span>Com a equipe completa e paga, ela fica "Aguardando aprovação": a arena ou o moderador confere e aprova, e só equipe aprovada entra no chaveamento. Se a formação muda depois disso, a aprovação cai e a equipe espera de novo. Pelo "Ver ingresso" você abre o seu ingresso.</span></div>
+        <div class="passo-num">27</div>
+        <div class="passo-txt"><b>Esperando a aprovação</b><span>Com a equipe completa e paga, ela fica "Aguardando aprovação": a arena ou o organizador do torneio confere e aprova, e só equipe aprovada entra no chaveamento. Se a formação muda depois disso, a aprovação cai e a equipe espera de novo. Pelo "Ver ingresso" você abre o seu ingresso.</span></div>
       </div>
       <div class="phone print"><div class="screen"><img src="../img/prints/equipes/equipes-12-equipe-completa.jpg" alt="Equipe Atleta 35 e Atleta 36 com a etiqueta Aguardando aprovação e o botão Ver ingresso"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- dupla fechou: aviso (print E2E) -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">28</div>
+        <div class="passo-txt"><b>Sua dupla fechou</b><span>Na primeira vez que a sua equipe fixa fica completa e paga, cada integrante recebe "Sua dupla fechou" ("Sua equipe fechou" de 3 para cima) no lugar dos avisos de inscrição completa e de equipe confirmada.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/dupla-fixa/dupla-fixa-aviso.jpg" alt="Notificações com Sua dupla fechou: Lucas e Bia fechou na Categoria Modelo e está confirmada no torneio"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- dupla fechou: revelação (print E2E) -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">29</div>
+        <div class="passo-txt"><b>A revelação</b><span>O aviso abre a revelação: a dupla em cartas, o nome dela, a categoria e a situação da inscrição. Se você não tocou no aviso, a tela aparece uma vez quando você abre a equipe. "Ver minha dupla" leva à equipe e "Compartilhar" abre o "Postar que vou jogar".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/dupla-fixa/dupla-fixa-revelacao.jpg" alt="Tela Sua dupla fechou com Lucas e Bia, Categoria Modelo, Inscrição confirmada e os botões Ver minha dupla e Compartilhar"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- dupla fechou: postar (print E2E) -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">30</div>
+        <div class="passo-txt"><b>Postar que vou jogar</b><span>A folha abre com a revelação como primeiro modelo ("Dupla fechada"), seguida de "Cartaz", "Capa", "Foto da dupla" e "Contagem". "Avisar Bia pra postar também" chama o parceiro. Poste nos Stories, mande no WhatsApp ou envie o link: quem recebe cai na página da equipe no link ao vivo, com "Seguir" e o bolão.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/dupla-fixa/dupla-fixa-postar.jpg" alt="Folha Postar que vou jogar com o modelo Dupla fechada, os outros modelos, o aviso ao parceiro e Stories, WhatsApp e Enviar link"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- postar pelo ingresso (print E2E) -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">31</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>Postar pelo ingresso</b><span>O "Postar que vou jogar" também fica no ingresso, embaixo do canhoto, e na tela da equipe, em "Compartilhar foto da equipe". Fora da revelação, a folha começa no "Cartaz".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/postar/postar-ingresso.jpg" alt="Ingresso de inscrição pago com os botões Postar que vou jogar e Recibo"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- equipe com torcida (print E2E) -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">32</div>
+        <div class="passo-txt"><b>Torcida da equipe</b><span>Na tela da equipe aparecem quantas pessoas seguem vocês e quantas apostam em vocês no bolão. Quem recebe o seu post cai direto na página da equipe, com "Seguir" e o bolão.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/dupla-fixa/dupla-fixa-equipe.jpg" alt="Equipe Lucas e Bia confirmada, com os contadores de quem segue e de quem aposta no bolão"></div></div>
     </div>
 
     <div class="seta"></div>
@@ -771,7 +884,7 @@
     <!-- folha do capitao -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">23</div>
+        <div class="passo-num">33</div>
         <div class="passo-txt"><span class="ramo">Capitão</span><b>Passar a capitania ou tirar alguém</b><span>Como capitão, os três pontinhos ao lado de um integrante abrem "Passar a capitania" (ele passa a convidar, tirar e renomear, e você continua na equipe), "Tirar da equipe" (a vaga fica livre) e "Ver perfil". Dá para fazer isso até o chaveamento ser gerado. Quem foi tirado e tinha pago pelo app recebe o estorno automático.</span></div>
       </div>
       <div class="phone print"><div class="screen"><img src="../img/prints/equipes/equipes-13-sheet-capitao.jpg" alt="Folha do integrante com Passar a capitania, Tirar da equipe e Ver perfil"></div></div>
@@ -782,7 +895,7 @@
     <!-- capitania passada -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">24</div>
+        <div class="passo-num">34</div>
         <div class="passo-txt"><span class="ramo">Capitão</span><b>Capitania passada</b><span>O app confirma ("Atleta E2E 36 agora é o capitão.") e a lista troca: quem recebeu vira "Capitão" e você passa a "Confirmado".</span></div>
       </div>
       <div class="phone print"><div class="screen"><img src="../img/prints/equipes/equipes-14-capitania-passada.jpg" alt="Aviso Atleta E2E 36 agora é o capitão, com a lista da equipe atualizada"></div></div>
@@ -793,7 +906,7 @@
     <!-- sair -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">25</div>
+        <div class="passo-num">35</div>
         <div class="passo-txt"><b>Sair da equipe</b><span>Qualquer um sai até o chaveamento, por "Sair da equipe". A vaga fica livre para o capitão convidar outra pessoa. Se quem sai é o capitão, a capitania passa para o confirmado mais antigo; se ninguém mais confirmou, a equipe é desfeita. Quem pagou pelo app recebe o estorno automático, no Pix ou no cartão.</span></div>
       </div>
       <div class="phone print"><div class="screen"><img src="../img/prints/equipes/equipes-15-sair.jpg" alt="Confirmação Sair da equipe? com os botões Ficar e Sair"></div></div>
@@ -804,15 +917,16 @@
     <!-- chaveamento -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">26</div>
-        <div class="passo-txt"><b>Chaveamento</b><span>Na categoria, toque em "Ver chaveamento". A chave aparece espelhada: metade de cada lado e a final no meio, com a disputa de 3º embaixo. Arraste para os lados; dupla aparece com os dois nomes. O botão de compartilhar manda o link ao vivo.</span></div>
+        <div class="passo-num">36</div>
+        <div class="passo-txt"><b>Chaveamento</b><span>Na categoria, toque em "Ver chaveamento". A chave aparece em lista, fase por fase, e abre na fase que está acontecendo. Os botões em cima trocam de fase ("Vaga pra semi", "Semi", "Disputa de 3º lugar" e "Final", com o número de jogos de cada uma). Cada jogo tem número (J1, J2…), na ordem em que vai para a quadra, e o selo ao lado diz para qual jogo vai quem vence ("J5 semi"); a vaga ainda vazia mostra de onde vem quem chega, como "Vencedor J4". Dupla aparece com os dois nomes. O botão de compartilhar manda o link ao vivo.</span></div>
       </div>
-      <div class="phone"><div class="screen">
+      <div class="phone longo"><div class="screen">
         <div class="screen-body com-rodape">
           <div class="cab"><span class="lado-e"><i data-lucide="arrow-left"></i></span><span class="t3">Chaveamento</span><span class="lado-d"><i data-lucide="share-2"></i><i data-lucide="x"></i></span></div>
           <p class="b2 muted meta">Copa Maré Alta de Futevôlei</p>
-          <p class="cap muted meta2">Futevôlei · Dupla Open · Arena Maré Alta</p>
-          <div class="jg" style="padding:4px 0 0 20px;overflow:hidden"><div class="arvore2" style="width:1160px;height:346px"><svg class="fios" width="1160" height="346" fill="none" stroke="var(--primary-tint)" stroke-width="2"><path d="M200 80 C220 80 220 119.1 240 119.1"/><path d="M200 204 C220 204 220 164.9 240 164.9"/><path d="M440 142 C460 142 460 119.1 480 119.1"/><path d="M720 142 C700 142 700 164.9 680 164.9"/><path d="M960 80 C940 80 940 119.1 920 119.1"/><path d="M960 204 C940 204 940 164.9 920 164.9"/></svg><span class="rodada-rot" style="left:0px;top:0px;width:200px">Quartas de final</span><span class="rodada-rot" style="left:240px;top:0px;width:200px">Semifinal</span><span class="rodada-rot" style="left:480px;top:0px;width:200px">Final</span><span class="rodada-rot" style="left:720px;top:0px;width:200px">Semifinal</span><span class="rodada-rot" style="left:960px;top:0px;width:200px">Quartas de final</span><span class="rodada-rot" style="left:480px;top:214px;width:200px">Disputa de 3º lugar</span><div class="mcard" style="left:0px;top:28px;width:200px"><div class="tlin win"><span class="duo"><i>BM</i><i>DM</i></span><span class="nm">Bia Moreira &amp; Duda Martins</span><span class="pl">18</span></div><div class="tlin"><span class="duo"><i>GB</i><i>RL</i></span><span class="nm">Gui Barros &amp; Rafa Lopes</span><span class="pl">12</span></div><span class="st2 ok"><i></i>Finalizada</span></div><div class="mcard" style="left:0px;top:152px;width:200px"><div class="tlin win"><span class="duo"><i>NR</i><i>JT</i></span><span class="nm">Nanda Ribeiro &amp; Ju Teixeira</span><span class="pl">18</span></div><div class="tlin"><span class="duo"><i>MC</i><i>BL</i></span><span class="nm">Marina Costa &amp; Bruno Lima</span><span class="pl">16</span></div><span class="st2 ok"><i></i>Finalizada</span></div><div class="mcard" style="left:240px;top:90px;width:200px"><div class="tlin ab"><span class="duo"><i>BM</i><i>DM</i></span><span class="nm">Bia Moreira &amp; Duda Martins</span></div><div class="tlin ab"><span class="duo"><i>NR</i><i>JT</i></span><span class="nm">Nanda Ribeiro &amp; Ju Teixeira</span></div><span class="st2 prox"><i></i>Próxima</span></div><div class="mcard" style="left:480px;top:90px;width:200px"><div class="tlin"><span class="duo"><i>–</i></span><span class="nm">A definir</span></div><div class="tlin"><span class="duo"><i>–</i></span><span class="nm">A definir</span></div><span class="st2 esp"><i></i>Aguardando</span></div><div class="mcard" style="left:720px;top:90px;width:200px"><div class="tlin ab"><span class="duo"><i>CN</i><i>LA</i></span><span class="nm">Caio Nunes &amp; Léo Andrade</span></div><div class="tlin"><span class="duo"><i>–</i></span><span class="nm">A definir</span></div><span class="st2 esp"><i></i>Aguardando</span></div><div class="mcard" style="left:960px;top:28px;width:200px"><div class="tlin win"><span class="duo"><i>CN</i><i>LA</i></span><span class="nm">Caio Nunes &amp; Léo Andrade</span><span class="pl">18</span></div><div class="tlin"><span class="duo"><i>TC</i><i>IS</i></span><span class="nm">Théo Campos &amp; Iago Souza</span><span class="pl">9</span></div><span class="st2 ok"><i></i>Finalizada</span></div><div class="mcard" style="left:960px;top:152px;width:200px"><div class="tlin ab"><span class="duo"><i>PS</i><i>VR</i></span><span class="nm">Pedro Salles &amp; Vini Rocha</span></div><div class="tlin ab"><span class="duo"><i>CP</i><i>TF</i></span><span class="nm">Carol Prado &amp; Tati Freitas</span></div><span class="st2 prox"><i></i>Em quadra</span></div><div class="mcard" style="left:480px;top:242px;width:200px"><div class="tlin"><span class="duo"><i>–</i></span><span class="nm">A definir</span></div><div class="tlin"><span class="duo"><i>–</i></span><span class="nm">A definir</span></div><span class="st2 esp"><i></i>Aguardando</span></div></div></div>
+          <p class="cap muted meta2" style="padding-bottom:12px">Futevôlei · Dupla Open · Arena Maré Alta</p>
+          <div class="row" style="gap:8px;overflow:hidden;flex-wrap:nowrap"><span class="cap" style="flex:none;padding:6px 12px;border-radius:999px;background:var(--secondary);color:var(--text-inverse)">Vaga pra semi &nbsp;4</span><span class="cap" style="flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--border)">Semi &nbsp;2</span><span class="cap" style="flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--border)">Disputa de 3º lugar &nbsp;1</span><span class="cap" style="flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--border)">Final &nbsp;1</span></div>
+          <div class="col" style="gap:10px;padding:12px 0 0;"><p class="b1m" style="margin-top:4px">Vaga pra semi <span class="cap muted">4 jogos</span></p><div class="row" style="gap:8px;align-items:center"><div class="mcard solto" style="position:static;width:auto;height:auto;flex:1;min-width:0"><div class="tlin win"><span class="duo"><i>BM</i><i>DM</i></span><span class="nm">Bia Moreira &amp; Duda Martins</span><span class="pl">18</span></div><div class="tlin "><span class="duo"><i>GB</i><i>RL</i></span><span class="nm">Gui Barros &amp; Rafa Lopes</span><span class="pl">12</span></div><span class="st2 ok"><b>J1</b><i></i>Finalizada</span></div><span class="cap" style="flex:none;width:44px;text-align:center;padding:4px 0;border:1px solid var(--primary-tint);border-radius:10px;color:var(--primary)">J5<br>semi</span></div><div class="row" style="gap:8px;align-items:center"><div class="mcard solto" style="position:static;width:auto;height:auto;flex:1;min-width:0"><div class="tlin win"><span class="duo"><i>NR</i><i>JT</i></span><span class="nm">Nanda Ribeiro &amp; Ju Teixeira</span><span class="pl">18</span></div><div class="tlin "><span class="duo"><i>MC</i><i>BL</i></span><span class="nm">Marina Costa &amp; Bruno Lima</span><span class="pl">16</span></div><span class="st2 ok"><b>J2</b><i></i>Finalizada</span></div><span class="cap" style="flex:none;width:44px;text-align:center;padding:4px 0;border:1px solid var(--primary-tint);border-radius:10px;color:var(--primary)">J5<br>semi</span></div><div class="row" style="gap:8px;align-items:center"><div class="mcard solto" style="position:static;width:auto;height:auto;flex:1;min-width:0"><div class="tlin win"><span class="duo"><i>CN</i><i>LA</i></span><span class="nm">Caio Nunes &amp; Léo Andrade</span><span class="pl">18</span></div><div class="tlin "><span class="duo"><i>TC</i><i>IS</i></span><span class="nm">Théo Campos &amp; Iago Souza</span><span class="pl">9</span></div><span class="st2 ok"><b>J3</b><i></i>Finalizada</span></div><span class="cap" style="flex:none;width:44px;text-align:center;padding:4px 0;border:1px solid var(--primary-tint);border-radius:10px;color:var(--primary)">J6<br>semi</span></div><div class="row" style="gap:8px;align-items:center"><div class="mcard solto" style="position:static;width:auto;height:auto;flex:1;min-width:0"><div class="tlin ab"><span class="duo"><i>PS</i><i>VR</i></span><span class="nm">Pedro Salles &amp; Vini Rocha</span></div><div class="tlin ab"><span class="duo"><i>CP</i><i>TF</i></span><span class="nm">Carol Prado &amp; Tati Freitas</span></div><span class="st2 prox"><b>J4</b><i></i>Em quadra</span><span class="cap" style="color:var(--primary)">Vaga pra semi</span></div><span class="cap" style="flex:none;width:44px;text-align:center;padding:4px 0;border:1px solid var(--primary-tint);border-radius:10px;color:var(--primary)">J6<br>semi</span></div><p class="b1m" style="margin-top:4px">Semi <span class="cap muted">2 jogos</span></p><div class="row" style="gap:8px;align-items:center"><div class="mcard solto" style="position:static;width:auto;height:auto;flex:1;min-width:0"><div class="tlin ab"><span class="duo"><i>BM</i><i>DM</i></span><span class="nm">Bia Moreira &amp; Duda Martins</span></div><div class="tlin ab"><span class="duo"><i>NR</i><i>JT</i></span><span class="nm">Nanda Ribeiro &amp; Ju Teixeira</span></div><span class="st2 prox"><b>J5</b><i></i>Próxima</span></div><span class="cap" style="flex:none;width:44px;text-align:center;padding:4px 0;border:1px solid var(--primary-tint);border-radius:10px;color:var(--primary)">J8<br>final</span></div><div class="row" style="gap:8px;align-items:center"><div class="mcard solto" style="position:static;width:auto;height:auto;flex:1;min-width:0"><div class="tlin ab"><span class="duo"><i>CN</i><i>LA</i></span><span class="nm">Caio Nunes &amp; Léo Andrade</span></div><div class="tlin "><span class="duo"><i>–</i></span><span class="nm">Vencedor J4</span></div><span class="st2 esp"><b>J6</b><i></i>Aguardando</span></div><span class="cap" style="flex:none;width:44px;text-align:center;padding:4px 0;border:1px solid var(--primary-tint);border-radius:10px;color:var(--primary)">J8<br>final</span></div><p class="b1m" style="margin-top:4px">Disputa de 3º lugar <span class="cap muted">1 jogo</span></p><div class="row" style="gap:8px;align-items:center"><div class="mcard solto" style="position:static;width:auto;height:auto;flex:1;min-width:0"><div class="tlin "><span class="duo"><i>–</i></span><span class="nm">Perdedor J5</span></div><div class="tlin "><span class="duo"><i>–</i></span><span class="nm">Perdedor J6</span></div><span class="st2 esp"><b>J7</b><i></i>Aguardando</span></div></div><p class="b1m" style="margin-top:4px">Final <span class="cap muted">1 jogo</span></p><div class="row" style="gap:8px;align-items:center"><div class="mcard solto" style="position:static;width:auto;height:auto;flex:1;min-width:0"><div class="tlin "><span class="duo"><i>–</i></span><span class="nm">Vencedor J5</span></div><div class="tlin "><span class="duo"><i>–</i></span><span class="nm">Vencedor J6</span></div><span class="st2 esp"><b>J8</b><i></i>Aguardando</span></div></div></div>
         </div>
         <div class="rodape"><button class="btn">Ver partidas</button></div>
       </div></div>
@@ -823,15 +937,16 @@
     <!-- dupla eliminação -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">27</div>
-        <div class="passo-txt"><span class="ramo">Alternativa</span><b>Dupla eliminação</b><span>Em dupla eliminação aparecem três chaves empilhadas (principal, repescagem e grande final), cada jogo com número. O lado ainda vazio diz de onde vem quem chega, como "Perdedor J4" ou "Vencedor J3".</span></div>
+        <div class="passo-num">37</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>Dupla eliminação</b><span>A dupla eliminação aparece em lista, fase por fase, com os botões das fases em cima ("Principal · Rodada 1", "Repescagem · Rodada 1"…, "Semifinal", "Disputa de 3º" e "Final"). Cada jogo tem número (J1, J2…), e o selo ao lado diz para qual jogo vai quem vence ("J3 semi"). Na chave principal ninguém sai na primeira derrota: o card avisa "Quem perder vai pro J…" e, depois do jogo, quem foi para onde. A principal e a repescagem jogam até sobrarem 2 em cada; aí vem a semifinal cruzada (cada invicta contra uma equipe da repescagem do outro lado), quem perde a semi joga a disputa de 3º e quem vence joga a final. Com 4 equipes não há repescagem: quem perde a 1ª rodada vai direto para a semi do outro lado, como no exemplo. A vaga ainda vazia mostra de onde vem quem chega, como "Perdedor J3" ou "Vencedor J4".</span></div>
       </div>
       <div class="phone longo"><div class="screen">
         <div class="screen-body com-rodape">
           <div class="cab"><span class="lado-e"><i data-lucide="arrow-left"></i></span><span class="t3">Chaveamento</span><span class="lado-d"><i data-lucide="share-2"></i><i data-lucide="x"></i></span></div>
           <p class="b2 muted meta">Copa Maré Alta de Futevôlei</p>
-          <p class="cap muted meta2">Futevôlei · Dupla Iniciante · Arena Maré Alta</p>
-          <div class="jg" style="padding-top:4px"><div class="lados"><div class="lado-chave"><div class="lado-tit"><p class="b1m">Chave principal</p><p class="cap muted">Todo mundo começa aqui. Perdeu, cai na repescagem.</p></div><div class="lado-arv"><div class="arvore2" style="width:680px;height:132px"><svg class="fios" width="680" height="132" fill="none" stroke="var(--primary-tint)" stroke-width="2"><path d="M200 80 C220 80 220 57.1 240 57.1"/><path d="M480 80 C460 80 460 102.9 440 102.9"/></svg><span class="rodada-rot" style="left:0px;top:0px;width:200px">Semifinal</span><span class="rodada-rot" style="left:240px;top:0px;width:200px">Final da principal</span><span class="rodada-rot" style="left:480px;top:0px;width:200px">Semifinal</span><div class="mcard" style="left:0px;top:28px;width:200px"><div class="tlin win"><span class="duo"><i>BM</i><i>DM</i></span><span class="nm">Bia Moreira &amp; Duda Martins</span><span class="pl">18</span></div><div class="tlin"><span class="duo"><i>CP</i><i>TF</i></span><span class="nm">Carol Prado &amp; Tati Freitas</span><span class="pl">14</span></div><span class="st2 ok"><b>J1</b><i></i>Finalizada</span></div><div class="mcard" style="left:240px;top:28px;width:200px"><div class="tlin ab"><span class="duo"><i>BM</i><i>DM</i></span><span class="nm">Bia Moreira &amp; Duda Martins</span></div><div class="tlin ab"><span class="duo"><i>CN</i><i>LA</i></span><span class="nm">Caio Nunes &amp; Léo Andrade</span></div><span class="st2 prox"><b>J4</b><i></i>Próxima</span></div><div class="mcard" style="left:480px;top:28px;width:200px"><div class="tlin win"><span class="duo"><i>CN</i><i>LA</i></span><span class="nm">Caio Nunes &amp; Léo Andrade</span><span class="pl">18</span></div><div class="tlin"><span class="duo"><i>NR</i><i>JT</i></span><span class="nm">Nanda Ribeiro &amp; Ju Teixeira</span><span class="pl">16</span></div><span class="st2 ok"><b>J2</b><i></i>Finalizada</span></div></div></div></div><div class="lado-chave"><div class="lado-tit"><p class="b1m">Repescagem</p><p class="cap muted">Perdeu uma vez, continua. Perdeu duas, está fora.</p></div><div class="lado-arv"><div class="arvore2" style="width:440px;height:132px"><svg class="fios" width="440" height="132" fill="none" stroke="var(--primary-tint)" stroke-width="2"><path d="M200 80 C220 80 220 102.9 240 102.9"/></svg><span class="rodada-rot" style="left:0px;top:0px;width:200px">Rodada 1</span><span class="rodada-rot" style="left:240px;top:0px;width:200px">Final da repescagem</span><div class="mcard" style="left:0px;top:28px;width:200px"><div class="tlin ab"><span class="duo"><i>CP</i><i>TF</i></span><span class="nm">Carol Prado &amp; Tati Freitas</span></div><div class="tlin ab"><span class="duo"><i>NR</i><i>JT</i></span><span class="nm">Nanda Ribeiro &amp; Ju Teixeira</span></div><span class="st2 prox"><b>J3</b><i></i>Em quadra</span></div><div class="mcard" style="left:240px;top:28px;width:200px"><div class="tlin"><span class="duo"><i>–</i></span><span class="nm">Perdedor J4</span></div><div class="tlin"><span class="duo"><i>–</i></span><span class="nm">Vencedor J3</span></div><span class="st2 esp"><b>J5</b><i></i>Aguardando</span></div></div></div></div><div class="lado-chave"><div class="lado-tit"><p class="b1m">Grande final</p><p class="cap muted">Jogo único entre a invicta da principal e a campeã da repescagem.</p></div><div class="lado-arv"><div class="arvore2" style="width:200px;height:132px"><svg class="fios" width="200" height="132" fill="none" stroke="var(--primary-tint)" stroke-width="2"></svg><span class="rodada-rot" style="left:0px;top:0px;width:200px">Grande final</span><div class="mcard" style="left:0px;top:28px;width:200px"><div class="tlin"><span class="duo"><i>–</i></span><span class="nm">Vencedor J4</span></div><div class="tlin"><span class="duo"><i>–</i></span><span class="nm">Vencedor J5</span></div><span class="st2 esp"><b>J6</b><i></i>Aguardando</span></div></div></div></div></div></div>
+          <p class="cap muted meta2" style="padding-bottom:12px">Futevôlei · Dupla Iniciante · Arena Maré Alta</p>
+          <div class="row" style="gap:8px;overflow:hidden;flex-wrap:nowrap"><span class="cap" style="flex:none;padding:6px 12px;border-radius:999px;background:var(--secondary);color:var(--text-inverse)">Principal · Rodada 1 &nbsp;2</span><span class="cap" style="flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--border)">Semifinal &nbsp;2</span><span class="cap" style="flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--border)">Disputa de 3º &nbsp;1</span><span class="cap" style="flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--border)">Final &nbsp;1</span></div>
+          <div class="col" style="gap:10px;padding:12px 0 0"><p class="b1m" style="margin-top:4px">Principal · Rodada 1 <span class="cap muted">2 jogos</span></p><div class="row" style="gap:8px;align-items:center"><div class="mcard solto" style="position:static;width:auto;height:auto;flex:1;min-width:0"><div class="tlin win"><span class="duo"><i>BM</i><i>DM</i></span><span class="nm">Bia Moreira &amp; Duda Martins</span><span class="pl">18</span></div><div class="tlin "><span class="duo"><i>CP</i><i>TF</i></span><span class="nm">Carol Prado &amp; Tati Freitas</span><span class="pl">14</span></div><span class="st2 ok"><b>J1</b><i></i>Finalizada</span><span class="cap muted">Carol &amp; Tati foram pro J4</span></div><span class="cap" style="flex:none;width:44px;text-align:center;padding:4px 0;border:1px solid var(--primary-tint);border-radius:10px;color:var(--primary)">J3<br>semi</span></div><div class="row" style="gap:8px;align-items:center"><div class="mcard solto" style="position:static;width:auto;height:auto;flex:1;min-width:0"><div class="tlin win"><span class="duo"><i>CN</i><i>LA</i></span><span class="nm">Caio Nunes &amp; Léo Andrade</span><span class="pl">18</span></div><div class="tlin "><span class="duo"><i>NR</i><i>JT</i></span><span class="nm">Nanda Ribeiro &amp; Ju Teixeira</span><span class="pl">16</span></div><span class="st2 ok"><b>J2</b><i></i>Finalizada</span><span class="cap muted">Nanda &amp; Ju foram pro J3</span></div><span class="cap" style="flex:none;width:44px;text-align:center;padding:4px 0;border:1px solid var(--primary-tint);border-radius:10px;color:var(--primary)">J4<br>semi</span></div><p class="b1m" style="margin-top:4px">Semifinal <span class="cap muted">2 jogos</span></p><div class="row" style="gap:8px;align-items:center"><div class="mcard solto" style="position:static;width:auto;height:auto;flex:1;min-width:0"><div class="tlin ab"><span class="duo"><i>BM</i><i>DM</i></span><span class="nm">Bia Moreira &amp; Duda Martins</span></div><div class="tlin ab"><span class="duo"><i>NR</i><i>JT</i></span><span class="nm">Nanda Ribeiro &amp; Ju Teixeira</span></div><span class="st2 prox"><b>J3</b><i></i>Próxima</span><span class="cap muted">Quem perder vai pro J5</span></div><span class="cap" style="flex:none;width:44px;text-align:center;padding:4px 0;border:1px solid var(--primary-tint);border-radius:10px;color:var(--primary)">J6<br>final</span></div><div class="row" style="gap:8px;align-items:center"><div class="mcard solto" style="position:static;width:auto;height:auto;flex:1;min-width:0"><div class="tlin ab"><span class="duo"><i>CN</i><i>LA</i></span><span class="nm">Caio Nunes &amp; Léo Andrade</span></div><div class="tlin ab"><span class="duo"><i>CP</i><i>TF</i></span><span class="nm">Carol Prado &amp; Tati Freitas</span></div><span class="st2 prox"><b>J4</b><i></i>Em quadra</span><span class="cap muted">Quem perder vai pro J5</span></div><span class="cap" style="flex:none;width:44px;text-align:center;padding:4px 0;border:1px solid var(--primary-tint);border-radius:10px;color:var(--primary)">J6<br>final</span></div><p class="b1m" style="margin-top:4px">Disputa de 3º <span class="cap muted">1 jogo</span></p><div class="mcard solto" style="position:static;width:auto;height:auto"><div class="tlin "><span class="duo"><i>–</i></span><span class="nm">Perdedor J3</span></div><div class="tlin "><span class="duo"><i>–</i></span><span class="nm">Perdedor J4</span></div><span class="st2 esp"><b>J5</b><i></i>Aguardando</span></div><p class="b1m" style="margin-top:4px">Final <span class="cap muted">1 jogo</span></p><div class="mcard solto" style="position:static;width:auto;height:auto"><div class="tlin "><span class="duo"><i>–</i></span><span class="nm">Vencedor J3</span></div><div class="tlin "><span class="duo"><i>–</i></span><span class="nm">Vencedor J4</span></div><span class="st2 esp"><b>J6</b><i></i>Aguardando</span></div></div>
         </div>
         <div class="rodape"><button class="btn">Ver partidas</button></div>
       </div></div>
@@ -842,7 +957,7 @@
     <!-- link ao vivo -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">28</div>
+        <div class="passo-num">38</div>
         <div class="passo-txt"><b>Link ao vivo</b><span>O link compartilhado pela arena ou por um atleta abre no navegador, sem precisar de conta. No celular a chave aparece uma fase por vez, com pílulas para trocar e uma bolinha laranja onde tem jogo rolando. "Agora em quadra" passa sozinho, e a busca leva para a fase da sua dupla. No rodapé, "Baixar o app".</span></div>
       </div>
       <div class="phone longo"><div class="screen">
@@ -856,7 +971,7 @@
     <!-- 12 partidas -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">29</div>
+        <div class="passo-num">39</div>
         <div class="passo-txt"><b>Ver partidas</b><span>Todas as partidas da categoria, em abas: acontecendo, aguardando e finalizadas.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -885,7 +1000,7 @@
     <!-- 13 confronto resultado -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">30</div>
+        <div class="passo-num">40</div>
         <div class="passo-txt"><b>Confronto finalizado</b><span>Mostra o placar com o vencedor e a provocação, no mesmo card que vira imagem para o Stories. Embaixo aparece o craque do jogo escolhido pela organização (sem craque, esse card não aparece). Toque para compartilhar o resultado.</span></div>
       </div>
       <div class="phone"><div class="screen laranja-bg" data-status="inversa">
@@ -918,7 +1033,7 @@
     <!-- categoria com craque -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">31</div>
+        <div class="passo-num">41</div>
         <div class="passo-txt"><b>Categoria em andamento</b><span>Depois do sorteio, a categoria ganha as abas Resumo, Jogos e Ranking. No Resumo ficam o craque da categoria (quem foi escolhido craque mais vezes, com a coroa em cima da foto), o chat da categoria e a sua equipe. Em Jogos ficam o próximo confronto, o chaveamento e as partidas.</span></div>
       </div>
       <div class="phone longo"><div class="screen">
@@ -950,7 +1065,7 @@
     <!-- aba Ranking: mata-mata em andamento -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">32</div>
+        <div class="passo-num">42</div>
         <div class="passo-txt"><b>Aba Ranking</b><span>O ranking é sempre de uma categoria: troque de categoria nos botões do topo. No mata-mata, quem segue vivo aparece em "Na disputa", com a fase que vai jogar. Quem já caiu ganha a posição da fase em que caiu, e quem cai na mesma fase divide a posição.</span></div>
       </div>
       <div class="phone longo"><div class="screen">
@@ -986,7 +1101,7 @@
     <!-- aba Ranking: liga -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">33</div>
+        <div class="passo-num">43</div>
         <div class="passo-txt"><span class="ramo">Alternativa</span><b>Ranking na liga</b><span>Em todos contra todos ou pontos corridos, o ranking é a tabela da categoria: pontos, depois vitórias, depois saldo. Em grupos com mata-mata, a tabela dos grupos aparece embaixo, em "Fase de grupos".</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -1015,7 +1130,7 @@
     <!-- aba Ranking: categoria encerrada -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">34</div>
+        <div class="passo-num">44</div>
         <div class="passo-txt"><span class="ramo">Alternativa</span><b>Classificação final</b><span>Com a categoria encerrada, o ranking ganha o pódio e vira a classificação final. É essa colocação que vale pontos no circuito. "Compartilhar ranking" gera uma imagem de story com as posições.</span></div>
       </div>
       <div class="phone longo"><div class="screen">
@@ -1050,10 +1165,76 @@
 
     <div class="seta"></div>
 
+    <!-- seguir equipe (print E2E) -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">45</div>
+        <div class="passo-txt"><b>Seguir uma equipe</b><span>Mesmo sem jogar, você segue as equipes que quiser de um torneio que vê. No confronto, toque em "Seguir" embaixo da equipe: o botão vira "Seguindo" e você recebe aviso quando o jogo dela vai para a quadra e quando sai o resultado. Quem joga o confronto não recebe o aviso de seguidor.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/torcida/torcida-seguindo.jpg" alt="Confronto da semifinal com Bia e Duda seguida (Seguindo, 1 pessoa segue) e Pedro e Vini com Seguir"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- bolão campeões (print E2E) -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">46</div>
+        <div class="passo-txt"><b>Bolão: campeões</b><span>"Bolão do torneio" abre o bolão, um por torneio, com as abas Campeões, Jogos e Ranking. Em Campeões, cada categoria mostra quando fecha; toque em "Escolher campeão". Campeão certo vale 5 pontos, e o resultado entra quando a final termina.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/torcida/torcida-campeoes.jpg" alt="Bolão da Copa Torcida E2E na aba Campeões, com Dupla Open fechando amanhã às 9h e o botão Escolher campeão"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- escolher campeão (print E2E) -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">47</div>
+        <div class="passo-txt"><b>Escolher o campeão</b><span>A folha mostra primeiro as equipes que você segue, depois todas, com busca. Escolha e toque em "Confirmar palpite"; aparece "Palpite salvo". Dá para trocar até a categoria começar.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/torcida/torcida-escolher-campeao.jpg" alt="Folha Campeão Dupla Open com Bia e Duda marcada em Você segue e o botão Confirmar palpite"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- palpite nos jogos (print E2E) -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">48</div>
+        <div class="passo-txt"><b>Palpite nos jogos</b><span>Na aba Jogos ficam os jogos com as duas equipes definidas. Toque na equipe que vai vencer: o jogo certo vale 1 ponto. O palpite fecha quando o jogo vai para a quadra; W.O. e jogo anulado não contam. Só conta quem vence, sem placar.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/torcida/torcida-palpite-jogos.jpg" alt="Aba Jogos do bolão com Bia e Duda escolhida contra Pedro e Vini e outro jogo aberto"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- ranking do bolão (print E2E) -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">49</div>
+        <div class="passo-txt"><b>Ranking do bolão</b><span>O topo mostra os seus pontos e a sua posição, e a aba Ranking lista todo mundo. Empate divide a posição, e quem fecha o torneio em 1º ganha o selo "Campeão do bolão" no perfil. O bolão é grátis, não vale dinheiro e não mexe no seu ranking.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/torcida/torcida-ranking.jpg" alt="Aba Ranking do bolão com 1 ponto por jogo certo, 5 pontos por campeão certo e Você em 1º"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- você acompanha (print E2E) -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">50</div>
+        <div class="passo-txt"><b>Você acompanha</b><span>Enquanto você segue uma equipe ou tem palpite, o primeiro card do Início é "Você acompanha", um por torneio: a próxima partida da equipe, os seus pontos no bolão e "Dar palpites" quando há jogo esperando. Ele some quando o torneio termina.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/torcida/torcida-voce-acompanha.jpg" alt="Card Você acompanha no Início com a Copa Torcida E2E, o jogo de Bia e Duda, Bolão 0 pontos e o botão Dar palpites"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
     <!-- 15 equipe encerrada -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">35</div>
+        <div class="passo-num">51</div>
         <div class="passo-txt"><span class="ramo">Alternativa</span><b>Equipe depois do fim</b><span>Com o torneio encerrado, a tela da equipe fica só para consulta e mostra a classificação final. Se a categoria foi cancelada, aparece "Categoria cancelada — somente leitura."</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -1087,7 +1268,7 @@
     <!-- 16 cancelado -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">36</div>
+        <div class="passo-num">52</div>
         <div class="passo-txt"><span class="ramo">Alternativa</span><b>Torneio cancelado</b><span>Se a arena cancela o torneio, a tela de pagamento não cobra mais e mostra em que pé está o estorno de quem já pagou.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -1109,7 +1290,7 @@
     <!-- 17 moderados -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">37</div>
+        <div class="passo-num">53</div>
         <div class="passo-txt"><span class="ramo">Moderador</span><b>Torneios que modero</b><span>Se a arena chamou você para moderar (o convite pode chegar até durante o torneio, enquanto ele não encerrou), os torneios aparecem no Início ou em Ajustes. Toque em "Apitar" para abrir a gestão do torneio.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -1143,7 +1324,7 @@
     <!-- 18 confronto pendente moderador -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">38</div>
+        <div class="passo-num">54</div>
         <div class="passo-txt"><span class="ramo">Moderador</span><b>Confronto a jogar</b><span>Com as duas equipes definidas, você edita quadra e horário e lança o placar. Se a quadra estiver ocupada, o app mostra o conflito.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -1174,8 +1355,8 @@
     <!-- 19 lançar placar -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">39</div>
-        <div class="passo-txt"><span class="ramo">Moderador</span><b>Lançar placar</b><span>Ajuste os pontos dentro da regra do esporte, escolha (se quiser) o craque do jogo entre os atletas das duas equipes e finalize. Depois de lançado, o placar não muda; o craque pode mudar.</span></div>
+        <div class="passo-num">55</div>
+        <div class="passo-txt"><span class="ramo">Moderador</span><b>Lançar placar</b><span>Ajuste os pontos dentro da regra do esporte (se a categoria joga "Sem 2 de vantagem", a folha mostra "Até 18, sem vantagem" e aceita o 18 x 17), escolha (se quiser) o craque do jogo entre os atletas das duas equipes e finalize. Depois de lançado, o placar não muda; o craque pode mudar.</span></div>
       </div>
       <div class="phone"><div class="screen">
         <div class="screen-body">
@@ -1201,7 +1382,7 @@
     <!-- trocar craque -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">40</div>
+        <div class="passo-num">56</div>
         <div class="passo-txt"><span class="ramo">Moderador</span><b>Trocar o craque</b><span>Depois do placar, você vê "Escolher" ou "Trocar" no card do craque, até a data de fim do torneio. Tocar de novo no escolhido desmarca, e o botão vira "Tirar craque".</span></div>
       </div>
       <div class="phone"><div class="screen laranja-bg" data-status="inversa">
@@ -1224,7 +1405,7 @@
     <!-- 20 check-in -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">41</div>
+        <div class="passo-num">57</div>
         <div class="passo-txt"><span class="ramo">Moderador</span><b>Check-in</b><span>Leia o QR do ingresso pela câmera ou marque a chegada na lista. Quem não pagou não entra.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -1244,10 +1425,32 @@
 
     <div class="seta"></div>
 
+    <!-- convite para organizar (print E2E) -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">58</div>
+        <div class="passo-txt"><span class="ramo">Organizador</span><b>Convite para organizar</b><span>Se a arena chamar você para organizar um torneio, chega "Convite para organizar torneio": você cuida de tudo dele pela arena. Toque em "Aceitar".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/organizador/organizadora-convite.jpg" alt="Notificação Convite para organizar torneio, da Copa Verão de Futevôlei, com Aceitar e Recusar"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- torneios que organizo (print E2E) -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">59</div>
+        <div class="passo-txt"><span class="ramo">Organizador</span><b>Torneios que organizo</b><span>O torneio aparece no Início, em "Torneios que organizo", com a etiqueta "Organizador do torneio". Ele abre a gestão completa, com "Gerenciar torneio": inscrições, Pix, aprovação, chaveamento, placar, patrocínios e despesas e a equipe de moderadores. O resto da arena você não vê. O passo a passo da gestão está no manual da arena, em Torneios.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/organizador/organizadora-inicio.jpg" alt="Início com Torneios que organizo, o torneio Copa Verão de Futevôlei e a etiqueta Organizador do torneio"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
     <!-- 21 nova equipe sheet -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">42</div>
+        <div class="passo-num">60</div>
         <div class="passo-txt"><span class="ramo">Alternativa</span><b>Nova equipe montada por quem gerencia</b><span>No desafio entre arenas, quem gerencia pode montar a equipe direto: marca o elenco, o primeiro marcado vira capitão e os outros recebem convite.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -1273,7 +1476,7 @@
 
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">43</div>
+        <div class="passo-num">61</div>
         <div class="passo-txt"><b>Ingresso impresso</b><span>Quando você acaba de pagar, o ingresso aparece saindo de baixo do cabeçalho, como de uma impressora. Aberto pela lista, ele já aparece parado.</span></div>
       </div>
       <div class="phone an-phone" data-anima><div class="screen">
@@ -1295,7 +1498,7 @@
 
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">44</div>
+        <div class="passo-num">62</div>
         <div class="passo-txt"><b>Equipe campeã</b><span>Com a categoria encerrada, o topo da tela da categoria mostra a equipe campeã, com troféu e confete. É a mesma colocação que vale pontos no circuito.</span></div>
       </div>
       <div class="phone an-phone" data-anima><div class="screen">
@@ -1316,17 +1519,25 @@
   <div class="lista">
     <details><summary>Por que não consigo criar equipe nessa categoria?</summary><p>A categoria limita quem pode jogar e você não se encaixa: o aviso acima do botão diz o motivo (nível, nível validado, gênero ou idade). Se faltar gênero ou data de nascimento no seu perfil, o app pede esses dados antes de você entrar.</p></details>
     <details><summary>Posso escolher o nome da minha dupla?</summary><p>Não. Na dupla o nome é sempre o dos dois, e na mista a mulher vem primeiro. Ele atualiza quando o parceiro aceita. Em equipe de 3 ou mais, o capitão escolhe e pode renomear.</p></details>
-    <details><summary>Paguei. Por que minha equipe está "Aguardando aprovação"?</summary><p>Equipe completa e paga ainda passa pela arena ou pelo moderador, que aprova a inscrição. Só equipe aprovada entra no chaveamento. Se alguém sai ou entra depois, a aprovação cai e a equipe espera de novo.</p></details>
+    <details><summary>Paguei. Por que minha equipe está "Aguardando aprovação"?</summary><p>Equipe completa e paga ainda passa pela arena ou pelo organizador do torneio, que aprova a inscrição. Só equipe aprovada entra no chaveamento. Se alguém sai ou entra depois, a aprovação cai e a equipe espera de novo.</p></details>
     <details><summary>Como funciona o ingresso por lote?</summary><p>A categoria vende em lotes, um aberto por vez, e o preço é por atleta. Você paga o lote que estiver aberto na hora do seu pagamento, mesmo que o seu parceiro tenha pago um lote mais barato. Ao abrir o pagamento, a sua vaga fica guardada por 30 minutos com o preço travado; se o tempo acabar, ela volta para o lote. Se as vagas do lote estiverem todas em pagamento por outras pessoas, espere alguns minutos e tente de novo.</p></details>
-    <details><summary>Saí da equipe (ou fui tirado). Recebo o dinheiro de volta?</summary><p>Se você pagou pelo app, sim: o estorno é automático, no Pix ou no cartão. Se a organização marcou que você pagou por fora, a devolução é combinada direto com ela. Sair, tirar alguém e passar a capitania só dá até o chaveamento ser gerado.</p></details>
+    <details><summary>Saí da equipe (ou fui tirado). Recebo o dinheiro de volta?</summary><p>Se você pagou pelo app, sim: o estorno é automático, no Pix ou no cartão. Vale também quando você pagou pelo Pix que a organização gerou para você ou para a equipe: a sua parte volta para a conta que pagou. Se a sua inscrição ficou marcada como "Pago por fora" (marcação antiga), a devolução é combinada direto com a organização. Sair, tirar alguém e passar a capitania só dá até o chaveamento ser gerado.</p></details>
     <details><summary>Como pago o ingresso?</summary><p>Por Pix ou cartão, pelo app, direto para a arena. No Pix, a tela troca sozinha para o ingresso quando o pagamento cai.</p></details>
-    <details><summary>E se o torneio for cancelado?</summary><p>Só a arena organizadora cancela, e só antes de começar. Quem pagou recebe o estorno automaticamente, no Pix ou no cartão.</p></details>
+    <details><summary>E se o torneio for cancelado?</summary><p>Só a organização (a arena ou o organizador do torneio) cancela, e só antes de começar. Quem pagou recebe o estorno automaticamente, no Pix ou no cartão.</p></details>
     <details><summary>Perdi um jogo. Estou fora?</summary><p>Depende do formato. Na dupla eliminação você cai na repescagem e só sai na segunda derrota.</p></details>
-    <details><summary>Quem escolhe o craque do jogo no torneio?</summary><p>Quem lança o placar, o moderador ou a arena. Não tem votação, e a escolha pode ser trocada até a data de fim do torneio.</p></details>
+    <details><summary>Quem escolhe o craque do jogo no torneio?</summary><p>Quem lança o placar: a arena, o organizador do torneio ou o moderador. Não tem votação, e a escolha pode ser trocada até a data de fim do torneio.</p></details>
     <details><summary>Como funciona o ranking do torneio?</summary><p>Ele é sempre de uma categoria, e quem pontua é a equipe. Na liga vale a tabela: pontos, depois vitórias, depois saldo. No mata-mata e na dupla eliminação, a posição vem da fase em que a equipe caiu, e quem ainda está viva aparece em "Na disputa".</p></details>
     <details><summary>Por que minha equipe aparece em "5º a 8º lugar"?</summary><p>Quem cai na mesma fase divide a posição. Todas as equipes que perderam nas quartas de final, por exemplo, ficam entre o 5º e o 8º lugar.</p></details>
     <details><summary>É o mesmo ranking da aba Ranking do app?</summary><p>Não. O ranking do torneio mostra a colocação das equipes na categoria, e é ela que vale pontos no circuito. A aba Ranking do app é o ranking competitivo, individual e por modalidade; os jogos do torneio também contam para o seu rating lá.</p></details>
-    <details><summary>Fui convidado para moderar. O que eu posso fazer?</summary><p>Pelos "Torneios que modero", você lança placar, escolhe o craque do jogo, ajusta quadra e horário dos confrontos, aprova as equipes inscritas e faz o check-in. O convite pode chegar a qualquer momento, até no dia ou durante o torneio, e só não vale depois que ele encerra. Cancelar o torneio é só com a arena.</p></details>
+    <details><summary>Fui convidado para moderar. O que eu posso fazer?</summary><p>Pelos "Torneios que modero", você lança placar, escolhe o craque do jogo, ajusta quadra e horário dos confrontos, faz o check-in e gera o chaveamento. Aprovar e remover equipe e gerar Pix ficam com a arena e o organizador do torneio. O convite pode chegar a qualquer momento, até no dia ou durante o torneio, e só não vale depois que ele encerra. Cancelar o torneio também não é com o moderador.</p></details>
+    <details><summary>Fui convidado para organizar um torneio. O que muda?</summary><p>Aceite o "Convite para organizar torneio" nas notificações. O torneio aparece no seu Início, em "Torneios que organizo", e você cuida de tudo dele pela arena: edita, aprova e remove equipes, gera o Pix, gera o chaveamento, lança placar, cuida de patrocínios e despesas e chama moderadores. Você não vê nada da arena fora daquele torneio e continua com acesso depois do fim, para fechar as contas, até a arena tirar. O passo a passo da gestão está no manual da arena, em Torneios.</p></details>
+    <details><summary>Por que aparece "Inscrições esgotadas"?</summary><p>A categoria tem limite de vagas e todas foram ocupadas. Toda equipe inscrita conta, mesmo incompleta ou sem pagar. Se alguém sair ou a arena abrir mais vagas, a inscrição volta.</p></details>
+    <details><summary>Por que não vejo quantas equipes estão inscritas na categoria?</summary><p>A arena escondeu o limite de vagas. Nesse caso, os números de equipes e confirmadas (no sorteio, inscritos e duplas) não aparecem no topo da categoria, e você só fica sabendo quando ela enche. A lista de quem procura parceiro continua, e depois do chaveamento a chave e o ranking mostram todo mundo.</p></details>
+    <details><summary>Na categoria por sorteio, como sei em que lista estou?</summary><p>Na sua inscrição, em "Sua lista". Se a lista vem do lado do perfil e você joga dos dois lados, o app pergunta "Em que lado você joga?" ao se inscrever; se a organização escolhe, ela põe você numa lista antes do sorteio. Em qualquer caso, a organização pode trocar você de lista até o sorteio, e você recebe um aviso quando a dupla sai.</p></details>
+    <details><summary>O que é a tela "Sua dupla fechou"?</summary><p>É a revelação da sua dupla, que aparece na primeira vez que a equipe fica completa e paga. O aviso abre a tela; se você não tocar, ela aparece uma vez quando você abrir a equipe. "Compartilhar" abre o "Postar que vou jogar" com a revelação como primeiro modelo. Se a equipe perder e recuperar a confirmação, os avisos voltam a ser os de sempre.</p></details>
+    <details><summary>Como entro no bolão?</summary><p>Na categoria (ou no torneio, depois que sai o chaveamento), toque em "Bolão do torneio" e escolha o campeão de cada categoria ou o vencedor dos jogos abertos. Campeão certo vale 5 pontos (dá para trocar até a categoria começar) e jogo certo vale 1 (fecha quando o jogo vai para a quadra). Só conta quem vence, sem placar; W.O. e jogo anulado não contam. Ver o bolão pelo link ao vivo não pede conta, mas seguir e palpitar pedem conta de atleta.</p></details>
+    <details><summary>O bolão vale dinheiro ou mexe no meu ranking?</summary><p>Não. O bolão é grátis, não vale dinheiro e não mexe no seu ranking nem nos pontos da modalidade. Empate divide a posição, e quem termina o torneio em 1º ganha o selo "Campeão do bolão" no perfil.</p></details>
+    <details><summary>O placar ficou 18 x 17. Está certo?</summary><p>Está, se a categoria joga "Sem 2 de vantagem": quem chega no alvo primeiro vence. Quem lança o placar vê a regra na folha ("Até 18, sem vantagem"). Set por games, como no beach tennis, não muda.</p></details>
   </div>
 </section>
 

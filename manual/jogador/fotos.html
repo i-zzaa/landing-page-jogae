@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Encontrar e comprar suas fotos · Manual do Desafiaê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.28.0/dist/umd/lucide.min.js"></script>
+<style>
+  /* CSS só desta página, com as variáveis do kit */
+  .faixa-t { max-width: 1180px; margin: 24px auto 0; padding: 0 24px; display: grid; gap: 4px; }
+  .faixa-t h2 { margin: 0; font: 600 20px/28px var(--font); }
+  .faixa-t p { margin: 0; max-width: 68ch; color: #555; font-size: 14px; line-height: 22px; }
+
+  /* selfie (app/(app)/face-search/selfie.tsx): câmera frontal escura com o oval */
+  .phone > .screen.selfie { background: var(--secondary-dark); color: var(--text-inverse); }
+  .selfie .hdr { padding: 0 20px; color: var(--text-inverse); }
+  .selfie .hdr svg { width: 24px; height: 24px; }
+  .selfie .camera { flex: 1; position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 38%, #4a4a4a 0%, #262626 55%, #141414 100%); }
+  .selfie .oval { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); width: 230px; height: 310px; border-radius: 50%; border: 3px solid var(--primary); box-shadow: 0 0 0 999px rgba(16,16,16,.55); }
+  .selfie .rodape { padding: 20px 20px 40px; display: grid; gap: 8px; text-align: center; background: var(--secondary-dark); }
+
+  /* galeria no navegador do celular (app/(publico)/fotos/[pasta].web.tsx) */
+  .web-topo { height: 56px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .web-topo img { height: 22px; width: auto; }
+  .web-topo .email { margin-left: auto; font: 400 12px/16px var(--font); color: var(--text-muted); max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .capa { border-radius: 20px; background: var(--primary); color: var(--text-inverse); padding: 16px; display: grid; gap: 6px; position: relative; overflow: hidden; }
+  .capa .placar { display: inline-flex; align-self: start; justify-self: start; align-items: stretch; border-radius: 6px; overflow: hidden; font: 600 11px/24px var(--font); }
+  .capa .placar span { background: var(--secondary); padding: 0 8px; letter-spacing: .02em; }
+  .capa .placar b { background: var(--surface); color: var(--text); padding: 0 8px; }
+  .capa h3 { margin: 0; font: 600 26px/32px var(--font); max-width: 230px; }
+  .capa p { margin: 0; font: 400 13px/18px var(--font); max-width: 250px; }
+  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .ladrilho { aspect-ratio: 1; border-radius: 8px; position: relative; overflow: hidden; background: linear-gradient(160deg, #e9a66b 0%, #d98b4a 55%, #c77534 100%); }
+  .ladrilho.b { background: linear-gradient(160deg, #7c6bd6 0%, #5f4fbf 100%); }
+  .ladrilho.c { background: linear-gradient(160deg, #d9b24a 0%, #b8902c 100%); }
+  .ladrilho .wm { position: absolute; left: -40%; top: -30%; width: 180%; transform: rotate(-28deg); color: rgba(255,255,255,.45); font: 700 12px/20px var(--font); font-style: normal; letter-spacing: .04em; word-spacing: 14px; }
+  .ladrilho.on { outline: 3px solid var(--primary); outline-offset: -3px; }
+  .ladrilho .marca { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 11px; border: 2px solid #fff; background: rgba(16,16,16,.25); display: flex; align-items: center; justify-content: center; color: #fff; }
+  .ladrilho .marca.on { background: var(--primary); border-color: var(--primary); }
+  .ladrilho .marca svg { width: 14px; height: 14px; }
+  .ladrilho .naosou { position: absolute; left: 6px; top: 6px; width: 22px; height: 22px; border-radius: 11px; background: rgba(16,16,16,.55); color: #fff; display: flex; align-items: center; justify-content: center; }
+  .ladrilho .naosou svg { width: 12px; height: 12px; }
+  .barra-compra { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 28px; background: var(--surface); border-top: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+  .pacote { display: flex; align-items: center; gap: 12px; }
+  .pacote svg { width: 24px; height: 24px; color: var(--primary); flex: none; }
+  .pix-espera { display: flex; align-items: center; gap: 10px; }
+  .girando { width: 20px; height: 20px; border-radius: 10px; border: 2px solid var(--primary-tint); border-top-color: var(--primary); flex: none; }
+  .codigo-pix { font: 400 11px/16px var(--mono); color: var(--text-muted); word-break: break-all; }
+</style>
+</head>
+<body>
+<header id="proto" data-lado="jogador" data-fluxo="fotos"></header>
+
+<section class="intro">
+  <div class="lado"></div>
+  <h1>Encontrar e comprar suas fotos</h1>
+  <p>Os fotógrafos do Desafiaê sobem as fotos e os vídeos dos torneios e dos eventos numa pasta. Com uma selfie, o app te acha nessas pastas e avisa com o link só das suas. A compra é no navegador, por Pix ou cartão, e dá pra comprar até sem conta.</p>
+  <ul class="regras">
+    <li>O reconhecimento facial é opcional e só pra maiores de 18. O aceite é separado dos termos e vale pra qualquer pasta. Só conta de atleta usa.</li>
+    <li>A selfie fica guardada só pra isso e ninguém vê. Os rostos das fotos ficam guardados até 30 dias depois do evento.</li>
+    <li>Quando te acharem numa pasta publicada, chega um aviso por pasta com o link. "Não sou eu" tira da sua lista uma foto que não é sua.</li>
+    <li>Desligar o reconhecimento (ou excluir a conta) apaga a selfie, os rostos guardados e os encontros. O que você já comprou continua seu.</li>
+    <li>A compra é só no navegador, por Pix ou cartão. A prévia tem marca d'água; o original, sem marca e na resolução cheia, sai assim que o pagamento cair. O vídeo é vendido inteiro.</li>
+    <li>Pra comprar você dá o seu WhatsApp. Seu nome, o WhatsApp e o que você comprou vão pro fotógrafo, pra ele falar com você sobre as fotos.</li>
+    <li>Sem conta, você compra com nome, e-mail e WhatsApp, e o link pra baixar os originais chega no e-mail. Se depois você entrar com o mesmo e-mail, a compra vai pra sua conta. Ver só as fotos em que você aparece pede login.</li>
+    <li>Pra achar um fotógrafo antes do evento: Buscar › Atletas › Fotógrafos.</li>
+  </ul>
+  <div class="plataforma"></div>
+</section>
+
+<div class="faixa-t">
+  <h2>No app: deixe o Desafiaê te achar</h2>
+  <p>Você liga o reconhecimento uma vez, com uma selfie, e passa a receber o aviso de toda pasta em que aparecer.</p>
+</div>
+
+<section class="trilho-fluxo">
+  <div class="passos">
+
+    <!-- 1 SEÇÃO FOTOS DO TORNEIO -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Fotos do torneio</b><span>Quando algum fotógrafo publica uma pasta do torneio, aparece a seção "Fotos" na tela dele. Enquanto você não ligou o reconhecimento, vem o card "Saiu bem na foto?" com "Encontrar minhas fotos". Embaixo fica cada pasta, com o fotógrafo, quantos arquivos tem e quantos são seus (aqui, "6 suas"). Tocar na pasta abre a galeria no navegador; tocar no nome do fotógrafo abre o perfil dele.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotos/01-torneio-secao-fotos.jpg" alt="Tela do torneio com a seção Fotos, o card Saiu bem na foto e a pasta de Lucas Prado Fotografia com 12 fotos e 6 suas"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 2 ACEITE -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Encontrar minhas fotos</b><span>A folha explica como funciona e avisa que o rosto é dado biométrico: só serve pra isso, não aparece pra ninguém e é apagado quando você desliga. Marque "Autorizo o uso da minha imagem facial pra encontrar minhas fotos" e toque em "Tirar selfie". Se o seu perfil ainda não tem data de nascimento, a folha pede antes.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotos/02-aceite.jpg" alt="Folha Encontrar minhas fotos com o aviso de dado biométrico, a caixa de autorização e o botão Tirar selfie"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 3 SELFIE (montada) -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Selfie</b><span>A câmera da frente abre com um oval. Encaixe o rosto, sem óculos escuros nem boné e com luz, e toque em "Tirar selfie". Se a foto não servir, a tela diz o porquê (sem rosto, mais de um rosto, escura ou de lado). Pronta, aparece "Pronto! Quando te acharem, chega o aviso." ou, se já houver pasta com você, "Pronto! Já achamos você em 6 arquivos."</span></div>
+      </div>
+      <div class="phone"><div class="screen selfie" data-status="inversa">
+        <div class="hdr"><span class="lado"></span><span class="titulo">Selfie</span><span class="lado"><i data-lucide="x"></i></span></div>
+        <div class="camera"><div class="oval"></div></div>
+        <div class="rodape">
+          <p class="b1m">Encaixe o rosto no oval</p>
+          <p class="b2" style="color:var(--text-inverse-muted)">Sem óculos escuros nem boné, com luz no rosto.</p>
+          <div class="btn" style="margin-top:8px"><i data-lucide="scan-face"></i>Tirar selfie</div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 4 RECONHECIMENTO NAS CONFIGURAÇÕES -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Reconhecimento facial nas Configurações</b><span>Em Configurações › Reconhecimento facial você liga ou confere. Desligado, a tela mostra "Desligado" e o botão "Encontrar minhas fotos", que abre a mesma folha do passo 2. Ligado, mostra a data da selfie, "Onde te achamos" com as pastas e os botões "Trocar selfie" e "Desligar e apagar minha selfie". Em "Regras da venda de fotos" ficam todas as regras.</span><span class="ramo">Desligar</span><span>Desligar apaga a selfie e os encontros nas pastas e para de procurar você. As compras ficam.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotos/04-reconhecimento-facial.jpg" alt="Tela Reconhecimento facial com Encontrar minhas fotos desligado e o botão Encontrar minhas fotos"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 5 BUSCA FOTÓGRAFO -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><b>Achar um fotógrafo</b><span>Em Buscar › Atletas, troque pra "Fotógrafos". Sem digitar nada, aparecem os fotógrafos da cidade do seu perfil; com 2 letras ou mais, a busca é pelo nome, no Brasil todo. As pílulas de modalidade mostram só quem marcou aquela modalidade. Cada linha traz as modalidades, a cidade e quantas pastas o fotógrafo tem.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotos/05-busca-fotografo.jpg" alt="Buscar com Atletas e Fotógrafos selecionados, três fotógrafos em Brasília"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 6 PERFIL DO FOTÓGRAFO -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">6</div>
+        <div class="passo-txt"><b>Perfil do fotógrafo</b><span>O perfil mostra a foto, a cidade, o Instagram ("Ver no Instagram"), quantas pastas, fotos e vídeos ele tem, o "Sobre" e as modalidades que fotografa. O ⋯ do topo serve pra denunciar. Se um de vocês bloqueou o outro, o perfil não aparece.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotos/06-perfil-fotografo.jpg" alt="Perfil de Lucas Prado Fotografia com 2 pastas, 16 fotos, o Sobre e as modalidades"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 7 PASTAS DO FOTÓGRAFO -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">7</div>
+        <div class="passo-txt"><b>Pastas publicadas</b><span>Rolando o perfil, "Pastas" lista tudo o que ele publicou, de torneio e de evento livre. Tocar numa pasta abre a galeria no navegador.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotos/07-perfil-fotografo-pastas.jpg" alt="Perfil do fotógrafo rolado até Pastas, com Open de Verão Maré Alta e Treino de sábado"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="faixa-t">
+  <h2>No navegador: escolher e pagar</h2>
+  <p>A galeria abre no navegador (o link do aviso, do torneio ou do perfil do fotógrafo leva até ela). Funciona igual no celular e no computador.</p>
+</div>
+
+<section class="trilho-fluxo">
+  <div class="passos">
+
+    <!-- 8 GALERIA SEM CONTA -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">8</div>
+        <div class="passo-txt"><b>A pasta, sem entrar</b><span>No topo, a capa com o nome do evento, a data, o local e o fotógrafo. Sem entrar na conta você vê a "Pasta inteira" e o card "Entre pra ver as suas": com o código no e-mail, a pasta passa a mostrar só as fotos em que você aparece. Todas as prévias têm a marca d'água. Quando a pasta tem fotos e vídeos, aparecem as abas Tudo, Fotos e Vídeos.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotos/10-galeria-sem-conta.jpg" alt="Pasta Open de Verão Maré Alta no navegador, com Pasta inteira 4, o card Entre pra ver as suas e quatro prévias com marca d'água"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 9 ACHAMOS VOCÊ (montada) -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">9</div>
+        <div class="passo-txt"><span class="ramo">Com o reconhecimento ligado</span><b>Achamos você</b><span>Entrando na conta, a capa vira "Achamos você, Bruna!" e a pasta abre em "Suas", só com os arquivos em que você aparece. Se o fotógrafo vende pacote e ele sai mais barato que as avulsas, aparece o card "Pacote com as 3", com quanto você economiza; "Quero" marca o pacote. Uma foto que não é sua? Toque no ícone do canto de cima, à esquerda ("Não sou eu") e ela sai da sua lista.</span><span>Com conta mas sem o reconhecimento, a pasta mostra "Quer que a gente te ache?", que leva pro passo 4.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="web-topo"><img src="../img/logo-completa.png" alt="Desafiaê"><span class="email">bruna.mendes@email.com</span></div>
+        <div class="screen-body" style="padding-top:12px">
+          <div class="capa">
+            <span class="placar"><span>OPEN DE VERÃO MARÉ ALTA</span><b>3</b></span>
+            <h3>Achamos você, Bruna!</h3>
+            <p>Você aparece em 3 fotos, por Lucas Prado Fotografia</p>
+            <p class="capm">@lucaspradofoto</p>
+          </div>
+          <div class="chips"><span class="chip on-laranja">Suas (3)</span><span class="chip">Pasta inteira (12)</span></div>
+          <div class="card pacote"><i data-lucide="package"></i><div class="grow"><p class="b2m">Pacote com as 3: R$ 34,90</p><p class="cap verde">Sai R$ 9,80 mais barato que avulso</p></div><span class="b2m laranja">Quero</span></div>
+          <div class="grade">
+            <div class="ladrilho on"><i class="wm">DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ</i><span class="marca on"><i data-lucide="check"></i></span><span class="naosou"><i data-lucide="user-x"></i></span></div>
+            <div class="ladrilho b"><i class="wm">DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ</i><span class="marca"></span><span class="naosou"><i data-lucide="user-x"></i></span></div>
+            <div class="ladrilho c"><i class="wm">DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ DESAFIAÊ</i><span class="marca"></span><span class="naosou"><i data-lucide="user-x"></i></span></div>
+          </div>
+          <p class="cap muted" style="text-align:center">Prévia com marca d'água. O original sai sem marca assim que o pagamento cair. Fotos de Lucas Prado Fotografia.</p>
+        </div>
+        <div class="barra-compra"><div class="grow"><p class="b2m">1 foto</p><p class="cap muted">R$ 14,90</p></div><span class="btn inline">Comprar</span></div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 10 VISUALIZADOR -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">10</div>
+        <div class="passo-txt"><b>Ver a foto grande</b><span>Tocar numa prévia abre ela grande, com as setas pra passar e "Escolher" pra pôr no pedido. A prévia é pequena e tem a marca d'água gravada na imagem. No vídeo, você vê a capa ou uma prévia de 15 s com marca e sem som; o vídeo inteiro abre depois da compra. O que você já comprou abre no original, e o vídeo comprado toca.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotos/11-visualizador.jpg" alt="Foto aberta em tela cheia com a marca d'água, 1 de 4, e o botão Escolher"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 11 ESCOLHIDAS -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">11</div>
+        <div class="passo-txt"><b>Escolher sem abrir</b><span>O círculo no canto de cada prévia marca e desmarca sem abrir a foto. A barra de baixo soma o pedido e mostra o desconto por quantidade que o fotógrafo definiu: aqui, "R$ 21,60 · 10% off · com mais 3, vira 20%". Foto e vídeo somam juntos e vale a maior faixa. Toque em "Comprar".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotos/12-duas-escolhidas.jpg" alt="Galeria com duas fotos marcadas e a barra 2 fotos, R$ 21,60, 10% off, com mais 3 vira 20%"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 12 PEDIDO SEM CONTA -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">12</div>
+        <div class="passo-txt"><b>Seu pedido, sem conta</b><span>"Seu pedido" mostra os arquivos, o subtotal, o desconto e o total. Sem entrar, preencha "Seus dados": nome e e-mail (o link pra baixar os originais chega nele) e o seu WhatsApp, com DDD. O aviso embaixo diz que o seu nome e o WhatsApp vão pro fotógrafo. Escolha Pix ou Cartão e toque em "Gerar QR do Pix" (no cartão, "Ir pro pagamento" abre a página do Mercado Pago).</span><span class="ramo">Alternativa</span><span>"Já tenho conta: entrar" leva pro login, e o pedido segue com a sua conta.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotos/13-pedido-convidado.jpg" alt="Seu pedido com 2 fotos, desconto de 10%, total de R$ 21,60, os dados de Bruna Mendes, o WhatsApp e as opções Pix e Cartão"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 13 PIX (montada) -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">13</div>
+        <div class="passo-txt"><b>Pague no Pix</b><span>Escaneie o QR Code no app do banco ou copie o código. A tela diz até quando o Pix vale; depois disso ele vence e o pedido é cancelado. É só esperar nesta tela: assim que o pagamento cair, os originais aparecem. Sem conta, o link da compra também vai pro seu e-mail.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="web-topo"><i data-lucide="arrow-left" class="ic24"></i><img src="../img/logo-completa.png" alt="Desafiaê"></div>
+        <div class="screen-body" style="padding-top:16px">
+          <p class="t2">Pague R$ 21,60 no Pix</p>
+          <div class="card"><div class="qr"></div></div>
+          <p class="b2 muted" style="text-align:center">Escaneie o QR Code no app do seu banco pra pagar com Pix.</p>
+          <div class="card"><p class="codigo-pix">00020101021226930014br.gov.bcb.pix2571pix.mercadopago.com/qr/v2/cobv/5f2c…</p></div>
+          <div class="btn contorno">Copiar código Pix</div>
+          <p class="cap muted">Pague até 14:32. Depois disso o Pix vence e o pedido é cancelado.</p>
+          <div class="pix-espera"><span class="girando"></span><p class="b2 muted grow">Assim que o pagamento cair, suas fotos aparecem aqui.</p></div>
+          <p class="cap muted">O link da compra também vai pra bruna.mendes@email.com.</p>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 14 PRONTO -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">14</div>
+        <div class="passo-txt"><b>Pronto, são suas!</b><span>Pago, cada arquivo aparece com o botão de baixar o original, e "Baixar tudo (.zip)" leva todos de uma vez. Sem conta, chega um e-mail com o link da compra: ele abre esta tela de novo, sem senha, quando você quiser. Guarde o e-mail.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotos/15-pronto-sao-suas.jpg" alt="Tela Pronto, são suas com dois arquivos pra baixar e o botão Baixar tudo .zip"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 15 PAGAMENTO COM CONTA -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">15</div>
+        <div class="passo-txt"><span class="ramo">Com conta</span><b>WhatsApp já salvo</b><span>Com a conta, o WhatsApp é pedido uma vez só e fica guardado (só você vê). Nas próximas compras ele já aparece, com "Trocar" ao lado. Cada pedido guarda o número da hora da compra.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotos/16-pagamento-com-conta.jpg" alt="Seu pedido com a conta aberta, o WhatsApp salvo com o botão Trocar e as opções Pix e Cartão"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 16 MINHAS COMPRAS -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">16</div>
+        <div class="passo-txt"><b>Minhas compras</b><span>De volta à pasta, o que você comprou ganha a etiqueta "Sua", e "Minhas compras" junta tudo pra baixar de novo. Na compra sem conta, o navegador lembra os pedidos da pasta.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/fotos/17-minhas-compras.jpg" alt="Pasta com Pasta inteira 4 e Minhas compras 2, duas prévias com a etiqueta Sua e o card Quer que a gente te ache"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="duvidas">
+  <h2>Dúvidas comuns</h2>
+  <div class="lista">
+    <details><summary>Por que não dá pra comprar dentro do app?</summary><p>A compra das fotos e vídeos é feita na página da pasta, no navegador. O app leva você até lá pelo aviso, pela tela do torneio ou pelo perfil do fotógrafo.</p></details>
+    <details><summary>Preciso ter conta pra comprar?</summary><p>Não. Sem conta, você compra com nome, e-mail e WhatsApp, e o link pra baixar os originais chega no e-mail. Só ver as fotos em que você aparece pede login, porque o rosto é da sua conta.</p></details>
+    <details><summary>Comprei sem conta e depois criei uma. Perco as fotos?</summary><p>Não. Quando você entra com o mesmo e-mail, já confirmado, as compras vão pra sua conta.</p></details>
+    <details><summary>Quem vê a minha selfie?</summary><p>Ninguém. Ela serve só pra te achar nas pastas. Desligando o reconhecimento, a selfie, os rostos guardados e os encontros são apagados.</p></details>
+    <details><summary>Tenho menos de 18 anos. Posso usar?</summary><p>O reconhecimento facial é só pra maiores de 18. Você pode comprar normalmente, escolhendo na pasta inteira.</p></details>
+    <details><summary>Até quando a busca por rosto funciona numa pasta?</summary><p>Os rostos das fotos ficam guardados até 30 dias depois do evento. Depois disso, a pasta continua à venda pelo link, mas sem o filtro das suas.</p></details>
+    <details><summary>O fotógrafo vê o quê de mim?</summary><p>Seu nome completo, o WhatsApp que você deu na compra e os arquivos que você levou. Ele usa o contato só pra falar das fotos, como entrega ou foto que faltou.</p></details>
+    <details><summary>Quero que tirem uma foto minha do ar.</summary><p>Fale com o fotógrafo: ao publicar, ele declara que retira do ar a foto de quem pedir. Arquivo que já foi vendido, porém, não sai da pasta.</p></details>
+    <details><summary>Paguei o Pix e as fotos não apareceram.</summary><p>Deixe a tela aberta: elas aparecem assim que o pagamento cair. Se fechou, abra o link que chegou no seu e-mail ou, com conta, volte na pasta e toque em "Minhas compras".</p></details>
+  </div>
+</section>
+
+<script src="../kit.js"></script>
+</body>
+</html>

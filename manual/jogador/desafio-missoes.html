@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Desafio de missões · Manual do Desafiaê</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.28.0/dist/umd/lucide.min.js"></script>
+<style>
+  /* só desta página: título de cada faixa e as peças das telas montadas (MissionFriendsSheet, mission-payment, MissionFriendsCard, MissionRankingShareSheet) */
+  .topo, .intro, .trilho-fluxo { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  .faixa-t { position: sticky; left: 0; max-width: min(1180px, calc(100vw - 48px)); margin: 0 auto 16px; display: grid; gap: 4px; }
+  .faixa-t h2 { margin: 0; font: 600 20px/28px var(--font); }
+  .faixa-t p { margin: 0; max-width: 68ch; color: #555; font-size: 14px; line-height: 22px; }
+  .trilho-fluxo + .trilho-fluxo { padding-top: 0; }
+
+  .screen-body.lista { padding: 0; gap: 0; }
+  .app-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 20px; min-height: 48px; }
+  .app-hdr .lado { min-width: 24px; display: flex; gap: 12px; align-items: center; justify-content: flex-end; }
+  .app-hdr .lado:first-child { justify-content: flex-start; }
+  .app-hdr .lado svg { width: 24px; height: 24px; }
+  .app-hdr .titulo { flex: 1; text-align: center; font: 600 18px/26px var(--font); white-space: nowrap; }
+  .corpo { padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .rodape { flex: none; margin-top: auto; padding: 12px 20px 34px; display: flex; flex-direction: column; gap: 8px; background: var(--background); }
+  .fundo-capa { background: var(--primary-soft); border-radius: 12px; padding: 16px; display: grid; gap: 6px; }
+  .sheet.app { background: var(--background); padding: 20px 20px 34px; gap: 12px; }
+  .sheet.app::before { display: none; }
+  .lin { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .lin .grow { display: grid; gap: 0; }
+  .lin > svg { width: 20px; height: 20px; color: var(--text-muted); flex: none; }
+  .total { display: flex; align-items: center; gap: 12px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .btn.sec { background: var(--primary-soft); color: var(--primary-dark); }
+  .reserva { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--primary-wash); border: 1px solid var(--primary-tint); }
+  .reserva .ico { width: 36px; height: 36px; border-radius: 18px; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+  .reserva .ico svg { width: 20px; height: 20px; }
+  .reserva .grow { display: grid; gap: 2px; }
+  .metodo { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .metodo.on { border-color: var(--primary); background: var(--primary-wash); }
+  .metodo .grow { display: grid; gap: 2px; }
+  .metodo svg { width: 20px; height: 20px; color: var(--primary); }
+  .convite-top { display: flex; align-items: center; gap: 12px; }
+  .convite-top .ico { width: 40px; height: 40px; border-radius: 12px; background: var(--primary-wash); color: var(--primary); display: flex; align-items: center; justify-content: center; flex: none; }
+  .convite-top .ico svg { width: 20px; height: 20px; }
+  .opcao { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .opcao.on { border-color: var(--primary); background: var(--primary-wash); }
+  .opcao .grow { display: grid; gap: 2px; }
+  .opcao > svg { width: 20px; height: 20px; color: var(--primary); flex: none; }
+  @media (max-width: 600px) { .intro h1 { font-size: 26px; line-height: 34px; } .faixa-t { max-width: calc(100vw - 32px); } }
+</style>
+</head>
+<body>
+
+<header id="proto" data-lado="jogador" data-fluxo="desafio-missoes"></header>
+
+<section class="intro">
+  <div class="lado"></div>
+  <h1>Desafio de missões</h1>
+  <p>Sua arena ou assessoria abriu um desafio: uma missão por dia, com pontos e ranking. Cumpra a missão (o relógio marca sozinho, ou você toca em "Fiz a missão"), poste a foto, incentive a turma e acompanhe sua posição até o fechamento. No desafio pago, você ainda pode pagar a entrada dos amigos.</p>
+  <ul class="regras">
+    <li>Entra quem é aluno com plano ativo ou atrasado e, se a organização abrir, qualquer atleta com o link. Só conta de atleta participa.</li>
+    <li>Com "Contar pelo relógio" ligado, o treino do dia conta sozinho quando o tipo e o tempo batem. Os colegas só veem que você cumpriu, nunca a frequência cardíaca nem o ritmo.</li>
+    <li>Sem relógio, "Fiz a missão" vale até 12h do dia seguinte. A organização pode anular um registro, e os pontos dele saem do ranking.</li>
+    <li>Foto da atividade: opcional, uma por dia, vale os pontos de foto e vai pro mural. Incentivo: só o primeiro do dia vale ponto e o próprio registro não conta.</li>
+    <li>Ranking por pontos; no empate, mais missões e depois a maior sequência. Lembrete às 18h se a missão do dia não foi cumprida.</li>
+    <li>Desafio pago: você tem 48h pra pagar, por Pix ou cartão. Quem sai não recebe o valor de volta. Se o desafio for cancelado, todos recebem de volta sem pedir.</li>
+    <li>Você pode pagar a entrada de até 5 amigos num pagamento só. Cada um participa sozinho. Se o amigo sair antes do primeiro dia, a entrada volta pra quem pagou.</li>
+  </ul>
+  <div class="plataforma"></div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="faixa-t"><h2>Entrar e cumprir a missão</h2><p>Do convite na Início à missão do dia registrada.</p></div>
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Desafio aberto pra você</b><span>Quando a organização publica, você recebe o convite e o desafio aparece no carrossel da Início. Ele também fica na aba Eventos do perfil da arena ou assessoria. Toque em "Entrar no desafio".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-20-convite-inicio.jpg" alt="Início com o cartão Desafio aberto pra você, da Cerrado Raiz Running, no carrossel"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Entrar no desafio</b><span>A tela do desafio mostra o período, quantas missões, a descrição, a organização e quanto vale cada coisa: missão cumprida, dia livre, foto e incentivo. Deixe "Contar pelo relógio" ligado se você treina com relógio e toque em "Entrar no desafio". "Regras do desafio" abre tudo.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-21-entrar.jpg" alt="Desafio Cerrado Raiz com os pontos de cada ação, Contar pelo relógio ligado e o botão Entrar no desafio"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Missão de hoje na Início</b><span>Dentro do desafio, o cartão escuro da Início mostra a missão do dia, o tempo mínimo e a sua posição. Toque para abrir.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-22-missao-de-hoje.jpg" alt="Início com a Missão de hoje: Mobilidade e equilíbrio, sem tempo mínimo, você está em 4º"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>A semana</b><span>Na aba Missões, sua posição, pontos e sequência, e a semana dia a dia: o que você cumpriu (pelo relógio ou à mão), o que ficou sem cumprir e o que vem aí. Troque de semana nos chips.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-23-semana.jpg" alt="Aba Missões com posição 4º, 50 pontos, sequência 1 e a Semana 2, Criar hábitos"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><b>Fiz a missão</b><span>Toque no dia e diga quanto tempo treinou. "Escolher foto" adiciona a foto da atividade, que vale pontos extras e vai pro mural. O rodapé mostra quanto você ganha. Toque em "Salvar".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-24-fiz-a-missao.jpg" alt="Folha Fortalecimento muscular com 45 minutos, Foto da atividade opcional +2 pts e Você ganha +10 pts"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">6</div>
+        <div class="passo-txt"><b>Missão cumprida</b><span>O dia fica marcado com os pontos. "Desfazer" apaga o registro e "Adicionar foto" põe a foto depois, até 12h do dia seguinte. No fim da lista: "Contar pelo relógio", "Lembrete às 18h" e "Sair do desafio".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-25-cumprida.jpg" alt="Aviso Registrado, +10 pts, com a quinta-feira cumprida à mão, Contar pelo relógio e Lembrete às 18h ligados"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="faixa-t"><h2>Mural, incentivo e ranking</h2><p>Veja a turma treinando e mostre sua posição.</p></div>
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Mural</b><span>Toda missão cumprida aparece no Mural pra quem está no desafio, com a foto quando tem. Toque na foto para abrir em tela cheia. "Incentivar" dá uma palma no registro do colega: o primeiro do dia vale pontos.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-26-mural.jpg" alt="Mural com o cartão Incentive alguém hoje e ganhe +2 e as atividades da turma com foto"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Incentivo enviado</b><span>Quem recebe é avisado. Os próximos incentivos do dia não valem ponto, mas contam pro prêmio de mais incentivos, se o desafio tiver. O incentivo não se desfaz.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-27-incentivou.jpg" alt="Aviso Incentivo enviado, +2 pts, e o botão Incentivado no registro da Juliana"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Denunciar foto</b><span>Nos "..." do registro, "Denunciar foto". A foto sai do mural na hora, com os pontos dela. Quem você bloqueou não aparece no seu mural, e você não aparece no dele.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-28-denunciar.jpg" alt="Folha com a opção Denunciar foto sobre o mural"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Ranking</b><span>A aba Ranking mostra os prêmios no topo e a classificação com missões, sequência e incentivos. Sua linha vem destacada.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-29-ranking.jpg" alt="Ranking com os prêmios Raiz de Ouro, Raiz Constante e Raiz Superação e você em 2º com 67 pontos"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- montada: MissionRankingShareSheet -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><b>Compartilhar ranking</b><span>"Compartilhar ranking" pergunta como montar a imagem: "Foto + pódio" (sua foto com os 3 primeiros), "Foto + minha posição" (sua colocação grande) ou "Sem foto" (o pódio na capa do desafio).</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Desafio</span><span class="lado"><i data-lucide="share-2"></i><i data-lucide="x"></i></span></div>
+        </div>
+        <div class="sheet-veu"></div>
+        <div class="sheet app">
+          <div class="row sb"><p class="t3">Compartilhar ranking</p><i data-lucide="x" class="ic24"></i></div>
+          <p class="b2 muted">Ranking da semana 2</p>
+          <div class="opcao on"><i data-lucide="image"></i><div class="grow"><p class="b1m">Foto + pódio</p><p class="cap muted">Sua foto com os 3 primeiros e os pontos</p></div></div>
+          <div class="opcao"><i data-lucide="user"></i><div class="grow"><p class="b1m">Foto + minha posição</p><p class="cap muted">Sua foto com a sua colocação grande</p></div></div>
+          <div class="opcao"><i data-lucide="trophy"></i><div class="grow"><p class="b1m">Sem foto</p><p class="cap muted">O pódio na capa do desafio, como antes</p></div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">6</div>
+        <div class="passo-txt"><b>Prévia e envio</b><span>Confira a prévia e mande pelo WhatsApp ou pelos Stories do Instagram.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-30-story.jpg" alt="Prévia do story com o pódio do Desafio Cerrado Raiz e os botões WhatsApp e Instagram Stories"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="faixa-t"><h2>Desafio pago, uniforme e amigos</h2><p>Pague a sua entrada e, se quiser, a da turma num pagamento só.</p></div>
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Entrada e uniforme</b><span>No desafio pago, o topo mostra o valor da entrada e "Uniforme incluso", com o prazo pra escolher a peça. O botão vira "Entrar por" o valor.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-31-pago-convite.jpg" alt="Desafio Verão Raiz com entrada de R$ 49,90, uniforme incluso até 29/11 e o botão Entrar por R$ 49,90"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- montada: MissionFriendsSheet -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Quem entra com você?</b><span>Você já está na lista. "Adicionar amigo" busca quem tem conta pelo nome ("Tem conta") ou cria a conta pelo e-mail ("Sem conta"): o amigo entra depois com o código que chega no e-mail e já está no desafio. Até 5 amigos. O total soma todas as entradas; toque em "Continuar".</span><span class="ramo">Só alunos</span><span>Se o desafio é só de alunos, o amigo precisa ter conta e ser aluno.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Desafio</span><span class="lado"><i data-lucide="share-2"></i><i data-lucide="x"></i></span></div>
+          <div class="corpo"><div class="fundo-capa"><p class="t3">Desafio Verão Raiz</p><p class="cap muted">01/12 a 26/12 · 3 participantes</p></div></div>
+        </div>
+        <div class="sheet-veu"></div>
+        <div class="sheet app">
+          <div class="row"><p class="t3 grow">Quem entra com você?</p><i data-lucide="x" class="ic24"></i></div>
+          <p class="b2 muted">Você pode pagar a entrada de até 5 amigos junto com a sua. Cada um participa sozinho, com o próprio ranking.</p>
+          <div>
+            <div class="lin"><span class="avatar sm">MS</span><div class="grow"><p class="b2m">Você</p><p class="cap muted">Mariana Silva</p></div><p class="b2m">R$ 49,90</p></div>
+            <div class="lin"><span class="avatar sm">TA</span><div class="grow"><p class="b2m">Thiago Alves</p><p class="cap muted">Tem conta no Desafiaê</p></div><p class="b2m">R$ 49,90</p><i data-lucide="x"></i></div>
+            <div class="lin"><span class="avatar sm">CR</span><div class="grow"><p class="b2m">Carla Rocha</p><p class="cap muted">Conta nova com o e-mail</p></div><p class="b2m">R$ 49,90</p><i data-lucide="x"></i></div>
+          </div>
+          <button class="btn sec"><i data-lucide="user-plus"></i>Adicionar amigo</button>
+          <div class="total"><p class="b2m grow">Total · 3 entradas</p><p class="b1m">R$ 149,70</p></div>
+          <button class="btn">Continuar</button>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Seu uniforme</b><span>Escolha o modelo e o tamanho da sua peça. Depois, a de cada amigo, um de cada vez: quem paga escolhe, e o amigo troca até o prazo. Toque em "Continuar pro pagamento".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-32-uniforme.jpg" alt="Folha Seu uniforme com Camiseta e tamanho M escolhidos e o botão Continuar pro pagamento"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- montada: mission-payment/[id].tsx -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Pagamento</b><span>As entradas ficam guardadas por 48h. A tela mostra até quando pagar, o valor e de quem são as entradas. Escolha Pix (paga na hora pelo app do banco) ou cartão. Pode fechar a tela: assim que o pagamento cai, você e os amigos entram e são avisados.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"></span><span class="titulo">Pagamento</span><span class="lado"><i data-lucide="x"></i></span></div>
+          <div class="corpo">
+            <div class="reserva"><span class="ico"><i data-lucide="timer"></i></span><div class="grow"><p class="b2m">3 entradas guardadas</p><p class="cap muted">Pague até 03/12 às 10:42.</p></div></div>
+            <div class="col g4" style="text-align:center"><p class="b1m">Valor: R$ 149,70</p><p class="cap muted">Sua entrada e a de Thiago e Carla</p><p class="cap muted">Esse valor já inclui a taxa de serviço do Desafiaê.</p></div>
+            <div class="col g8"><p class="b2m">Forma de pagamento</p>
+              <div class="metodo on"><i data-lucide="qr-code"></i><div class="grow"><p class="b1m">Pix</p><p class="cap muted">Paga na hora pelo app do banco.</p></div><span class="radio on"></span></div>
+              <div class="metodo"><i data-lucide="credit-card"></i><div class="grow"><p class="b1m">Cartão</p></div><span class="radio"></span></div>
+            </div>
+          </div>
+          <div class="rodape"><button class="btn">Gerar QR do Pix</button></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><b>Dentro do desafio</b><span>Com o pagamento confirmado, a tela mostra "Entrada paga" com o valor e a data, e a sua peça com o prazo de troca. Toque na peça para trocar até o prazo.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-33-pago-dentro.jpg" alt="Desafio Verão Raiz por dentro com Entrada paga R$ 49,90 em 24/11 e Camiseta M, troca até 29/11"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- montada: MissionFriendsCard -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">6</div>
+        <div class="passo-txt"><b>Convide um amigo</b><span>Já dentro, o cartão "Convide um amigo" manda o link (o amigo entra e paga a própria entrada) ou abre "Pagar a entrada de um amigo", com a mesma lista e um pagamento só. As entradas que você pagou aparecem ali, com "Devolvido" se alguém saiu antes do primeiro dia.</span><span class="ramo">Quem foi pago</span><span>Se um amigo pagou por você, o cartão diz quem pagou e que, se você sair antes do primeiro dia, a entrada volta pra ele.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Desafio</span><span class="lado"><i data-lucide="share-2"></i><i data-lucide="x"></i></span></div>
+          <div class="corpo">
+            <div class="fundo-capa"><p class="t3">Desafio Verão Raiz</p><p class="cap muted">01/12 a 26/12 · 5 participantes</p><span class="tag info" style="background:var(--info-soft)">Em andamento</span></div>
+            <div class="card col">
+              <p class="b2m">Entradas que você pagou</p>
+              <div class="row"><span class="avatar sm">TA</span><p class="b2 grow">Thiago Alves</p></div>
+              <div class="row"><span class="avatar sm">CR</span><p class="b2 grow">Carla Rocha</p></div>
+            </div>
+            <div class="card col">
+              <div class="convite-top"><span class="ico"><i data-lucide="user-plus"></i></span><div class="grow col g4"><p class="b1m">Convide um amigo</p><p class="cap muted">Ele entra pelo link e paga a própria entrada, ou você paga por ele.</p></div></div>
+              <div class="row" style="gap:8px"><button class="btn sec sm"><i data-lucide="message-circle"></i>Enviar link</button><button class="btn sec sm"><i data-lucide="link-2"></i>Copiar link</button></div>
+              <button class="btn sec sm"><i data-lucide="gift"></i>Pagar a entrada de um amigo</button>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">7</div>
+        <div class="passo-txt"><b>Sair do desafio</b><span>"Sair do desafio" tira seus pontos e registros do ranking. No desafio pago, o valor não volta. Se foi um amigo que pagou e você sai antes do primeiro dia, a entrada volta pra ele.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/missoes/missoes-34-sair.jpg" alt="Pergunta Sair do desafio? Seus pontos e registros saem do ranking. O valor pago não volta."></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="duvidas">
+  <h2>Dúvidas comuns</h2>
+  <div class="lista">
+    <details><summary>Esqueci de marcar a missão ontem.</summary><p>Dá pra marcar à mão até 12h do dia seguinte. Depois disso o dia fecha.</p></details>
+    <details><summary>O relógio não contou minha missão.</summary><p>Confira se "Contar pelo relógio" está ligado e se o treino bate o tipo e o tempo mínimo. Se não bater, use "Fiz a missão" até 12h do dia seguinte.</p></details>
+    <details><summary>Meus colegas veem meu ritmo?</summary><p>Não. Eles só veem que você cumpriu, com o tempo e a foto, se você postar.</p></details>
+    <details><summary>Paguei e ainda não entrei.</summary><p>Você entra assim que o pagamento cai. O Pix costuma ser na hora; pode fechar a tela.</p></details>
+    <details><summary>Meu amigo não tem conta. Posso pagar por ele?</summary><p>Pode, pelo e-mail dele em "Sem conta". A conta nasce com esse e-mail e ele entra com o código que chega lá. No desafio só de alunos, o amigo precisa ter conta e ser aluno.</p></details>
+    <details><summary>Desisti. Recebo de volta?</summary><p>Não: quem sai não recebe o valor. Só se a organização cancelar o desafio, aí todo mundo recebe de volta sem pedir.</p></details>
+  </div>
+</section>
+
+<script src="../kit.js"></script>
+</body>
+</html>

@@ -130,17 +130,19 @@
 <section class="intro">
   <div class="lado"></div>
   <h1>Aulas e mensalidade</h1>
-  <p>Você acha as aulas em "Aulas perto de você", na Início e no Buscar, ou na aba Aulas do perfil da arena, se inscreve pelo seu plano ou paga a aula avulsa e mostra o ingresso no check-in. A mensalidade fica em Meus planos, nas Configurações.</p>
+  <p>Você acha as aulas em "Aulas perto de você", na Início e no Buscar, ou na aba Aulas do perfil da arena, se inscreve pelo seu plano ou paga a aula avulsa e mostra o ingresso no check-in. A mensalidade fica em Meus planos, nas Configurações. Se a arena oferece reposição, a aula que você desmarca no prazo vira uma reposição para usar em outra aula.</p>
   <ul class="regras">
     <li>Aulas valem em todos os planos da arena: a aba Aulas só aparece nas arenas que oferecem aula pelo app.</li>
-    <li>As inscrições abrem 24h antes da aula. Você recebe um lembrete 1 hora antes de cada aula em que está inscrito.</li>
-    <li>"Aulas perto de você" mostra as turmas abertas da sua cidade, nas suas modalidades, que começam nas próximas 24 horas; turma de outro nível aparece no fim. Cada aula já diz como você entra: pelo plano (e quanto já usou na semana), avulsa com o preço, só com plano ou turma fixa.</li>
+    <li>As inscrições abrem quando a aula abre para agendar: cada turma escolhe quando (o padrão é 24 horas antes; pode ser 2, 3 ou 7 dias antes) e fecha no início da aula. Você recebe um lembrete 1 hora antes de cada aula em que está inscrito.</li>
+    <li>"Aulas perto de você" mostra as turmas abertas da sua cidade, nas suas modalidades, que já abriram para agendar; turma de outro nível aparece no fim. Cada aula já diz como você entra: pelo plano (e quanto já usou na semana), avulsa com o preço, só com plano ou turma fixa.</li>
     <li>Se você frequenta uma turma (check-in em 2 das últimas 4 aulas), recebe o aviso quando a inscrição da próxima abre.</li>
     <li>Aula, partida, torneio e reserva de quadra no mesmo horário não convivem: veja <b>Horário ocupado</b>, no fim desta página.</li>
     <li>A turma pode aceitar só alguns níveis. Se o seu nível na modalidade não for um deles, aparece "Turma de outro nível" no lugar da inscrição.</li>
-    <li>Turma fixa é só para a lista de alunos que a arena monta: quem está na lista já fica inscrito em todas as aulas, sem a janela de 24h. Se não puder ir, toque em "Não vou nesta aula"; dá para voltar com "Vou nesta aula" enquanto ela não começou. Quem não está na lista vê "Turma fechada" e fala com a arena.</li>
+    <li>Turma fixa é só para a lista de alunos que a arena monta: quem está na lista já fica inscrito em todas as aulas, sem a janela de agendamento. Se não puder ir, toque em "Não vou nesta aula"; dá para voltar com "Vou nesta aula" enquanto ela não começou. Quem não está na lista vê "Turma fechada" e fala com a arena.</li>
     <li>Aula avulsa cancelada com 2h ou mais de antecedência devolve todo o valor; com menos de 2h, não há estorno. Se a arena cancelar, o estorno é sempre total.</li>
     <li>Na aula avulsa, sua vaga fica guardada por 30 minutos enquanto você paga, por Pix ou cartão.</li>
+    <li>Reposição (quando a arena liga): desmarcar no prazo da arena uma aula do plano, da turma fixa ou em que a equipe pôs você dá 1 reposição. Ela vale numa aula da mesma arena até a data de validade, numa turma que o seu plano cobre (sem plano, da mesma modalidade), e não conta no limite da semana. Aula cancelada pela arena sempre dá reposição. Você é avisado 3 dias antes de ela vencer.</li>
+    <li>Desmarcar a aula em que você entrou com reposição, dentro do prazo, devolve a reposição com a mesma validade; fora do prazo, ela é gasta. Aula avulsa e lista de espera não dão reposição.</li>
     <li>Você não pode ter dois planos com a mesma modalidade na mesma arena. A primeira mensalidade é paga na hora em que você contrata.</li>
   </ul>
   <div class="plataforma"></div>
@@ -215,7 +217,7 @@
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">2</div>
-        <div class="passo-txt"><b>Aula</b><span>Você vê horário, professor, vagas e quem já se inscreveu. O botão do rodapé muda conforme a situação: aqui a aula não entra no seu plano, então você paga a aula avulsa ou vai ver os planos.</span><span class="ramo">Alternativa</span><span>Incluída no plano: "Inscrever-se". Lotada: "Entrar na lista de espera" e, se abrir vaga, "Confirmar vaga" dentro do prazo. Antes das 24h: o botão fica travado em "Inscrições abrem em…". Mensalidade atrasada: aviso e "Pagar mensalidade".</span></div>
+        <div class="passo-txt"><b>Aula</b><span>Você vê horário, professor, vagas e quem já se inscreveu. O botão do rodapé muda conforme a situação: aqui a aula não entra no seu plano, então você paga a aula avulsa ou vai ver os planos.</span><span class="ramo">Alternativa</span><span>Incluída no plano: "Inscrever-se". Lotada: "Entrar na lista de espera" e, se abrir vaga, "Confirmar vaga" dentro do prazo. Antes de a aula abrir para agendar: o botão fica travado em "Inscrições abrem em…" com o dia e a hora. Mensalidade atrasada: aviso e "Pagar mensalidade".</span></div>
       </div>
       <div class="phone"><div class="screen">
         <div class="screen-body" style="padding-bottom:150px">
@@ -239,7 +241,7 @@
               <div class="row"><i data-lucide="tag"></i><p class="b2m grow">Aula avulsa: R$ 45,00</p></div>
             </div>
           </div>
-          <div class="politica"><i data-lucide="info"></i><p class="cap muted">Inscrições abrem 24h antes da aula. Aula avulsa: cancelando com 2h ou mais de antecedência, o valor volta todo; com menos, não há estorno. Se a arena cancelar, o estorno é sempre total.</p></div>
+          <div class="politica"><i data-lucide="info"></i><p class="cap muted">Inscrições abrem antes da aula, no horário que a arena define (o padrão é 24h antes). Aula avulsa: cancelando com 2h ou mais de antecedência, o valor volta todo; com menos, não há estorno. Se a arena cancelar, o estorno é sempre total.</p></div>
           <div class="col">
             <p class="t3">Inscritos (6)</p>
             <div class="row"><span class="avatar md">D</span><p class="b2m">Duda Martins</p></div>
@@ -509,7 +511,7 @@
 
 <div class="faixa-t">
   <h2>Aulas perto de você</h2>
-  <p>As turmas abertas da sua cidade, nas modalidades que você joga, que começam nas próximas 24 horas.</p>
+  <p>As turmas abertas da sua cidade, nas modalidades que você joga, que já abriram para agendar.</p>
 </div>
 
 <section class="trilho-fluxo">
@@ -541,6 +543,69 @@
         <div class="passo-txt"><b>Suas próximas aulas</b><span>Em Esportes, na aba Aulas, ficam as aulas em que você está inscrito. Se abrir vaga numa aula em que você está na fila, o card "Abriu uma vaga" aparece no topo com o prazo para aceitar. "Ver histórico" abre Minhas aulas.</span></div>
       </div>
       <div class="phone print"><div class="screen" data-sem-status><img src="../img/prints/aulas-perto/03-jogadora-esportes-aba-aulas-vaga.jpg" alt="Esportes na aba Aulas com o card Abriu uma vaga, botões Aceitar e Recusar, e a aula Futevolei Intermediario com Inscrito"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="faixa-t">
+  <h2>Reposição de aulas</h2>
+  <p>Quando a arena oferece reposição, a aula que você desmarca no prazo não se perde: vira uma reposição para usar em outra aula.</p>
+</div>
+
+<section class="trilho-fluxo">
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Desmarcar no prazo</b><span>Na aula em que você está inscrito pelo plano, toque em "Cancelar inscrição". Dentro do prazo da arena, o aviso diz que a vaga volta para a turma e que você ganha 1 reposição, com a data até quando ela vale. Fora do prazo, o aviso diz que a aula não vira reposição.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/reposicao/21-cancelar-com-reposicao.jpg" alt="Aula Futevolei Repor E2E de domingo, 22/11, 15:00 às 16:00, com o alerta Cancelar? A vaga volta pra turma e você ganha 1 reposição pra usar em outra aula até 22/12, e os botões Voltar e Cancelar"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Reposição guardada</b><span>A aula mostra "Você desmarcou esta aula. Sua reposição vale até…" e o atalho "Escolher aula pra repor". Enquanto a aula não começa, dá para voltar para ela com "Inscrever-se", e aí a reposição some.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/reposicao/23-aula-desmarcada.jpg" alt="Aula desmarcada com o aviso Reposição guardada. Use até 22/12, o card Você desmarcou esta aula. Sua reposição vale até 22/12 com o link Escolher aula pra repor e o botão Inscrever-se"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Minhas aulas, Reposições</b><span>Em Minhas aulas, o filtro "Reposições" mostra cada reposição guardada: a modalidade, a arena, de onde ela veio (aula que você desmarcou, aula cancelada pela arena ou dada pela arena) e até quando vale. "Escolher aula" abre as aulas em que ela vale.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/reposicao/24-minhas-aulas-reposicoes.jpg" alt="Minhas aulas no filtro Reposições · 1 com o card Futevôlei, Arena Reposicao E2E, até 22/12, Você desmarcou · Futevolei Repor E2E, 22/11, e o botão Escolher aula"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Repor aula</b><span>A lista mostra quantas reposições você tem e até quando, e as aulas que já abriram para agendar, com vaga ou lista de espera, em que a reposição vale. Toque numa aula.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/reposicao/25-repor-aula-lista.jpg" alt="Tela Repor aula com 1 reposição de futevôlei, escolha uma aula até 22/12, e a aula Futevolei Repor Tarde E2E às 17:00 com Dá pra repor"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><b>Repor nesta aula</b><span>A aula avisa que repor usa 1 reposição e não conta no limite da semana do seu plano. Toque em "Repor nesta aula". Se estiver lotada, o botão vira "Entrar na lista de espera com a reposição".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/reposicao/26-aula-repor.jpg" alt="Aula Futevolei Repor Tarde E2E com o aviso Repor usa 1 reposição (vale até 22/12) e não conta no limite da semana do seu plano, e os botões Repor nesta aula e Inscrever-se"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">6</div>
+        <div class="passo-txt"><b>Reposição marcada</b><span>Pronto: a aula mostra "Entrou com reposição" e você tem o ingresso, como em qualquer aula. Se desmarcar dentro do prazo, a reposição volta com a mesma validade; fora do prazo, ela é gasta.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/reposicao/27-reposicao-marcada.jpg" alt="Aula com o aviso Reposição marcada!, a linha Entrou com reposição, o card Você está nesta aula com uma reposição e o botão Ver ingresso"></div></div>
     </div>
 
   </div>
@@ -598,10 +663,13 @@
 <section class="duvidas">
   <h2>Dúvidas comuns</h2>
   <div class="lista">
-    <details><summary>Quando posso me inscrever numa aula?</summary><p>As inscrições abrem 24h antes da aula. Antes disso, o botão mostra "Inscrições abrem em…".</p></details>
+    <details><summary>Quando posso me inscrever numa aula?</summary><p>Quando a aula abre para agendar: a arena escolhe para cada turma, e o padrão é 24 horas antes (pode ser 2, 3 ou 7 dias antes). Antes disso, o botão mostra "Inscrições abrem em…".</p></details>
     <details><summary>Cancelei a aula avulsa. Recebo o dinheiro de volta?</summary><p>Sim, se cancelou com 2h ou mais de antecedência. Com menos de 2h, não há estorno. Se quem cancelou foi a arena, o estorno é sempre total.</p></details>
     <details><summary>A aula está lotada. E agora?</summary><p>Toque em "Entrar na lista de espera". Se abrir vaga, toque em "Confirmar vaga" dentro do prazo.</p></details>
     <details><summary>Como faço o check-in?</summary><p>Mostre o QR do ingresso na chegada. A arena lê com a câmera e o ingresso passa a mostrar o horário do check-in.</p></details>
+    <details><summary>Desmarquei uma aula. Perco a aula?</summary><p>Se a arena oferece reposição e você desmarcou dentro do prazo dela, não: você ganha 1 reposição para usar em outra aula da mesma arena até a validade. Ela fica em Minhas aulas, no filtro Reposições. Aula cancelada pela arena sempre dá reposição.</p></details>
+    <details><summary>A reposição conta no limite de aulas da semana do meu plano?</summary><p>Não. A aula feita com reposição fica fora do limite da semana.</p></details>
+    <details><summary>Em quais aulas posso usar a reposição?</summary><p>Nas aulas da mesma arena que já abriram para agendar e acontecem até a validade: numa turma que o seu plano cobre ou, se a reposição não veio de plano, numa turma da mesma modalidade. O nível da turma também é conferido. A arena pode limitar quantas reposições você faz por mês.</p></details>
     <details><summary>Posso ter dois planos na mesma arena?</summary><p>Pode, desde que não tenham a mesma modalidade.</p></details>
     <details><summary>Posso marcar uma aula e uma partida no mesmo horário?</summary><p>Não. Aula, partida, torneio e reserva de quadra que começam no mesmo horário não convivem: o app mostra o que já está marcado e oferece cancelar e entrar no novo. Desafio fica fora dessa regra, e horários diferentes (19h e 19h30) convivem.</p></details>
     <details><summary>Se eu trocar uma aula paga pela partida, recebo o dinheiro de volta?</summary><p>Segue a regra da aula: faltando 2h ou mais, a avulsa volta inteira; com menos, não há estorno. A folha avisa antes de você confirmar.</p></details>

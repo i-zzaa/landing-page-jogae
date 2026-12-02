@@ -84,6 +84,34 @@
   .taxas { display: grid; grid-template-columns: 1fr 1fr; row-gap: 16px; }
   .aviso-p { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 14px; border: 1px solid var(--danger); background: var(--danger-soft); }
   .aviso-p > svg { width: 19px; height: 19px; color: var(--danger); flex: none; }
+  /* faixa de título entre blocos de passos */
+  .faixa-t { position: sticky; left: 0; max-width: min(1180px, calc(100vw - 48px)); margin: 0 auto 16px; display: grid; gap: 4px; }
+  .faixa-t h2 { margin: 0; font: 600 20px/28px var(--font); }
+  .faixa-t p { margin: 0; max-width: 68ch; color: #555; font-size: 14px; line-height: 22px; }
+  .trilho-fluxo > .passos + .faixa-t { margin-top: 40px; }
+  @media (max-width: 600px) { .faixa-t { max-width: calc(100vw - 32px); } }
+  /* Recebimentos no navegador (ProvedorCard / StatusConta) */
+  .prov { display: flex; flex-direction: column; gap: 16px; }
+  .prov-cab { display: flex; align-items: center; gap: 12px; }
+  .prov-itens { display: grid; gap: 8px; }
+  .prov-itens div { display: flex; gap: 8px; align-items: flex-start; }
+  .prov-itens svg { width: 15px; height: 15px; color: var(--success); flex: none; margin-top: 3px; }
+  .cobra { display: grid; border-radius: 12px; background: var(--surface-alt); padding: 4px 12px; }
+  .cobra > div { display: grid; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .cobra > div:last-child { border-bottom: 0; }
+  .st-icone.ok { background: var(--success-soft); color: var(--success); }
+  .carregando { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 48px 0; }
+  .roda { width: 24px; height: 24px; border-radius: 999px; border: 3px solid var(--primary-soft); border-top-color: var(--primary); }
+  .toast-err { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--danger); background: var(--danger-soft); }
+  .toast-err svg { width: 18px; height: 18px; color: var(--danger); }
+  /* Pagamento da equipe no navegador */
+  .tabela-pg { display: grid; }
+  .tabela-pg .tr { display: grid; grid-template-columns: 1fr 70px 90px 120px 110px 120px 110px; gap: 12px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--border); }
+  .tabela-pg .tr.cab { border-top: 0; padding: 8px 16px; }
+  .tabela-pg .nm { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .mes-p { display: inline-flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .mes-p svg { width: 18px; height: 18px; }
+  .verde { color: var(--success); }
 </style>
 </head>
 <body>
@@ -92,7 +120,7 @@
 <section class="intro">
   <div class="lado"></div>
   <h1>Financeiro e Mercado Pago</h1>
-  <p>Você conecta a conta Mercado Pago que recebe reservas, ingressos, aulas avulsas e mensalidades. Depois acompanha no "Financeiro", em Ajustes, quanto entrou no período, por origem, quadra, plano e forma de pagamento, e pode exportar tudo em CSV.</p>
+  <p>Você conecta a conta Mercado Pago que recebe reservas, ingressos, aulas avulsas e mensalidades, pelo app ou pelo navegador. Depois acompanha no "Financeiro", em Ajustes, quanto entrou no período, por origem, quadra, plano e forma de pagamento, e pode exportar tudo em CSV. Em "Pagamento da equipe" o app faz a conta de quanto pagar a cada professor no mês, e o professor vê os próprios ganhos.</p>
   <ul class="regras">
     <li>O Financeiro é do plano Premium da arena.</li>
     <li>Só dono, administrador e gerente abrem o Financeiro. Atendente e professor voltam para o Painel.</li>
@@ -100,6 +128,12 @@
     <li>A taxa do Desafiaê é de 10% em reserva, ingresso e aula avulsa, e de 2% em mensalidade.</li>
     <li>Em cada categoria de torneio você escolhe quem paga a taxa: se a arena absorve, ela sai do que você recebe; se repassa, o atleta já vê o valor com a taxa somada.</li>
     <li>O que vem de TotalPass e Wellhub é estimativa e fica fora do "Recebido", porque quem paga é o agregador, fora do Mercado Pago.</li>
+    <li>No navegador, o Mercado Pago conecta sem precisar do celular: você autoriza no site do Mercado Pago e volta direto para a tela "Recebimentos" do painel, com a conta conectada.</li>
+    <li>Pagamento da equipe: só a gestão (dono, administrador e gerente) define como cada professor ganha, vê os valores, fecha o mês e marca o pagamento. A recepção não vê. O professor vê só os próprios ganhos, em "Meus ganhos", sem saber quem lançou um ajuste.</li>
+    <li>A regra de cada professor tem um fixo do mês (opcional, proporcional aos dias entre a entrada e a saída dele) e valores padrão: por aula dada (dá para contar só aula com aluno presente), por aluno presente (check-in e visita validada de agregador), parte da mensalidade, parte da aula avulsa e por visita de agregador. A modalidade em que ele ganha diferente tem valores próprios; modalidade nova cai no padrão.</li>
+    <li>A aula conta pela modalidade da turma e pelos valores de quem a deu: o substituto recebe pela regra dele. A porcentagem é sobre o que a arena recebeu (pelo app, já sem a taxa do Desafiaê; no balcão, cheio). A mensalidade paga é dividida pelos check-ins do aluno nas aulas do plano; sem check-in, fica com a arena.</li>
+    <li>O mês corrente é prévia. A partir do dia 1º a gestão fecha o mês que terminou; se ninguém fechar, ele fecha sozinho no dia 5. Mês fechado não muda mais. Bônus e desconto, com motivo, entram até marcar como pago.</li>
+    <li>O pagamento é feito fora do app (Pix, dinheiro ou transferência) e você só marca como pago; dá para desfazer em até 7 dias. O professor recebe o aviso e o extrato em PDF. Vale em qualquer plano ativo da arena, não vale para assessoria e não entra no Financeiro.</li>
   </ul>
   <div class="plataforma"></div>
 </section>
@@ -112,7 +146,7 @@
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">1</div>
-        <div class="passo-txt"><b>Aviso na Home: Conecte o Mercado Pago</b><span>Se a arena ainda não tem conta conectada, o Painel mostra este aviso uma vez (e de novo se uma cobrança falhar por falta da conta). Toque em "Conectar agora" para ir à tela do Mercado Pago.</span></div>
+        <div class="passo-txt"><b>Aviso na Home: Conecte o Mercado Pago</b><span>Se a arena ainda não tem conta conectada, o Painel mostra este aviso uma vez (e de novo se uma cobrança falhar por falta da conta). Toque em "Conectar agora" para ir à tela "Recebimentos".</span></div>
       </div>
       <div class="phone"><div class="screen">
         <div class="screen-body com-abas">
@@ -137,21 +171,25 @@
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">2</div>
-        <div class="passo-txt"><b>Mercado Pago, sem conta</b><span>Toque em "Conectar com Mercado Pago" e autorize no site do Mercado Pago. Ao voltar para o app, a conta fica gravada.</span></div>
+        <div class="passo-txt"><b>Recebimentos, sem conta</b><span>A tela "Recebimentos" mostra a conta que recebe os pagamentos da arena. Sem conta, o card do Mercado Pago explica como é cobrado. Toque em "Continuar com Mercado Pago" e autorize no site do Mercado Pago. Ao voltar para o app, a conta fica gravada e aparece "Mercado Pago conectado."</span></div>
       </div>
-      <div class="phone"><div class="screen">
+      <div class="phone longo"><div class="screen">
         <div class="screen-body corpo12">
-          <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Mercado Pago</span><i data-lucide="x"></i></div>
-          <p class="b2 muted">Conecte a conta Mercado Pago da sua arena pra receber o valor das reservas de quadra, dos ingressos de torneio, das aulas avulsas e das mensalidades direto, com o Desafiaê ficando só com uma taxa.</p>
-          <div class="card mp-card">
-            <div class="ic-box"><i data-lucide="wallet"></i></div>
-            <div class="col g4 grow" style="gap:2px">
-              <p class="b1m">Nenhuma conta conectada</p>
-              <p class="cap muted">Sem isso, os atletas não conseguem reservar quadra pelo app, e torneios com taxa de inscrição não conseguem cobrar o ingresso.</p>
-            </div>
+          <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Recebimentos</span><i data-lucide="x"></i></div>
+          <p class="b2 muted">Escolha a conta que recebe todos os pagamentos da arena: reservas, aulas e pacotes, mensalidades, torneios e desafios.</p>
+          <div class="card col g12" style="border:2px solid var(--primary)">
+            <div class="row" style="gap:12px"><div class="ic-box"><i data-lucide="wallet"></i></div><div class="col grow" style="gap:2px"><p class="b1m">Mercado Pago</p><p class="cap muted">Use a conta Mercado Pago da arena. Você autoriza no site do Mercado Pago e já começa a receber.</p></div></div>
+            <div class="chips"><span class="chip">Conta que você já tem</span><span class="chip">Recebe na hora</span></div>
+            <div class="cobra">
+                <div><span class="cap muted">Taxa do Mercado Pago</span><span class="b2m">Sai do que você recebe</span></div>
+                <div><span class="cap muted">Pix</span><span class="b2m">Cliente paga o preço anunciado</span></div>
+                <div><span class="cap muted">Cartão</span><span class="b2m">Cliente paga o preço anunciado; a taxa do cartão sai de você</span></div>
+                <div><span class="cap muted">Dinheiro</span><span class="b2m">Na conta Mercado Pago</span></div>
+              </div>
           </div>
-          <button class="btn">Conectar com Mercado Pago</button>
+          <p class="cap muted">Dá pra trocar depois. O que já foi pago continua na conta em que entrou, estorno incluído.</p>
         </div>
+        <div class="rodape"><button class="btn">Continuar com Mercado Pago</button></div>
       </div></div>
     </div>
 
@@ -161,21 +199,19 @@
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">3</div>
-        <div class="passo-txt"><b>Mercado Pago, conta conectada</b><span>A tela mostra qual conta recebe. "Conectar outra conta" refaz a autorização e troca a conta.</span><span class="ramo">Alternativa</span><span>Se a autorização falhar, aparece "Não foi possível conectar. Tente de novo."</span></div>
+        <div class="passo-txt"><b>Recebimentos, conta conectada</b><span>A tela mostra o Mercado Pago com a etiqueta "Ativo" e o e-mail da conta que recebe. "Conectar outra conta" refaz a autorização e troca a conta.</span><span class="ramo">Alternativa</span><span>Se a autorização falhar, aparece "Não foi possível conectar. Tente de novo."</span></div>
       </div>
       <div class="phone"><div class="screen">
         <div class="screen-body corpo12">
-          <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Mercado Pago</span><i data-lucide="x"></i></div>
-          <p class="b2 muted">Conecte a conta Mercado Pago da sua arena pra receber o valor das reservas de quadra, dos ingressos de torneio, das aulas avulsas e das mensalidades direto, com o Desafiaê ficando só com uma taxa.</p>
+          <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Recebimentos</span><i data-lucide="x"></i></div>
           <div class="card mp-card">
-            <div class="ic-box"><i data-lucide="circle-check" style="color:var(--success)"></i></div>
+            <div class="ic-box" style="background:var(--success-soft)"><i data-lucide="circle-check" style="color:var(--success)"></i></div>
             <div class="col grow" style="gap:2px">
-              <p class="b1m">Conta conectada</p>
+              <div class="row" style="gap:8px"><p class="b1m">Mercado Pago</p><span class="tag ok sem-ponto">Ativo</span></div>
               <p class="b2 muted">financeiro@arenamarealta.com.br</p>
-              <span class="tag ok sem-ponto">Ativo</span>
             </div>
           </div>
-          <button class="btn contorno">Conectar outra conta</button>
+          <button class="btn" style="background:transparent;color:var(--primary)">Conectar outra conta</button>
         </div>
       </div></div>
     </div>
@@ -216,7 +252,7 @@
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">5</div>
-        <div class="passo-txt"><b>Financeiro</b><span>Escolha o período e veja o recebido, o que falta receber e a divisão por origem, quadra, plano e forma de pagamento. "Exportar CSV" abre o compartilhar do celular. "Alterar" leva para o Mercado Pago.</span></div>
+        <div class="passo-txt"><b>Financeiro</b><span>Escolha o período e veja o recebido, o que falta receber e a divisão por origem, quadra, plano e forma de pagamento. "Exportar CSV" abre o compartilhar do celular. "Alterar" leva para Recebimentos.</span></div>
       </div>
       <div class="phone longo"><div class="screen">
         <div class="screen-body corpo12">
@@ -371,6 +407,109 @@
     </div>
 
   </div>
+
+  <div class="faixa-t"><h2>Pagamento da equipe</h2><p>A conta do mês de cada professor, com os dados que o app já tem: aulas dadas, presenças, mensalidades, avulsas e agregadores.</p></div>
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">1</div>
+        <div class="passo-txt"><b>Ajustes</b><span>Na aba Ajustes, toque em "Pagamento da equipe". A linha só aparece para a gestão da arena (dono, administrador e gerente).</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/pagamento-equipe/01-ajustes.jpg" alt="Ajustes da arena com as linhas Analytics, Meus atletas, Lembretes, Plano, Financeiro, Pagamento da equipe e Agregadores"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">2</div>
+        <div class="passo-txt"><b>O mês da equipe</b><span>As setas trocam o mês. No topo, quanto vai para a equipe e a receita das aulas, com o que fica com a arena. Embaixo, cada professor com as aulas, as presenças, o valor e a situação: "Prévia" no mês corrente, "A pagar" e "Pago" no mês fechado. Professor sem regra aparece com o aviso e "Sem regra", e as aulas dele ficam fora da conta. "Exportar CSV" compartilha a tabela.</span><span class="ramo">Alternativa</span><span>No mês que ainda não terminou, o rodapé avisa quando ele fecha: "O mês fecha a partir de 1º de dezembro. Até lá os valores mudam com cada aula e check-in."</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/pagamento-equipe/03-mes-passado.jpg" alt="Pagamento da equipe em outubro de 2026: A pagar à equipe R$ 1.301,90 em prévia, Receita das aulas R$ 690,00, o aviso de Diego sem regra, a lista de professores e o botão Fechar outubro"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">3</div>
+        <div class="passo-txt"><b>Regra do professor</b><span>Toque no professor e em "Editar regra" (ou "Definir remuneração", se ele ainda não tem). Ligue o fixo do mês, se houver, e os valores padrão que ele ganha. Em "Por modalidade", a modalidade em que ele ganha diferente recebe valores próprios. O card escuro mostra quanto o mês daria com essa regra. A regra vale do mês corrente em diante; meses fechados não mudam.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/pagamento-equipe/07-regra-diego.jpg" alt="Regra de Diego com os interruptores Por aluno presente, Parte da mensalidade, Parte da aula avulsa e Por visita de agregador, a seção Por modalidade com Beach Tennis e Futevôlei no padrão, o card Com esta regra novembro até agora daria R$ 40,00 e o botão Salvar regra"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">4</div>
+        <div class="passo-txt"><b>Extrato do professor</b><span>O extrato mostra o valor do mês e de onde ele vem, por modalidade, com a conta de cada parte (aulas dadas, alunos presentes, mensalidades, avulsas e agregadores) e se a modalidade usa o padrão ou valores próprios. Mais abaixo, "Ajuste", "Editar regra", "Extrato em PDF" e as aulas do mês, uma a uma, com quem substituiu quem.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/pagamento-equipe/04-extrato-rafa.jpg" alt="Extrato de Rafa em outubro de 2026: A pagar R$ 271,90 em prévia, Futevôlei no padrão com aulas dadas, alunos presentes, mensalidades, aulas avulsas e agregadores, e Beach Tennis com valores próprios"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">5</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>Bônus ou desconto</b><span>"Ajuste" lança um bônus ou um desconto, com valor e motivo. O professor vê o motivo no extrato. Dá para apagar o ajuste até marcar o mês como pago.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/pagamento-equipe/05-bonus.jpg" alt="Folha Bônus ou desconto com Bônus escolhido, valor 100,00, motivo Ajudou no torneio e o botão Lançar bônus"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">6</div>
+        <div class="passo-txt"><b>Fechar o mês</b><span>A partir do dia 1º, "Fechar outubro" mostra o total de cada professor. Depois de fechado, os valores não mudam mais, nem com check-in lançado atrasado. Se ninguém fechar, o mês fecha sozinho no dia 5.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/pagamento-equipe/09-fechar-mes.jpg" alt="Folha Fechar outubro com Diego R$ 40,00, Juliana R$ 1.030,00, Rafa R$ 371,90, total R$ 1.441,90 e os botões Fechar outubro e Agora não"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">7</div>
+        <div class="passo-txt"><b>Marcar como pago</b><span>Com o mês fechado, pague cada professor fora do app e marque aqui: "Marcar todos como pagos" ou, no extrato de um professor, "Marcar como pago". Escolha como pagou (Pix, dinheiro ou transferência) e o dia. O professor recebe o aviso e a situação vira "Pago". Errou? "Desfazer pagamento" funciona por 7 dias.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/pagamento-equipe/11-marcar-todos.jpg" alt="Folha Marcar todos como pagos: 3 professores de outubro somando R$ 1.441,90, Pix escolhido, dia 30/11/2026 e o botão Marcar 3 como pagos"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">8</div>
+        <div class="passo-txt"><b>Do lado do professor: Seus ganhos</b><span>O professor vê "Seus ganhos" na Início, com o mês até agora. "Ver todos" e "Meus ganhos", nas Configurações, abrem a tela dos ganhos.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/pagamento-equipe/21-inicio-atalho.jpg" alt="Início do professor Rafa com o card Seus ganhos: novembro até agora na Arena Pagamento E2E, R$ 0,00, nenhuma aula e nenhuma presença"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">9</div>
+        <div class="passo-txt"><b>Meus ganhos</b><span>No topo, o mês corrente até agora e quando ele fecha. Embaixo, os meses anteriores, com o valor e se já foi pago.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/pagamento-equipe/23-meus-ganhos.jpg" alt="Meus ganhos com novembro até agora em R$ 0,00 e, em Meses anteriores, outubro de 2026 com R$ 371,90, pago em 30/11 por Pix"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">10</div>
+        <div class="passo-txt"><b>Extrato do professor</b><span>O mesmo extrato que a gestão vê, com o valor, a forma e o dia do pagamento, as partes por modalidade e os bônus e descontos com o motivo, sem quem lançou.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/pagamento-equipe/24-extrato.jpg" alt="Extrato de outubro de 2026 visto pelo professor: R$ 371,90 pago em 30/11 por Pix, as partes de Futevôlei e Beach Tennis e o bônus Ajudou no torneio de R$ 100,00"></div></div>
+    </div>
+
+  </div>
 </section>
 
 <!-- NAVEGADOR -->
@@ -381,29 +520,26 @@
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">1</div>
-        <div class="passo-txt"><b>Mercado Pago no painel, sem conta</b><span>No navegador, além do status e do botão de conectar, a tela mostra o que cai na conta e a taxa do Desafiaê por tipo de cobrança, com o aviso de que sem conta a arena não recebe.</span></div>
+        <div class="passo-txt"><b>Recebimentos, sem conta</b><span>No menu Dinheiro, abra "Recebimentos". O card do Mercado Pago explica como é cobrado: a taxa do Mercado Pago sai do que você recebe e o cliente paga o preço anunciado no Pix e no cartão. Ao lado, a taxa do Desafiaê por tipo de cobrança. Clique em "Conectar com Mercado Pago".</span></div>
       </div>
       <div class="browser-wrap"><div class="browser">
         <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>app.desafiae.com/arena-mercado-pago</div></div>
         <div class="browser-body">
-          <div class="shell" data-area="dinheiro" data-item="Mercado Pago">
+          <div class="shell" data-area="dinheiro" data-item="Recebimentos">
             <div class="shell-conteudo">
-              <div class="wph"><div class="tx"><p class="t1">Mercado Pago</p><p class="b2 muted">Arena Maré Alta · recebimento dos pagamentos</p></div><div class="ac"><span class="sino"><i data-lucide="bell"></i></span></div></div>
+              <div class="wph"><div class="tx"><p class="t1">Recebimentos</p><p class="b2 muted">Arena Maré Alta · conta que recebe os pagamentos</p></div><div class="ac"><span class="sino"><i data-lucide="bell"></i></span></div></div>
               <div class="col g16">
-                <div class="card row" style="gap:16px">
-                  <div class="st-icone"><i data-lucide="wallet"></i></div>
-                  <div class="col grow" style="gap:4px"><p class="t3">Nenhuma conta conectada</p><p class="b2 muted">Conecte a conta Mercado Pago da sua arena pra receber o valor das reservas de quadra, dos ingressos de torneio, das aulas avulsas e das mensalidades direto, com o Desafiaê ficando só com uma taxa.</p></div>
-                  <button class="btn inline">Conectar com Mercado Pago</button>
-                </div>
                 <div class="wcol">
-                  <div class="card col" style="gap:12px">
-                    <p class="t3">O que cai nessa conta</p>
-                    <div>
-                      <div class="recebe-l"><div class="chk"><i data-lucide="check"></i></div><div class="col grow" style="gap:2px"><p class="b2m">Reservas de quadra</p><p class="cap muted">O atleta paga a reserva e o valor cai na sua conta.</p></div></div>
-                      <div class="recebe-l"><div class="chk"><i data-lucide="check"></i></div><div class="col grow" style="gap:2px"><p class="b2m">Ingressos de torneio</p><p class="cap muted">Inscrição paga entra direto, por categoria.</p></div></div>
-                      <div class="recebe-l"><div class="chk"><i data-lucide="check"></i></div><div class="col grow" style="gap:2px"><p class="b2m">Aulas avulsas</p><p class="cap muted">Aula vendida sem plano de mensalidade.</p></div></div>
-                      <div class="recebe-l"><div class="chk"><i data-lucide="check"></i></div><div class="col grow" style="gap:2px"><p class="b2m">Mensalidades</p><p class="cap muted">Plano de aluno cobrado todo mês.</p></div></div>
+                  <div class="card prov">
+                    <div class="prov-cab"><div class="st-icone"><i data-lucide="wallet"></i></div><div class="col grow" style="gap:2px"><p class="t3">Mercado Pago</p><p class="b2 muted">Conta que você já tem</p></div></div>
+                    <div class="prov-itens"><div><i data-lucide="check"></i><p class="b2">Você autoriza no site do Mercado Pago</p></div><div><i data-lucide="check"></i><p class="b2">Recebe a partir da autorização</p></div></div>
+                    <div class="cobra">
+                      <div><span class="cap muted">Taxa do Mercado Pago</span><span class="b2m">Sai do que você recebe</span></div>
+                      <div><span class="cap muted">Pix</span><span class="b2m">Cliente paga o preço anunciado</span></div>
+                      <div><span class="cap muted">Cartão</span><span class="b2m">Cliente paga o preço anunciado; a taxa do cartão sai de você</span></div>
+                      <div><span class="cap muted">Dinheiro</span><span class="b2m">Na conta Mercado Pago</span></div>
                     </div>
+                    <div><button class="btn inline contorno">Conectar com Mercado Pago</button></div>
                   </div>
                   <div class="col g16" style="width:380px;flex:none">
                     <div class="card col g16">
@@ -415,9 +551,9 @@
                         <div class="col" style="gap:2px"><span class="t2 laranja">2%</span><span class="cap muted">Mensalidades</span></div>
                       </div>
                     </div>
-                    <div class="aviso-p"><i data-lucide="triangle-alert"></i><div class="col grow" style="gap:4px"><p class="b2m">Sem conta conectada, a arena não recebe.</p><p class="b2 muted">Sem isso, os atletas não conseguem reservar quadra pelo app, e torneios com taxa de inscrição não conseguem cobrar o ingresso.</p></div></div>
                   </div>
                 </div>
+                <div class="card"><div class="acc"><span class="tt"><i data-lucide="list-checks"></i>Regras de recebimento</span><i data-lucide="chevron-down"></i></div></div>
               </div>
             </div>
           </div>
@@ -431,30 +567,45 @@
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">2</div>
-        <div class="passo-txt"><b>Mercado Pago no painel, conectado</b><span>Depois da autorização, o status mostra a conta que recebe, e o botão vira "Conectar outra conta". O aviso vermelho some.</span></div>
+        <div class="passo-txt"><b>Autorizar e voltar para o painel</b><span>O site do Mercado Pago pede que você entre e autorize o Desafiaê. Ao autorizar, ele devolve você para "Recebimentos", no próprio painel, e a conta é gravada sozinha enquanto a tela mostra que está conectando. Não precisa abrir o app no celular.</span><span class="ramo">Alternativa</span><span>Se a autorização falhar ou for cancelada, aparece "Não foi possível conectar. Tente de novo." e o botão de conectar continua lá.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser">
+        <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>app.desafiae.com/arena-mercado-pago?code=…</div></div>
+        <div class="browser-body">
+          <div class="shell" data-area="dinheiro" data-item="Recebimentos">
+            <div class="shell-conteudo">
+              <div class="wph"><div class="tx"><p class="t1">Recebimentos</p><p class="b2 muted">Arena Maré Alta · conta que recebe os pagamentos</p></div><div class="ac"><span class="sino"><i data-lucide="bell"></i></span></div></div>
+              <div class="col g16">
+                <div class="carregando"><span class="roda"></span><p class="b2 muted">Conectando o Mercado Pago…</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 2b -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">3</div>
+        <div class="passo-txt"><b>Recebimentos, conta conectada</b><span>Conectada, a tela mostra o Mercado Pago com a etiqueta "Ativo" e o e-mail da conta que recebe. "Conectar outra conta" refaz a autorização no site do Mercado Pago e volta para cá do mesmo jeito.</span></div>
       </div>
       <div class="browser-wrap"><div class="browser">
         <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>app.desafiae.com/arena-mercado-pago</div></div>
         <div class="browser-body">
-          <div class="shell" data-area="dinheiro" data-item="Mercado Pago">
+          <div class="shell" data-area="dinheiro" data-item="Recebimentos">
             <div class="shell-conteudo">
-              <div class="wph"><div class="tx"><p class="t1">Mercado Pago</p><p class="b2 muted">Arena Maré Alta · recebimento dos pagamentos</p></div><div class="ac"><span class="sino"><i data-lucide="bell"></i></span></div></div>
+              <div class="wph"><div class="tx"><p class="t1">Recebimentos</p><p class="b2 muted">Arena Maré Alta · conta que recebe os pagamentos</p></div><div class="ac"><span class="sino"><i data-lucide="bell"></i></span></div></div>
               <div class="col g16">
                 <div class="card row" style="gap:16px">
-                  <div class="st-icone con"><i data-lucide="link-2"></i></div>
-                  <div class="col grow" style="gap:4px"><div class="row" style="gap:8px"><p class="t3">Conta conectada</p><span class="tag ok sem-ponto">Ativo</span></div><p class="b2 muted">financeiro@arenamarealta.com.br</p></div>
-                  <button class="btn inline contorno">Conectar outra conta</button>
+                  <div class="st-icone ok"><i data-lucide="circle-check"></i></div>
+                  <div class="col grow" style="gap:4px"><div class="row" style="gap:8px"><p class="t3">Mercado Pago</p><span class="tag ok sem-ponto">Ativo</span></div><p class="b2 muted">financeiro@arenamarealta.com.br</p></div>
+                  <button class="btn inline ter" style="background:transparent;color:var(--primary)">Conectar outra conta</button>
                 </div>
                 <div class="wcol">
-                  <div class="card col" style="gap:12px">
-                    <p class="t3">O que cai nessa conta</p>
-                    <div>
-                      <div class="recebe-l"><div class="chk"><i data-lucide="check"></i></div><div class="col grow" style="gap:2px"><p class="b2m">Reservas de quadra</p><p class="cap muted">O atleta paga a reserva e o valor cai na sua conta.</p></div></div>
-                      <div class="recebe-l"><div class="chk"><i data-lucide="check"></i></div><div class="col grow" style="gap:2px"><p class="b2m">Ingressos de torneio</p><p class="cap muted">Inscrição paga entra direto, por categoria.</p></div></div>
-                      <div class="recebe-l"><div class="chk"><i data-lucide="check"></i></div><div class="col grow" style="gap:2px"><p class="b2m">Aulas avulsas</p><p class="cap muted">Aula vendida sem plano de mensalidade.</p></div></div>
-                      <div class="recebe-l"><div class="chk"><i data-lucide="check"></i></div><div class="col grow" style="gap:2px"><p class="b2m">Mensalidades</p><p class="cap muted">Plano de aluno cobrado todo mês.</p></div></div>
-                    </div>
-                  </div>
+                  <div></div>
                   <div class="col g16" style="width:380px;flex:none">
                     <div class="card col g16">
                       <p class="t3">Taxa do Desafiaê</p>
@@ -467,6 +618,7 @@
                     </div>
                   </div>
                 </div>
+                <div class="card"><div class="acc"><span class="tt"><i data-lucide="list-checks"></i>Regras de recebimento</span><i data-lucide="chevron-down"></i></div></div>
               </div>
             </div>
           </div>
@@ -479,7 +631,7 @@
     <!-- 3 -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">3</div>
+        <div class="passo-num">4</div>
         <div class="passo-txt"><b>Financeiro no painel</b><span>O período e "Exportar CSV" (que baixa o arquivo) ficam ao lado do título. No topo, três números; depois origem e quadra lado a lado, planos e formas de pagamento, e os agregadores por último.</span></div>
       </div>
       <div class="browser-wrap"><div class="browser longo">
@@ -558,7 +710,7 @@
     <!-- 4 -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">4</div>
+        <div class="passo-num">5</div>
         <div class="passo-txt"><b>Financeiro no painel, sem Premium</b><span class="ramo">Alternativa</span><span>O convite ao plano aparece no meio da tela. "Ver planos" abre a assinatura da arena.</span></div>
       </div>
       <div class="browser-wrap"><div class="browser">
@@ -581,6 +733,44 @@
       </div></div>
     </div>
 
+
+    <div class="seta"></div>
+
+    <!-- pagamento da equipe -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">6</div>
+        <div class="passo-txt"><b>Pagamento da equipe no painel</b><span>No navegador, os professores ficam numa tabela com aulas, presenças, a conta do mês, os ajustes, o total e a situação, e "Como funciona" fica ao lado. As ações do mês ficam no topo: "Exportar CSV" baixa o arquivo, "Fechar outubro" aparece a partir do dia 1º e, com o mês fechado, "Marcar todos como pagos". Clique num professor para abrir o extrato, a regra e os ajustes dele.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser b1440">
+        <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>app.desafiae.com/arena-staff-pay</div></div>
+        <div class="browser-body">
+          <div class="shell" data-area="dinheiro" data-item="Pagamento da equipe">
+            <div class="shell-conteudo">
+              <div class="wph"><div class="tx"><p class="t1">Pagamento da equipe</p><p class="b2 muted">Arena Maré Alta · Outubro de 2026</p></div><div class="ac"><button class="btn inline contorno"><i data-lucide="download"></i>Exportar CSV</button><button class="btn inline"><i data-lucide="check-check"></i>Marcar todos como pagos</button><span class="sino"><i data-lucide="bell"></i></span></div></div>
+              <div><span class="mes-p"><i data-lucide="chevron-left"></i><span class="b2m">Outubro de 2026</span><i data-lucide="chevron-right"></i></span></div>
+              <div class="tiles">
+                <div class="tile"><span class="cap muted">Fechado em 01/11</span><span class="v">R$ 3.370,00</span><span class="cap muted">3 professores</span></div>
+                <div class="tile"><span class="cap muted">Falta pagar</span><span class="v hl">R$ 3.370,00</span><span class="cap muted">3 professores</span></div>
+                <div class="tile"><span class="cap muted">Receita das aulas</span><span class="v">R$ 9.850,00</span></div>
+                <div class="tile"><span class="cap muted">Fica com a arena</span><span class="v">R$ 6.480,00</span><span class="cap muted">66% da receita das aulas</span></div>
+                <div class="tile"><span class="cap muted">Aulas dadas</span><span class="v">64</span><span class="cap muted">412 presenças</span></div>
+              </div>
+              <div class="wcol">
+                <div class="card sem-pad tabela-pg">
+                  <div class="tr cab"><span class="cap muted">PROFESSOR</span><span class="cap muted">AULAS</span><span class="cap muted">PRESENÇAS</span><span class="cap muted">CONTA DO MÊS</span><span class="cap muted">AJUSTES</span><span class="cap muted">TOTAL</span><span class="cap muted">SITUAÇÃO</span></div>
+                    <div class="tr"><div class="nm"><span class="avatar md">CP</span><p class="b2m ell">Carol Prado</p></div><p class="b2">22</p><p class="b2">148</p><p class="b2">R$ 1.340,00</p><p class="b2 verde">+ R$ 100,00</p><p class="b2m">R$ 1.440,00</p><div><span class="tag aviso sem-ponto">A pagar</span></div></div>
+                    <div class="tr"><div class="nm"><span class="avatar md">LA</span><p class="b2m ell">Léo Andrade</p></div><p class="b2">31</p><p class="b2">203</p><p class="b2">R$ 1.610,00</p><p class="b2 muted">—</p><p class="b2m">R$ 1.610,00</p><div><span class="tag aviso sem-ponto">A pagar</span></div></div>
+                    <div class="tr"><div class="nm"><span class="avatar md">RP</span><p class="b2m ell">Renata Prado</p></div><p class="b2">11</p><p class="b2">61</p><p class="b2">R$ 370,00</p><p class="b2" style="color:var(--danger)">− R$ 50,00</p><p class="b2m">R$ 320,00</p><div><span class="tag aviso sem-ponto">A pagar</span></div></div>
+                </div>
+                <div class="card" style="flex:none;width:320px"><div class="acc"><span class="tt"><i data-lucide="list-checks"></i>Como funciona</span><i data-lucide="chevron-down"></i></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
   </div>
 </section>
 
@@ -589,9 +779,15 @@
   <div class="lista">
     <details><summary>Qual taxa o Desafiaê cobra?</summary><p>10% em reserva, ingresso de torneio e aula avulsa, e 2% em mensalidade. Na categoria de torneio você escolhe se a arena absorve a taxa ou se o atleta paga.</p></details>
     <details><summary>Preciso conectar o Mercado Pago?</summary><p>Sim. Sem conta conectada, a arena não publica torneio nem recebe pelas reservas.</p></details>
-    <details><summary>Posso trocar a conta que recebe?</summary><p>Sim. Na tela do Mercado Pago, toque em "Conectar outra conta" e autorize a nova conta.</p></details>
+    <details><summary>Posso trocar a conta que recebe?</summary><p>Sim. Em "Recebimentos", toque em "Conectar outra conta" e autorize a nova conta no site do Mercado Pago.</p></details>
     <details><summary>Por que as visitas da TotalPass e da Wellhub não entram no "Recebido"?</summary><p>Porque quem paga é o agregador, fora do Mercado Pago. O valor dessas visitas é só uma estimativa.</p></details>
     <details><summary>Quem da equipe vê o Financeiro?</summary><p>Dono, administrador e gerente. Atendente e professor não abrem a tela.</p></details>
+    <details><summary>Consigo conectar o Mercado Pago pelo computador?</summary><p>Sim. Em "Recebimentos", no painel do navegador, clique em "Conectar com Mercado Pago", autorize no site do Mercado Pago e você volta direto para o painel com a conta conectada. Não precisa do app.</p></details>
+    <details><summary>Como o app calcula quanto pagar a cada professor?</summary><p>Pela regra que você define para ele: fixo do mês (opcional) e valores por aula dada, por aluno presente, parte da mensalidade, parte da aula avulsa e por visita de agregador, com valores próprios na modalidade em que ele ganha diferente. A conta usa as aulas, os check-ins e os pagamentos que já estão no app.</p></details>
+    <details><summary>Como a mensalidade entra no ganho do professor?</summary><p>A mensalidade paga é dividida entre as aulas em que o aluno fez check-in no período. Cada professor fica com a porcentagem dele sobre a parte das próprias aulas. Quem não fez nenhum check-in não entra na divisão, e a mensalidade fica com a arena.</p></details>
+    <details><summary>Esqueci de fechar o mês. E agora?</summary><p>Ele fecha sozinho no dia 5. Depois de fechado, os valores não mudam, mas bônus e desconto ainda entram até você marcar como pago.</p></details>
+    <details><summary>O app paga o professor?</summary><p>Não. Você paga fora do app (Pix, dinheiro ou transferência) e só marca como pago. O professor recebe o aviso e o extrato em PDF. Esse pagamento não entra no Financeiro.</p></details>
+    <details><summary>O professor vê quanto os outros ganham?</summary><p>Não. Ele vê só os próprios ganhos, em "Meus ganhos" e no card "Seus ganhos" da Início. A recepção não vê o pagamento da equipe.</p></details>
   </div>
 </section>
 

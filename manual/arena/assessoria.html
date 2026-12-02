@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Assessoria e planilha de treino · Manual do Desafiaê</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.28.0/dist/umd/lucide.min.js"></script>
+<style>
+  /* só desta página: título de cada faixa de passos, preso à esquerda quando o trilho rola */
+  .topo, .intro, .trilho-fluxo { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  .faixa-t { position: sticky; left: 0; max-width: min(1180px, calc(100vw - 48px)); margin: 0 auto 16px; display: grid; gap: 4px; }
+  .faixa-t h2 { margin: 0; font: 600 20px/28px var(--font); }
+  .faixa-t p { margin: 0; max-width: 68ch; color: #555; font-size: 14px; line-height: 22px; }
+  .trilho-fluxo + .trilho-fluxo { padding-top: 0; }
+  @media (max-width: 600px) { .intro h1 { font-size: 26px; line-height: 34px; } .faixa-t { max-width: calc(100vw - 32px); } }
+</style>
+</head>
+<body>
+
+<header id="proto" data-lado="arena" data-fluxo="assessoria"></header>
+
+<section class="intro">
+  <div class="lado"></div>
+  <h1>Assessoria e planilha de treino</h1>
+  <p>A assessoria é a conta do Desafiaê feita para corrida e caminhada. Em vez de quadra e reserva, você tem alunos, planos, planilha de treino, provas, encontros do grupo e desafios. Você monta a semana de cada aluno, libera, e acompanha o que ele fez pelo relógio ou marcou à mão, com a Central de Atenção avisando quem precisa de você.</p>
+  <ul class="regras">
+    <li>A assessoria aceita CNPJ ou CPF. O plano de aluno não tem limite de treinos por semana. Na busca, o atleta escolhe entre arenas e assessorias; no "Perto de você" da Início, a assessoria aparece junto com as arenas.</li>
+    <li>A planilha vale em qualquer plano ativo da assessoria. A gestão monta a de todos os alunos; o professor, só a dos alunos dele (os atribuídos a ele e os dos grupos de que é responsável).</li>
+    <li>O aluno só vê a semana depois de liberada, pelo botão ou pela liberação automática (dia e hora escolhidos em Ajustes da planilha). Cada liberação manda um aviso. Com o plano bloqueado, a planilha deixa de aparecer pra ele.</li>
+    <li>Com "O aluno pode mudar o dia" ligado, ele troca o treino de dia dentro da mesma semana, de hoje pra frente. O professor é avisado e pode desfazer.</li>
+    <li>Feito = 80% ou mais da distância planejada (sem distância, do tempo). Menos que isso é "fez parte". Dia que passou sem registro é "não feito". O treino do relógio só chega se o aluno compartilhar com a assessoria.</li>
+    <li>Carga = nota de esforço × minutos. A relação aguda:crônica compara os últimos 7 dias com a média das 4 semanas antes; o ideal é de 0,8 a 1,3, e acima de 1,5 o aluno entra na Central como "Carga". O aluno vê só a carga da semana.</li>
+    <li>Teste de 3 km ou 30 min propõe zonas novas; quem monta a planilha edita e aplica. O PAR-Q vale 12 meses e só trava a planilha se você ligar "Exigir PAR-Q".</li>
+    <li>O grupo pode ter um chat, criado pela gestão no Editar grupo. Liberar a semana põe um aviso no chat de cada grupo com aluno liberado.</li>
+  </ul>
+  <div class="plataforma"></div>
+</section>
+
+<!-- ======================= CELULAR ======================= -->
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="faixa-t"><h2>Planos e alunos</h2><p>Crie os planos que o aluno contrata e chame a turma.</p></div>
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Planos de alunos</b><span>Em Ajustes, abra "Planos de alunos" e toque em "Novo plano": nome, modalidades (marque mais de uma pra montar um pacote), tolerância de atraso em dias e o valor mensal. Cada plano mostra o preço e quantos alunos ativos tem.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/assessoria/assessoria-01-planos.jpg" alt="Planos de alunos com Pacote Corrida e Caminhada a R$ 250 por mês e Planilha Corrida a R$ 180 por mês, os dois ativos"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Convidar aluno</b><span>Pelo botão laranja do meio, "Convidar aluno" abre o QR e o link da assessoria. Quem abre vê os planos e assina pelo app. Mande pelo WhatsApp ou por "Compartilhar".</span><span class="ramo">Alternativa</span><span>"Já treina com a gente": confirme o plano de quem já é aluno e já tem vínculo, pela tela Alunos.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/assessoria/assessoria-02-convidar.jpg" alt="Folha Convidar aluno com QR, link da assessoria e os botões WhatsApp e Compartilhar"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Alunos</b><span>Na aba Alunos, o topo mostra quantos alunos ativos cabem no seu plano. Busque pelo nome ou filtre por "Mais recentes", "Sumiram" e "Em aberto". Cada aluno mostra a situação da mensalidade: "Em dia", "Aguardando pagamento" ou "Atrasado".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/assessoria/assessoria-03-alunos.jpg" alt="Lista de alunos: Juliana em dia, Marina aguardando pagamento e Rafael atrasado"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="faixa-t"><h2>Montar e liberar a planilha</h2><p>Uma semana por aluno, montada dia a dia ou copiada da anterior.</p></div>
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Aba Treinos</b><span>No topo ficam Grupos, Modelos, Agenda, Encontros e Ajustes. Embaixo, a semana de cada aluno, com "Liberada" ou "Sem treino". Filtre por grupo nos chips e troque de semana nas setas. "Copiar semana anterior" repete a semana passada para todos.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/assessoria/assessoria-04-treinos.jpg" alt="Aba Treinos com os atalhos, o filtro Todos e Turma 21 km e três alunos na semana de 16 a 22 de novembro"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Semana do aluno</b><span>Toque no aluno para ver a semana dia a dia. O treino que já passou mostra o resultado: "Feito" com a distância, "Não feito", e a nota de esforço e a dor quando o aluno registrou. O "+" de cada dia adiciona um treino. "Copiar anterior" puxa a semana passada só deste aluno, e "Liberar" manda a semana pra ele.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/assessoria/assessoria-05-semana-aluna.jpg" alt="Semana da Juliana com Rodagem Z2 feita, Força A não feita e 6 × 800 m feito com esforço 7 e dor"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Editor do treino</b><span>Escolha o tipo (Corrida, Caminhada, Ciclismo, Natação, Força ou Descanso) e se é "Treino comum", "Teste de 3 km" ou "Teste de 30 min". "Simples" é título, distância ou tempo e um recado. "Estruturado" monta blocos de aquecimento, principal e desaquecimento, com repetição e meta em cada passo.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/assessoria/assessoria-06-editor.jpg" alt="Editor do treino de quarta, 18 de novembro, com Corrida, Treino comum e Estruturado escolhidos e o bloco de aquecimento"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Liberar a semana</b><span>Liberou, o aluno vê os treinos e recebe "Seus treinos chegaram". Se o grupo tem chat, o aviso também entra lá. Antes de liberar, o treino fica tracejado: é rascunho e o aluno não vê.</span><span class="ramo">Automático</span><span>Em Ajustes da planilha, "Liberar sozinho" libera a semana seguinte no dia e hora que você escolher. O botão continua valendo.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/assessoria/assessoria-07-liberou.jpg" alt="Aviso 2 treinos liberados, aviso enviado no chat da Turma 21 km, com os dois alunos marcados como Liberada"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="faixa-t"><h2>Acompanhar os alunos</h2><p>A Central de Atenção junta quem precisa de você; o professor vê só os alunos dele.</p></div>
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Pra dar atenção, no Painel</b><span>O Painel mostra os alunos ativos, as mensalidades atrasadas e o resumo da Central: dor ou esforço alto não vistos, carga subindo rápido, quem não fez os treinos (menos da metade da semana passada), quem sumiu (7 dias sem treino), mensalidade atrasada e quem ainda não pagou o primeiro mês.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/assessoria/assessoria-08-painel-atencao.jpg" alt="Painel da assessoria com o quadro Pra dar atenção: dor, carga, não fez, sumiu, mensalidade atrasada e primeiro pagamento"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Central de Atenção</b><span>Toque numa linha para abrir a Central, já filtrada pelo motivo: Dor, Carga, Prova, Não fez, Sumiu, Mensalidade, PAR-Q. Filtre também pelo grupo. Na dor ou no esforço alto, "Visto" tira o aviso da lista; tocando no aluno, você abre o treino e pode responder.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/assessoria/assessoria-09-central-dor.jpg" alt="Central filtrada por Dor: Juliana com panturrilha direita no 6 × 800 m e o botão Visto"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Carga do aluno</b><span>Na ficha do aluno, o gráfico mostra a carga das últimas semanas (esforço × minutos) e a relação aguda:crônica numa régua, com o ideal entre 0,8 e 1,3. Embaixo vêm as provas e os testes. Sem histórico suficiente, a relação não aparece.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/assessoria/assessoria-10-carga.jpg" alt="Carga da Juliana com aguda:crônica 2,61, subiu rápido demais, e o Teste de 3 km em 13:12 com zonas propostas"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Tiro a tiro</b><span>No treino estruturado gravado pelo relógio, cada passo mostra tempo, ritmo e FC: verde na zona, laranja mais rápido, azul mais lento. O alinhamento é pela distância, do início do treino. "Responder" manda um recado pro aluno.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/assessoria/assessoria-11-tiro-a-tiro.jpg" alt="Tabela tiro a tiro com aquecimento, quatro tiros, recuperação e desaquecimento, e uma corrida extra marcada à mão"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><b>Zonas pelo teste</b><span>Quando o resultado do teste chega, o app propõe as zonas: no de 3 km, pelo ritmo do teste + 8%; no de 30 min, pelo ritmo e FC dos últimos 20 min. A coluna riscada é a zona de hoje. "Editar" ajusta, "Aplicar zonas" grava. O aluno não mexe nas zonas.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/assessoria/assessoria-12-zonas.jpg" alt="Folha Zonas pelo teste de 3 km com as zonas Z1 a Z5 novas ao lado das de hoje riscadas"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">6</div>
+        <div class="passo-txt"><b>PAR-Q e prova na Central</b><span>"PAR-Q" aparece quando o aluno marca "sim" e ninguém viu ainda, ou quando o questionário venceu. "Prova" aparece com a prova A nos próximos 14 dias. O "sim" avisa o professor do aluno (sem professor, a dona).</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/assessoria/assessoria-13-central-parq.jpg" alt="Central filtrada por PAR-Q: Rafael com sim na pergunta 5, ossos e articulações, sem atestado"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="faixa-t"><h2>Grupo, chat e encontros</h2><p>Junte a turma num grupo, com chat e treino presencial marcado.</p></div>
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Editar grupo</b><span>Em Treinos › Grupos, dê o nome, escolha o professor do grupo e marque os alunos. "Criar chat do grupo" cria o chat (um por grupo, só a gestão cria). "Apagar grupo" apaga o chat junto.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/assessoria/assessoria-14-grupo-chat.jpg" alt="Editar grupo Turma 21 km com dois alunos marcados e o quadro Chat do grupo com o botão Criar chat do grupo"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Chat do grupo</b><span>Entram os alunos do grupo com plano não cancelado, o professor do grupo e a gestão, que fala como a assessoria. Todos escrevem; a gestão e o professor moderam. Liberar a semana põe "Treinos de … a … liberados na planilha" no chat, sem push e sem contar como não lida. Quem sai do grupo perde o acesso na hora.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/assessoria/assessoria-15-aviso-chat.jpg" alt="Chat da turma com a mensagem de boas-vindas e o aviso Treinos de 23/11 a 29/11 liberados na planilha"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Treinos na agenda</b><span>Em Treinos › Agenda, cada dia mostra quantos treinos foram feitos e uma linha por grupo. Toque no dia para ver aluno a aluno: feito, fez parte, não fez, ainda sem registro. O professor vê só os alunos dele.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/assessoria/assessoria-16-agenda-dia.jpg" alt="Dia 18 de novembro aberto com os alunos do Grupo 10K, Iniciantes e Sem grupo e quem já registrou o treino"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Encontro do grupo</b><span>Em Treinos › Encontros, "Novo encontro": escolha o grupo, dia e hora, o local (ou "Usar minha localização") e, se quiser, o treino do dia. "Repetir toda semana" cria um por semana, até 3 meses. Os alunos são avisados na criação, às 18h da véspera e se mudar dia, hora ou local; cancelar também avisa.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/assessoria/assessoria-17-novo-encontro.jpg" alt="Novo encontro para o Grupo 10K em 19/11 às 06:30 na Pista do parque, com Repetir toda semana desligado"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======================= NAVEGADOR ======================= -->
+<section class="trilho-fluxo web" data-plataforma="navegador">
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Planilhas</b><span>No menu Treinos › Planilhas, a semana de todos os alunos numa grade: uma linha por aluno, uma coluna por dia e a carga no fim (com a relação aguda:crônica colorida). Clique no "+" para criar, ou em várias células para selecionar de uma vez. A legenda embaixo explica as cores e o tracejado do rascunho.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/assessoria/assessoria-w1-planilhas-1440.jpg" alt="Grade Planilhas com três alunos de 16 a 22 de novembro, treinos feitos e não feitos e a coluna Carga"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Editar na lateral</b><span>Com células selecionadas, a barra escura oferece Copiar, Aplicar modelo, Apagar e Limpar, e o editor abre à direita, com os mesmos campos do app.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/assessoria/assessoria-w2-editor-1440.jpg" alt="Grade com uma célula selecionada e o editor do treino de sexta, 20, aberto à direita"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Treino feito e tiro a tiro</b><span>Clique num treino feito para ver planilha e relógio lado a lado e, no estruturado, o tiro a tiro. Só no navegador você ajusta onde o primeiro passo depois do aquecimento começou.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/assessoria/assessoria-w3-tiro-a-tiro-1440.jpg" alt="Painel do treino da Juliana de sábado, 14, feito pelo Apple Watch, com a tabela tiro a tiro"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Zonas pelo teste</b><span>Na planilha do aluno, o resultado do teste abre a mesma proposta de zonas, com "Editar" e "Aplicar zonas".</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/assessoria/assessoria-w4-zonas-1440.jpg" alt="Janela Zonas pelo teste de 3 km sobre a planilha da Juliana"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><b>Atenção</b><span>Treinos › Atenção mostra a Central numa tabela: aluno, motivo, detalhe e grupo, com os mesmos filtros do app e o "Visto" na linha.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/assessoria/assessoria-w5-atencao-1440.jpg" alt="Tabela Pra dar atenção com dor, carga, prova, não fez, sumiu e mensalidade"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">6</div>
+        <div class="passo-txt"><b>Ajustes da planilha</b><span>"Liberar sozinho", "O aluno pode mudar o dia" e "Exigir PAR-Q antes da planilha". Com o PAR-Q exigido, quem está sem questionário válido não vê os treinos. Clique em "Salvar" no topo.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/assessoria/assessoria-w6-ajustes-1440.jpg" alt="Ajustes da planilha com Liberar sozinho desligado, O aluno pode mudar o dia ligado e Exigir PAR-Q desligado"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">7</div>
+        <div class="passo-txt"><b>Grupos e chat</b><span>Treinos › Grupos: edite o grupo e crie o chat. Depois, o atalho "Chat do grupo" aparece no topo da planilha filtrada pelo grupo.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/assessoria/assessoria-w7-grupo-chat-1440.jpg" alt="Editar grupo Turma 21 km no navegador com o professor escolhido e o botão Criar chat do grupo"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">8</div>
+        <div class="passo-txt"><b>Liberar semana</b><span>"Liberar semana" no topo libera a semana mostrada. O aviso confirma quantos treinos saíram e em quais chats.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/assessoria/assessoria-w8-liberou-1440.jpg" alt="Planilha da Turma 21 km com o aviso 6 treinos liberados, aviso enviado no chat da Turma 21 km"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="duvidas">
+  <h2>Dúvidas comuns</h2>
+  <div class="lista">
+    <details><summary>O aluno vê o treino assim que eu salvo?</summary><p>Não. O treino fica como rascunho (tracejado) até você liberar a semana, pelo botão ou pela liberação automática.</p></details>
+    <details><summary>O professor vê todos os alunos?</summary><p>Não. Ele monta e acompanha só os alunos atribuídos a ele e os dos grupos de que é responsável. A Central e a agenda também mostram só esses.</p></details>
+    <details><summary>Por que o treino do relógio não apareceu?</summary><p>O aluno precisa ter o relógio conectado e o compartilhamento com a assessoria ligado. Ele vem ligado no primeiro treino, com aviso, e o aluno pode desligar.</p></details>
+    <details><summary>Aluno atrasado perde a planilha?</summary><p>Dentro da tolerância de atraso do plano, não. Passou da tolerância e o plano bloqueou, a planilha some até ele pagar.</p></details>
+    <details><summary>Preciso exigir o PAR-Q?</summary><p>Não. Vem desligado: o aluno responde, o "sim" avisa o professor e ele continua treinando. Ligue "Exigir PAR-Q" se quiser que a planilha só apareça com o questionário válido.</p></details>
+    <details><summary>O chat do grupo pode ser fechado?</summary><p>Não. Ele vive enquanto o grupo existir; apagar o grupo apaga o chat. Quem sai do grupo perde o acesso na hora.</p></details>
+  </div>
+</section>
+
+<script src="../kit.js"></script>
+</body>
+</html>

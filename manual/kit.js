@@ -10,15 +10,17 @@
       ['datas-comemorativas', 'Datas comemorativas na agenda'],
       ['quadras', 'Quadras e preços'],
       ['aulas', 'Aulas e check-in'],
+      ['assessoria', 'Assessoria e planilha de treino'],
       ['mensalidade', 'Planos de alunos e mensalidade'],
       ['atletas', 'Meus atletas e vínculos'],
       ['torneio', 'Torneios'],
       ['desafio-arena', 'Desafiar outra arena'],
       ['desafio-recorrente', 'Desafio recorrente'],
       ['temporada', 'Temporada (circuito)'],
+      ['desafio-missoes', 'Desafio de missões'],
       ['eventos-partidas', 'Eventos e partidas'],
       ['chat', 'Chat das partidas'],
-      ['financeiro', 'Financeiro e Mercado Pago'],
+      ['financeiro', 'Financeiro, recebimentos e pagamento da equipe'],
       ['analitico', 'Analytics'],
       ['agregadores', 'TotalPass e Wellhub'],
       ['perfil', 'Perfil, serviços e modalidades'],
@@ -31,6 +33,7 @@
       ['desafio', 'Desafiar alguém'],
       ['rival', 'Rival da semana'],
       ['desafio-marca', 'Desafio de marca'],
+      ['desafio-missoes', 'Desafio de missões'],
       ['recordes', 'Recordes e relógio'],
       ['partida', 'Partida, placar e craque do jogo'],
       ['chat', 'Chat da partida'],
@@ -39,14 +42,21 @@
       ['temporada', 'Temporada (circuito)'],
       ['reserva-quadra', 'Reservar quadra e horário relâmpago'],
       ['aulas', 'Aulas e mensalidade'],
+      ['treino', 'Treinos da assessoria'],
+      ['fotos', 'Encontrar e comprar suas fotos'],
       ['ranking-perfil', 'Ranking, estatísticas e perfil'],
       ['planos', 'Planos Premium e Elite'],
       ['nivel-validado', 'Nível validado'],
       ['notificacoes', 'Notificações e lembretes'],
       ['conta', 'Conta e configurações'],
     ],
+    fotografo: [
+      ['perfil', 'Conta, perfil e agenda'],
+      ['pastas', 'Pastas e envio das fotos'],
+      ['vendas', 'Vendas e recebimentos'],
+    ],
   };
-  var ROTULOS = { arena: 'Arena', jogador: 'Atleta' };
+  var ROTULOS = { arena: 'Arena', jogador: 'Atleta', fotografo: 'Fotógrafo' };
   window.MANUAL_FLUXOS = FLUXOS;
 
   var ABAS = {
@@ -61,7 +71,7 @@
     ['competicoes', 'Disputas', 'trophy', ['Torneios', 'Temporadas', 'Desafios de arena', 'Desafio recorrente']],
     ['pessoas', 'Pessoas', 'users', ['Meus atletas', 'Usuários vinculados', 'Planos de alunos', 'Modalidades e níveis', 'Aprovações de nível', 'Pedidos de vínculo']],
     ['arena', 'Arena', 'store', ['Perfil da arena', 'Quadras', 'Serviços e estrutura']],
-    ['dinheiro', 'Dinheiro', 'wallet', ['Financeiro', 'Analytics', 'Minha assinatura', 'Mercado Pago', 'Agregadores']],
+    ['dinheiro', 'Dinheiro', 'wallet', ['Financeiro', 'Pagamento da equipe', 'Analytics', 'Minha assinatura', 'Recebimentos', 'Agregadores']],
   ];
 
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -88,13 +98,16 @@
   function montaPlataforma() {
     var secoes = document.querySelectorAll('.trilho-fluxo[data-plataforma]');
     var alvo = document.querySelector('.plataforma');
-    if (!alvo || secoes.length < 2) { if (alvo) alvo.hidden = true; return; }
+    // uma página pode dividir a mesma plataforma em vários trilhos (faixas): um botão por plataforma
+    var plataformas = [];
+    secoes.forEach(function (s) { if (plataformas.indexOf(s.dataset.plataforma) < 0) plataformas.push(s.dataset.plataforma); });
+    if (!alvo || plataformas.length < 2) { if (alvo) alvo.hidden = true; return; }
     var chave = 'manual-plataforma', atual = 'celular';
     try { atual = localStorage.getItem(chave) || 'celular'; } catch (e) {}
     var rot = { celular: ['smartphone', 'Celular'], navegador: ['monitor', 'Navegador'] };
     alvo.innerHTML = '';
-    secoes.forEach(function (s) {
-      var p = s.dataset.plataforma, b = el('button', null, ic(rot[p][0]) + rot[p][1]);
+    plataformas.forEach(function (p) {
+      var b = el('button', null, ic(rot[p][0]) + rot[p][1]);
       b.type = 'button'; b.dataset.p = p;
       b.addEventListener('click', function () { mostra(p); try { localStorage.setItem(chave, p); } catch (e) {} });
       alvo.appendChild(b);

@@ -151,6 +151,11 @@
     .da-card.play, .da-phone.play .corpo, .da-card.play::before, .da-card.play .da-mascote { animation: none; }
     .da-card.play::before { display: none; }
   }
+  /* fileira Perto de você (NearbyArenasRow) */
+  .perto-fila { display: flex; gap: 12px; overflow: hidden; }
+  .perto-fila .pf { width: 76px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+  .perto-fila .pf .ell { max-width: 76px; }
+  .pf-c { width: 64px; height: 64px; border-radius: 999px; background: var(--primary-wash); border: 2px solid var(--primary-tint); color: var(--primary); display: flex; align-items: center; justify-content: center; font: 600 18px/1 var(--font); margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -159,13 +164,14 @@
 <section class="intro">
   <div class="lado"></div>
   <h1>Conhecer o Início</h1>
-  <p>O Início junta o que pede ação agora (oferta relâmpago, desafio recebido), seus próximos jogos, as partidas públicas, as arenas e os torneios perto de você. Pela barra de baixo você vai para Esportes, para o + de criar partida, para Ranking (ou Aulas, se você é professor) e para o Perfil; o atalho Buscar leva a arenas, atletas e torneios.</p>
+  <p>O Início junta o que pede ação agora (oferta relâmpago, desafio recebido), seus próximos jogos, as partidas públicas, as arenas e assessorias e os torneios perto de você. Pela barra de baixo você vai para Esportes, para o + de criar partida, para Ranking (ou Aulas, se você é professor) e para o Perfil; o atalho Buscar leva a arenas, atletas e torneios.</p>
   <ul class="regras">
     <li>Horário relâmpago: quadra ociosa vira oferta com desconto sobre o preço de tabela, e quem joga a modalidade na cidade é avisado. Ao ser reservada, vira uma reserva comum.</li>
     <li>O pedido para avaliar a arena só aparece depois de uma atividade concluída nela: torneio só no fim, aula só com check-in. Se você fechar sem avaliar, ele aparece de novo na próxima vez.</li>
     <li>O ranking é sempre dentro de um recorte (modalidade, período, cidade e nível), e a aba é aberta a todos.</li>
     <li>Se você é professor numa arena, a aba Ranking dá lugar à aba Aulas, e o ranking passa para dentro de Esportes.</li>
-    <li>Arenas perto de você: aparecem as arenas que alcançam a sua localização, da mais perto para a mais longe. O alcance é do plano da arena (Básico e arena sem plano 15 km, Premium 30 km, Elite 45 km), não do seu. A lista de Arenas do Buscar usa o mesmo recorte enquanto você não digita nada; digitando, a busca vale para o Brasil todo.</li>
+    <li>Perto de você: aparecem as arenas e as assessorias de corrida que alcançam a sua localização, misturadas, da mais perto para a mais longe. O alcance é do plano da arena (Básico e arena sem plano 15 km, Premium 30 km, Elite 45 km), não do seu. A lista de Arenas do Buscar usa o mesmo recorte enquanto você não digita nada; digitando, a busca vale para o Brasil todo. No Buscar, arena e assessoria continuam separadas (as assessorias ficam no filtro Assessorias).</li>
+    <li>Se você é professor numa arena, o card "Seus ganhos" aparece na Início com o que você ganhou no mês até agora.</li>
   </ul>
   <div class="plataforma"></div>
 </section>
@@ -365,7 +371,7 @@
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">4</div>
-        <div class="passo-txt"><b>Arenas perto de você</b><span>Rolando o Início, a fileira "Arenas perto de você" mostra as arenas que alcançam a sua localização, da mais perto para a mais longe, com o nome e a distância embaixo de cada uma. O círculo é o logo da arena; sem logo, a primeira foto; sem foto, as iniciais do nome. Toque numa arena para abrir a página dela. Se nenhuma arena alcança você, a seção não aparece.</span><span class="ramo">Alternativa</span><span>Sem a localização do celular, o título vira "Arenas em" mais a cidade do seu perfil, a nota aparece no lugar da distância e o aviso "Ative a localização pra ver por distância." traz o botão "Ativar".</span></div>
+        <div class="passo-txt"><b>Perto de você</b><span>Rolando o Início, a fileira "Perto de você" (no print, ainda com o nome antigo, "Arenas perto de você") mostra as arenas e assessorias que alcançam a sua localização, da mais perto para a mais longe, com o nome e a distância embaixo de cada uma. O círculo é o logo da arena; sem logo, a primeira foto; sem foto, as iniciais do nome. Toque numa arena para abrir a página dela. Se nenhuma arena alcança você, a seção não aparece.</span><span class="ramo">Alternativa</span><span>Sem a localização do celular, o título vira "Em" mais a cidade do seu perfil, a nota aparece no lugar da distância e o aviso "Ative a localização pra ver por distância." traz o botão "Ativar".</span></div>
       </div>
       <div class="phone print"><div class="screen"><img src="../img/prints/arenas-perto/01-inicio-arenas-perto.jpg" alt="Início com a fileira Arenas perto de você: arenas com as iniciais no círculo, a 5 km, 7,9 km, 11,9 km e 13,9 km"></div></div>
     </div>
@@ -382,10 +388,51 @@
 
     <div class="seta"></div>
 
-    <!-- 3 ArenaReviewSheet -->
+    <!-- Assessorias no Perto de você (0462) -->
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">6</div>
+        <div class="passo-txt"><b>Assessorias na mesma fileira</b><span>As assessorias de corrida entram em "Perto de você" junto com as arenas, pela distância, sem separação: aqui a Corre Campeche, a 3,4 km, aparece entre duas arenas. O alcance é o do plano de cada uma, como nas arenas. Toque para abrir a página da assessoria, com os planos e os desafios dela.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="corpo abas">
+          <div class="col" style="gap:8px;padding-top:16px">
+            <p class="t3">Partidas públicas</p>
+            <div class="card col" style="gap:2px"><p class="b1m">Futevôlei 2x2 · hoje 19:00</p><p class="cap muted">Arena Maré Alta · faltam 2</p></div>
+          </div>
+          <div class="col" style="gap:12px;padding-top:24px">
+            <p class="t3">Perto de você</p>
+            <div class="perto-fila">
+              <div class="pf"><span class="pf-c">AM</span><span class="cap ell">Arena Maré Alta</span><span class="cap muted">2,1 km</span></div>
+              <div class="pf"><span class="pf-c">CC</span><span class="cap ell">Corre Campeche</span><span class="cap muted">3,4 km</span></div>
+              <div class="pf"><span class="pf-c">PS</span><span class="cap ell">Ponta do Sol</span><span class="cap muted">6,8 km</span></div>
+              <div class="pf"><span class="pf-c">RI</span><span class="cap ell">Ritmo Ilha</span><span class="cap muted">9,2 km</span></div>
+            </div>
+          </div>
+          <div class="col" style="gap:8px;padding-top:24px">
+            <div class="row sb"><p class="t3">Torneios perto de você</p><span class="b2m laranja">Ver todos</span></div>
+          </div>
+        </div>
+        <div class="tabbar" data-abas="jogador" data-ativa="inicio"></div>
+      </div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">7</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>Sem localização</b><span>Sem a localização do celular, o título vira "Em" mais a cidade do seu perfil ("Em Brasília"), com o aviso "Ative a localização pra ver por distância." e o link "Ativar". Arenas e assessorias da cidade aparecem com a nota no lugar da distância.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/perto-de-voce/01-inicio-em-brasilia.jpg" alt="Início do Lucas com a fileira Em Brasília, o aviso Ative a localização pra ver por distância com o link Ativar e arenas com as iniciais no círculo"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 3 ArenaReviewSheet -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">8</div>
         <div class="passo-txt"><b>Avalie a arena</b><span>Aparece sozinha no Início depois da sua primeira atividade concluída numa arena que você ainda não avaliou. Dê uma nota de 1 a 5 e, se quiser, um comentário.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -410,7 +457,7 @@
     <!-- 4 Esportes -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">7</div>
+        <div class="passo-num">9</div>
         <div class="passo-txt"><b>Esportes</b><span>Seus números e seu histórico em três abas: Partidas (com filtro por modalidade), Torneios e Desafios.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -450,7 +497,7 @@
     <!-- 5 Esportes: desafios vazio -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">8</div>
+        <div class="passo-num">10</div>
         <div class="passo-txt"><span class="ramo">Alternativa</span><b>Esportes · Desafios vazio</b><span>Se você ainda não tem desafios, a lista convida você a lançar o primeiro.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -481,7 +528,7 @@
     <!-- 6 Aulas (professor) -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">9</div>
+        <div class="passo-num">11</div>
         <div class="passo-txt"><span class="ramo">Alternativa</span><b>Aba Aulas (professor)</b><span>Se você é professor numa arena, vê Aulas no lugar de Ranking: as aulas em que se inscreveu e as que dá, com a agenda da semana.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -513,10 +560,20 @@
 
     <div class="seta"></div>
 
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">12</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>Seus ganhos (professor)</b><span>Se a arena paga você pelo Desafiaê, o card "Seus ganhos" aparece na Início com o mês até agora: quanto deu, quantas aulas e presenças. Toque nele (ou em "Ver todos") para abrir "Meus ganhos", com os meses anteriores e o extrato de cada um. Você vê só os seus ganhos.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/pagamento-equipe/21-inicio-atalho.jpg" alt="Início do professor Rafa com o card Seus ganhos: novembro até agora na Arena Pagamento E2E, R$ 0,00, nenhuma aula e nenhuma presença, e o link Ver todos"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
     <!-- 7 Buscar arenas -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">10</div>
+        <div class="passo-num">13</div>
         <div class="passo-txt"><b>Buscar · Arenas</b><span>Toque em Buscar no Início (ou em "Ver mais" na fileira de arenas). Sem nada digitado, a lista mostra as mesmas arenas que alcançam você, da mais perto para a mais longe, e as modalidades no alto filtram a lista. Cada card traz a foto, o nome, a cidade e a distância, e também as quadras e a nota quando a arena tem.</span></div>
       </div>
       <div class="phone print"><div class="screen"><img src="../img/prints/arenas-perto/04-buscar-arenas.jpg" alt="Buscar na aba Arenas, sem nada digitado: arenas de Porto Velho a 5, 8, 12, 14 e 27 km"></div></div>
@@ -526,7 +583,7 @@
 
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">11</div>
+        <div class="passo-num">14</div>
         <div class="passo-txt"><span class="ramo">Alternativa</span><b>Buscar pelo nome</b><span>Digite o nome ou o bairro em "Pesquisar arena ou bairro". Aí a busca vale para o Brasil todo, em qualquer plano: aqui aparece uma arena a 49,9 km, fora do alcance dela. O X no campo limpa a busca e a lista volta para as arenas perto de você.</span></div>
       </div>
       <div class="phone print"><div class="screen"><img src="../img/prints/arenas-perto/05-buscar-digitando.jpg" alt="Buscar com Perto Elite Fora digitado no campo: uma arena a 49,9 km"></div></div>
@@ -537,7 +594,7 @@
     <!-- 8 Buscar jogadores -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">12</div>
+        <div class="passo-num">15</div>
         <div class="passo-txt"><span class="ramo">Alternativa</span><b>Buscar · Atletas</b><span>Sem digitar nada, aparecem atletas da sua cidade e do seu nível; digitando, a busca é pelo nome.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -561,7 +618,7 @@
     <!-- 9 Perfil público da arena -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">13</div>
+        <div class="passo-num">16</div>
         <div class="passo-txt"><b>Arena · Sobre</b><span>Na página da arena você vê galeria, nota, endereço, mapa, "Como chegar", diária, horário de hoje e "Reservar quadra"; depois, modalidades, serviços, formas de pagamento e avaliações. Daqui também dá para denunciar a arena.</span></div>
       </div>
       <div class="phone longo"><div class="screen">
@@ -611,7 +668,7 @@
     <!-- 10 Como chegar -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">14</div>
+        <div class="passo-num">17</div>
         <div class="passo-txt"><b>Como chegar</b><span>Toque no mapa ou em "Como chegar" e escolha entre Waze e Google Maps.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -636,8 +693,8 @@
     <!-- 11 Eventos da arena -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">15</div>
-        <div class="passo-txt"><b>Arena · Eventos</b><span>Torneios abertos, circuitos, desafios publicados e próximos eventos da arena. A aba Aulas só aparece em arena que oferece aulas pelo app.</span></div>
+        <div class="passo-num">18</div>
+        <div class="passo-txt"><b>Arena · Eventos</b><span>Torneios abertos, circuitos, desafios de missões (o aberto e o encerrado há até 30 dias), desafios publicados e próximos eventos da arena. A aba Aulas só aparece em arena que oferece aulas pelo app.</span></div>
       </div>
       <div class="phone"><div class="screen">
         <div class="sh"><i data-lucide="arrow-left"></i><p class="t3">Arena</p><i data-lucide="x"></i></div>
@@ -670,7 +727,9 @@
     <details><summary>O que é a oferta relâmpago que aparece no Início?</summary><p>É um horário de quadra ociosa oferecido com desconto sobre o preço de tabela da arena. Quem joga a modalidade na cidade é avisado, e ao reservar ela vira uma reserva comum.</p></details>
     <details><summary>Por que o app me pediu para avaliar uma arena?</summary><p>O pedido aparece depois de uma atividade concluída numa arena que você ainda não avaliou: torneio só no fim, aula só com check-in. Se fechar sem avaliar, ele volta na próxima vez.</p></details>
     <details><summary>Não vejo a aba Ranking. Onde ela foi parar?</summary><p>Se você é professor numa arena, a aba Ranking dá lugar à aba Aulas, e o ranking passa para dentro de Esportes.</p></details>
-    <details><summary>Por que uma arena da minha região não aparece em "Arenas perto de você"?</summary><p>Cada arena só aparece até onde o plano dela alcança: Básico (e arena sem plano) até 15 km, Premium até 30 km e Elite até 45 km, contados da sua localização. Uma arena Básico a 20 km de você fica de fora, mesmo sendo da sua cidade. Para achá-la, digite o nome dela em Buscar: a busca pelo nome vale para o Brasil todo.</p></details>
+    <details><summary>Por que uma arena da minha região não aparece em "Perto de você"?</summary><p>Cada arena só aparece até onde o plano dela alcança: Básico (e arena sem plano) até 15 km, Premium até 30 km e Elite até 45 km, contados da sua localização. Uma arena Básico a 20 km de você fica de fora, mesmo sendo da sua cidade. Para achá-la, digite o nome dela em Buscar: a busca pelo nome vale para o Brasil todo.</p></details>
+    <details><summary>Assessoria de corrida aparece em "Perto de você"?</summary><p>Sim. Arenas e assessorias aparecem juntas na mesma fileira, da mais perto para a mais longe, cada uma até onde o plano dela alcança. No Buscar elas ficam separadas: as assessorias estão no filtro Assessorias.</p></details>
+    <details><summary>Sou professor. Onde vejo quanto vou receber?</summary><p>No card "Seus ganhos", na Início, e em "Meus ganhos", nas Configurações. Aparece quando a arena define como você ganha; o mês corrente é uma prévia até a arena fechar.</p></details>
     <details><summary>Como encontro uma arena ou outro atleta?</summary><p>Toque em Buscar no Início. Em Arenas, filtre por modalidade; em Atletas, veja sugestões da sua cidade e do seu nível ou busque pelo nome.</p></details>
     <details><summary>Como chego até a arena?</summary><p>Na página da arena, toque no mapa ou em "Como chegar" e escolha entre Waze e Google Maps.</p></details>
   </div>

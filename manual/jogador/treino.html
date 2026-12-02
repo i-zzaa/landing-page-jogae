@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Treinos da assessoria · Manual do Desafiaê</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.28.0/dist/umd/lucide.min.js"></script>
+<style>
+  /* só desta página: título de cada faixa de passos, preso à esquerda quando o trilho rola */
+  .topo, .intro, .trilho-fluxo { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  .faixa-t { position: sticky; left: 0; max-width: min(1180px, calc(100vw - 48px)); margin: 0 auto 16px; display: grid; gap: 4px; }
+  .faixa-t h2 { margin: 0; font: 600 20px/28px var(--font); }
+  .faixa-t p { margin: 0; max-width: 68ch; color: #555; font-size: 14px; line-height: 22px; }
+  .trilho-fluxo + .trilho-fluxo { padding-top: 0; }
+  @media (max-width: 600px) { .intro h1 { font-size: 26px; line-height: 34px; } .faixa-t { max-width: calc(100vw - 32px); } }
+</style>
+</head>
+<body>
+
+<header id="proto" data-lado="jogador" data-fluxo="treino"></header>
+
+<section class="intro">
+  <div class="lado"></div>
+  <h1>Treinos da assessoria</h1>
+  <p>Se você corre ou caminha com uma assessoria, a planilha do seu treinador chega no app. O treino do dia aparece na Início, o relógio marca sozinho o que você fez, e você conta pro treinador como foi. Suas provas, os testes, o questionário de saúde e o chat da turma ficam no mesmo lugar: Meus treinos.</p>
+  <ul class="regras">
+    <li>Você vê o treino depois que a assessoria libera a semana, com o plano em dia ou atrasado dentro da tolerância. Com o plano bloqueado, a planilha some até você pagar.</li>
+    <li>O treino do relógio (Apple Saúde, Health Connect, Polar ou arquivo) entra sozinho no treino do mesmo dia e tipo. Dois no mesmo dia: vale o mais longo. Sem treino planejado, entra como extra.</li>
+    <li>A assessoria só vê o treino do relógio se você compartilhar. Vem ligado no primeiro treino, com aviso; desligue em Configurações › Relógios e apps.</li>
+    <li>Feito = 80% ou mais da distância planejada (sem distância, do tempo). Menos que isso, "fez parte". Dia que passou sem registro conta como não feito.</li>
+    <li>A nota de esforço vai de 0 a 10 e muda até o domingo da semana. Nota 9 ou 10, ou "Senti dor", avisa o treinador na hora.</li>
+    <li>Você vê só a carga da sua semana. O gráfico e a relação com as semanas anteriores ficam com o treinador.</li>
+    <li>O PAR-Q tem 7 perguntas e vale 12 meses. Só você, a assessoria e o seu professor veem as respostas.</li>
+  </ul>
+  <div class="plataforma"></div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="faixa-t"><h2>Entrar numa assessoria</h2><p>Ache a assessoria, veja os planos e contrate pelo app.</p></div>
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Buscar assessorias</b><span>Na Busca, aba Arenas, toque no chip "Assessorias" para ver só elas. Elas também aparecem no "Perto de você" da Início. Se a assessoria mandou o link ou o QR, ele abre direto na página dela.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-01-buscar.jpg" alt="Busca com o chip Assessorias marcado e a Pace Forte E2E no resultado"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Perfil da assessoria</b><span>O perfil mostra as modalidades, o endereço com "Como chegar" e as abas Sobre, Eventos e Aulas. Em Eventos ficam também os desafios de missões abertos. Toque em "Ver planos".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-02-perfil.jpg" alt="Perfil da Pace Forte E2E com Corrida e Caminhada e o botão Ver planos"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Escolher o plano</b><span>Deslize entre os planos, veja o preço e as modalidades e toque em "Contratar". Confirme e pague a primeira mensalidade por Pix ou cartão. O mês conta a partir de hoje.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-03-planos.jpg" alt="Planos da assessoria com o Pacote Corrida e Caminhada a R$ 250 por mês e o botão Contratar"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="faixa-t"><h2>Treino do dia</h2><p>A semana liberada chega com aviso; o treino de hoje fica no topo da Início.</p></div>
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Próximo treino na Início</b><span>O cartão escuro no topo mostra o próximo treino (ou o de hoje), com o nome da assessoria, o título e a distância. Toque para abrir.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-04-inicio.jpg" alt="Início com o cartão Próximo treino, sexta, 20, Rodagem Z2 de 10 km"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>O treino</b><span>O tipo, o título, a distância ou o tempo e o recado do treinador. No estruturado, cada bloco aparece com o ritmo da sua zona. Grave no relógio como sempre: com o relógio conectado, o treino feito aparece aqui depois.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-05-treino.jpg" alt="Treino de sexta, 20 de novembro: Corrida, Rodagem Z2, 10 km, com o botão Mudar de dia"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Mudar de dia</b><span>Se a assessoria deixar, "Mudar de dia" mostra os dias da mesma semana, de hoje pra frente. Se o dia tiver treino, os dois trocam de lugar. O treinador é avisado e pode desfazer.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-06-mudar-dia.jpg" alt="Pergunta Pra qual dia? com quinta 19, sábado 21 e domingo 22"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Meus treinos</b><span>Pelo ícone do calendário no canto do treino (ou pelo aviso "Seus treinos chegaram"), Meus treinos mostra a contagem da prova principal, suas provas, o calendário do mês e a semana: feitos, distância e carga. Embaixo, cada dia com o treino e o que você fez, inclusive o treino extra.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-07-meus-treinos.jpg" alt="Meus treinos com 28 dias pra Meia de Brasília, Minhas provas, novembro de 2026, 2 de 5 feitos, 18 km e carga 1.562"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="faixa-t"><h2>Treino feito</h2><p>Pelo relógio ou à mão, e a nota de esforço pro treinador.</p></div>
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Feito pelo relógio</b><span>O treino do relógio casa com o planejado: a tabela compara planilha e feito em distância, tempo, ritmo e FC média e máxima, com o aparelho no canto. O do relógio não se edita; se não for desse treino, "Descartar o do relógio".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-08-feito-relogio.jpg" alt="Rodagem Z2 feita pelo Apple Watch: 8,1 km em 47:20, ritmo 5:51 por km, FC média 148 e máxima 163"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Como foi o treino?</b><span>Toque no botão laranja e dê a nota de 0 (repouso) a 10 (máximo). Escreva um comentário se quiser e ligue "Senti dor" se doeu: o professor recebe um aviso. Nota 9 ou 10 também avisa. Dá pra mudar a nota até o domingo.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-09-esforco.jpg" alt="Folha Como foi o treino? com a nota 4, Um pouco forte, o comentário e o Senti dor"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><span class="ramo">Sem relógio</span><b>Fiz este treino</b><span>No dia do treino, "Fiz este treino" abre a folha: tempo, distância, esforço, comentário e "Senti dor". Depois, "Mudar a nota" ou "Desfazer o Fiz".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-10-fiz-este-treino.jpg" alt="Folha Fiz este treino com 30:00, 5 km e esforço 5, Forte"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Tiro a tiro</b><span>No treino estruturado gravado pelo relógio, você vê cada passo com tempo, ritmo e FC: verde na zona, laranja mais rápido, azul mais lento. Embaixo, o que estava na planilha.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-11-tiro-a-tiro.jpg" alt="Tiro a tiro com aquecimento, quatro tiros de 1 km, recuperação e desaquecimento e a planilha embaixo"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="faixa-t"><h2>Testes, provas e PAR-Q</h2><p>O teste acerta suas zonas, as provas guiam a planilha e o PAR-Q avisa o treinador.</p></div>
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Teste de 3 km ou 30 min</b><span>O treinador marca o treino como teste. Feito o teste (pelo relógio ou no "Fiz"), o resultado mostra o tempo, o ritmo e a comparação com o último teste. A assessoria revisa as suas zonas com esse número; você não mexe nelas.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-12-teste.jpg" alt="Teste de 3 km feito em 13:12, ritmo 4:24 por km, 33 segundos mais rápido que o último teste"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Minhas provas</b><span>Em Meus treinos, "Adicionar" em Minhas provas: nome, data, distância, objetivo e prioridade, A (principal), B (preparatória) ou C (treino). A prova A mais próxima vira a contagem no topo. Seu treinador também cadastra, e a inscrição paga numa prova do Desafiaê entra sozinha.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-13-prova.jpg" alt="Folha Prova: 10 km do Parque em 02/12/2026, objetivo 48:00 e prioridade A principal"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Questionário de saúde</b><span>Ao virar aluno (e de novo a cada 12 meses), a Início pede o PAR-Q. Toque no cartão.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-14-aviso-parq.jpg" alt="Início com o cartão Responda o questionário de saúde, 7 perguntas rápidas, vale 12 meses"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>PAR-Q</b><span>Sete perguntas de sim ou não sobre coração, dor no peito, tontura, ossos e articulações, remédio e outros motivos. O topo diz quem vê as respostas. Toque em "Enviar".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-15-parq.jpg" alt="Questionário de saúde PAR-Q com as sete perguntas e Sim ou Não em cada uma"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><b>Respondeu "sim"</b><span>O app sugere conversar com um médico antes de aumentar o ritmo e avisa a assessoria. Enviar o atestado (foto ou PDF) é opcional. Você continua treinando, a menos que a assessoria exija o PAR-Q.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-16-parq-sim.jpg" alt="Folha Converse com um médico: você marcou sim na pergunta 5, com Enviar atestado e Entendi"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="faixa-t"><h2>Chat e encontros da turma</h2><p>Combine o treino com o grupo dentro do app.</p></div>
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Chat do grupo</b><span>Se o seu grupo tem chat, ele aparece no topo de Meus treinos (e em Conversas), com a última mensagem e as não lidas.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-17-card-chat.jpg" alt="Meus treinos com o cartão do chat Turma 21 km e uma mensagem não lida"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Conversa da turma</b><span>Escreva, faça enquete e reaja como no chat da partida. A assessoria fala com a etiqueta "Organizadora". Quando a semana é liberada, entra o aviso "Treinos de … a … liberados na planilha" com "Ver meus treinos". Esse aviso não toca: o push que chega é o "Seus treinos chegaram".</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-18-chat.jpg" alt="Chat da Turma 21 km com a mensagem da assessoria, o aviso dos treinos liberados e Bora pro longão"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Encontro do grupo</b><span>Nas 24 horas antes de um encontro marcado pela assessoria, a Início mostra o horário, o treino e o local. Toque no alfinete para ver o caminho. Você também recebe aviso às 18h da véspera.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/treino/treino-19-encontro.jpg" alt="Início com o cartão Encontro do Grupo 10K hoje às 17:00, Intervalado 6x800 no Parque da Cidade"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="duvidas">
+  <h2>Dúvidas comuns</h2>
+  <div class="lista">
+    <details><summary>Treinei e o treino não apareceu. E agora?</summary><p>Confira se o relógio está conectado em Configurações › Relógios e apps e se o compartilhamento com a assessoria está ligado. Sem relógio, use "Fiz este treino".</p></details>
+    <details><summary>Fiz menos que o planejado. Conta?</summary><p>Com 80% ou mais da distância (ou do tempo) vale "feito". Abaixo disso aparece "fez parte", e o treinador vê o que você fez.</p></details>
+    <details><summary>O relógio pegou o treino errado.</summary><p>Abra o treino e toque em "Descartar o do relógio". O treino do relógio não se edita.</p></details>
+    <details><summary>Quem vê meu PAR-Q?</summary><p>Só você, a gestão da assessoria e o seu professor.</p></details>
+    <details><summary>Por que não vejo a semana que vem?</summary><p>A assessoria ainda não liberou. Quando liberar, você recebe "Seus treinos chegaram".</p></details>
+    <details><summary>Posso mudar minhas zonas?</summary><p>Não. As zonas são do treinador, que usa o resultado dos testes para ajustá-las.</p></details>
+  </div>
+</section>
+
+<script src="../kit.js"></script>
+</body>
+</html>

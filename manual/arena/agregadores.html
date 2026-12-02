@@ -90,6 +90,14 @@
   .wseg span small { font: 400 12px/16px var(--font); color: var(--text-muted); }
   .wcol { display: flex; gap: 16px; align-items: flex-start; }
   .wcol > * { flex: 1; min-width: 0; }
+  /* cores dos agregadores (tokens colors.totalpass / colors.wellhub do app) */
+  .logo-ag.tp { background: #40e18b; color: var(--text); }
+  .logo-ag.wh { background: #d8385e; color: #fff; }
+  .ava-ag { position: relative; flex: none; }
+  .ava-ag .sel { position: absolute; right: -6px; bottom: -4px; padding: 0 3px; border-radius: 6px; border: 2px solid var(--surface); font: 600 8px/11px var(--font); }
+  .ava-ag .sel.tp { background: #40e18b; color: var(--text); }
+  .ava-ag .sel.wh { background: #d8385e; color: #fff; }
+  .receber { display: flex; align-items: center; gap: 12px; }
   .grupo-t { font: 500 12px/16px var(--font); color: var(--text-muted); text-transform: uppercase; }
 </style>
 </head>
@@ -99,13 +107,19 @@
 <section class="intro">
   <div class="lado"></div>
   <h1>TotalPass e Wellhub</h1>
-  <p>Você conecta TotalPass e Wellhub, define em quais modalidades o check-in cai sozinho na aula e quantas vagas ficam para o agregador, publica suas aulas no app deles e confere as visitas do mês. Quem vem pelo agregador aparece na aula e em "Meus atletas", mesmo sem ter o Desafiaê. Tudo fica em Ajustes, em "Agregadores".</p>
+  <p>Você conecta TotalPass e Wellhub, define em quais modalidades o check-in cai sozinho na aula e quantas vagas ficam para o agregador, publica suas aulas no app deles e confere as visitas e as reservas do mês. Quem vem pelo agregador aparece na aula e em "Meus atletas", mesmo sem ter o Desafiaê, e a aula se atualiza sozinha quando chega reserva, cancelamento ou check-in. Tudo fica em Ajustes, em "Agregadores".</p>
   <ul class="regras">
     <li>Agregadores são do plano Elite. Conectar e publicar aulas exigem o Elite; desconectar e recusar check-in, não.</li>
     <li>O check-in feito no app do agregador chega sozinho, cadastra o aluno e cai na aula da modalidade aceita que começa até 15 min antes ou depois. Fora disso, fica "sem aula" para a equipe encaixar ou recusar, e o professor da turma recebe uma notificação.</li>
     <li>A vaga do agregador (visita ou reserva) conta na lotação da aula e no limite de vagas por turma. O limite vale para cada agregador separado: o das regras é o padrão, e cada turma pode ter o dela (0 tira a turma daquele app). Na turma fixa, o agregador só pega a vaga de quem da lista desmarcou a aula.</li>
-    <li>As aulas publicadas no app do agregador abrem para reserva 24h antes e fecham no início. A reserva só é confirmada na hora se couber, e quem reservou cai direto na aula reservada.</li>
-    <li>O valor por visita é só estimativa e fica fora do "Recebido": quem paga é o agregador, fora do Mercado Pago.</li>
+    <li>As aulas publicadas no app do agregador abrem para reserva na janela da turma ("Abre pra agendar": 24 horas, o padrão, 2, 3 ou 7 dias antes) e fecham no início. A reserva só é confirmada na hora se couber, e quem reservou cai direto na aula reservada.</li>
+    <li>Cada turma diz até quando quem reservou pelo agregador cancela sem contar falta: sem prazo (até o início), 2, 6, 12 ou 24 horas antes.</li>
+    <li>Na aula, a gestão ou o professor tira a aula do app do agregador sem derrubar quem já reservou (reserva nova é recusada) e cancela a reserva de alguém; o agregador avisa o aluno e a vaga volta.</li>
+    <li>Na TotalPass, você escolhe se o Desafiaê confere a vaga antes de confirmar a reserva (o padrão) ou se a TotalPass confirma sozinha; aí o Desafiaê só registra e desfaz o que não couber.</li>
+    <li>A publicação acompanha a aula editada (horário, professor, nome e janela) e publica de novo a aula que sumiu do app do agregador. A tela da aula se atualiza sozinha com o que chega do agregador.</li>
+    <li>As cores dos agregadores se repetem no app: TotalPass em verde e Wellhub em magenta, no card da conexão e no selo da foto de quem veio por eles.</li>
+    <li>A Wellhub está em ajuste: o card dela mostra "Em ajuste" e ainda não dá para conectar. A TotalPass conecta normalmente.</li>
+    <li>O valor por visita é só estimativa e fica fora do "Recebido": quem paga é o agregador, fora do Mercado Pago. A Conciliação também mostra as reservas do mês, pela data da aula.</li>
   </ul>
   <div class="plataforma"></div>
 </section>
@@ -155,7 +169,7 @@
           <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Agregadores</span><i data-lucide="x"></i></div>
           <div class="segm"><span class="on">Conexões</span><span>Conciliação</span></div>
           <div class="card con">
-            <div class="con-cab"><div class="logo-ag">TP</div><div class="col grow" style="gap:2px"><p class="t3">TotalPass</p><p class="cap muted">Check-in e reserva de aula</p></div><span class="tag neutro sem-ponto">Não conectado</span></div>
+            <div class="con-cab"><div class="logo-ag tp">TP</div><div class="col grow" style="gap:2px"><p class="t3">TotalPass</p><p class="cap muted">Check-in e reserva de aula</p></div><span class="tag neutro sem-ponto">Não conectado</span></div>
             <div class="col">
               <div class="passo-ag"><span class="n">1</span><p class="b2 grow">No portal da TotalPass, abra Integrações › Integrações novas.</p></div>
               <div class="passo-ag"><span class="n">2</span><p class="b2 grow">Escolha a sua unidade e o Desafiaê como sistema.</p></div>
@@ -165,7 +179,7 @@
             </div>
           </div>
           <div class="card con">
-            <div class="con-cab"><div class="logo-ag">WH</div><div class="col grow" style="gap:2px"><p class="t3">Wellhub</p><p class="cap muted">Antigo Gympass · check-in e reserva de aula</p></div><span class="tag neutro sem-ponto">Não conectado</span></div>
+            <div class="con-cab"><div class="logo-ag wh">WH</div><div class="col grow" style="gap:2px"><p class="t3">Wellhub</p><p class="cap muted">Antigo Gympass · check-in e reserva de aula</p></div><span class="tag neutro sem-ponto">Não conectado</span></div>
             <div class="col">
               <div class="passo-ag"><span class="n">1</span><p class="b2 grow">No Portal do Parceiro da Wellhub, abra Integrações e escolha o Desafiaê.</p></div>
               <div class="passo-ag"><span class="n">2</span><p class="b2 grow">Informe aqui o Gym ID da sua unidade. Ele aparece no topo do portal.</p></div>
@@ -199,16 +213,17 @@
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">3</div>
-        <div class="passo-txt"><b>Conexões, TotalPass no ar e Wellhub aguardando</b><span>Conectada, a TotalPass ganha as opções de validar o check-in sozinho e publicar aulas, o valor por visita e "Testar conexão". A Wellhub fica aguardando por até 5 dias úteis, com "Cancelar pedido". Nas regras, você escolhe as modalidades aceitas e as vagas por turma.</span></div>
+        <div class="passo-txt"><b>Conexões, TotalPass no ar e Wellhub aguardando</b><span>Conectada, a TotalPass ganha as opções de validar o check-in sozinho, publicar aulas e "Confirmar reservas pelo Desafiaê" (desligado, a TotalPass confirma sozinha e o Desafiaê só desfaz o que não couber), o valor por visita e "Testar conexão". Os cards levam a cor de cada agregador: verde na TotalPass, magenta na Wellhub. A Wellhub fica aguardando por até 5 dias úteis, com "Cancelar pedido". Nas regras, você escolhe as modalidades aceitas e as vagas por turma.</span></div>
       </div>
       <div class="phone longo"><div class="screen">
         <div class="screen-body corpo12">
           <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Agregadores</span><i data-lucide="x"></i></div>
           <div class="segm"><span class="on">Conexões</span><span>Conciliação</span></div>
           <div class="card con">
-            <div class="con-cab"><div class="logo-ag">TP</div><div class="col grow" style="gap:2px"><p class="t3">TotalPass</p><p class="cap muted">Último check-in: Hoje · 07:12</p></div><span class="tag ok sem-ponto">Conectado</span></div>
+            <div class="con-cab"><div class="logo-ag tp">TP</div><div class="col grow" style="gap:2px"><p class="t3">TotalPass</p><p class="cap muted">Último check-in: Hoje · 07:12</p></div><span class="tag ok sem-ponto">Conectado</span></div>
             <div class="linha-ag"><div class="col grow" style="gap:2px"><p class="b2m">Validar o check-in sozinho</p><p class="cap muted">Bateu com uma aula, a gente confirma na TotalPass na hora, sem ninguém tocar.</p></div><span class="toggle on"></span></div>
-            <div class="linha-ag"><div class="col grow" style="gap:2px"><p class="b2m">Publicar as aulas na TotalPass</p><p class="cap muted">As aulas das modalidades aceitas aparecem no app para reservar, de 24h antes até o início. Atualiza a cada 15 min.</p><p class="cap muted">Última publicação: Hoje · 07:15</p></div><span class="toggle on"></span></div>
+            <div class="linha-ag"><div class="col grow" style="gap:2px"><p class="b2m">Publicar as aulas na TotalPass</p><p class="cap muted">As aulas das modalidades aceitas aparecem no app para reservar, a partir do horário que cada turma abre (padrão 24h antes) até o início. Atualiza a cada 15 min.</p><p class="cap muted">Última publicação: Hoje · 07:15</p></div><span class="toggle on"></span></div>
+            <div class="linha-ag"><div class="col grow" style="gap:2px"><p class="b2m">Confirmar reservas pelo Desafiaê</p><p class="cap muted">A TotalPass espera o Desafiaê conferir a vaga antes de confirmar.</p></div><span class="toggle on"></span></div>
             <div class="preco-ag">
               <div class="col" style="gap:2px"><p class="b2m">Quanto você recebe por visita</p><p class="cap muted">Só pra estimar a receita. O repasse é o agregador quem faz.</p></div>
               <div class="row"><div class="input grow" style="max-width:220px">22,00</div><button class="btn inline contorno">Salvar</button></div>
@@ -216,7 +231,7 @@
             <div class="acoes-ag"><button class="btn contorno">Testar conexão</button><button class="btn ter">Desconectar</button></div>
           </div>
           <div class="card con">
-            <div class="con-cab"><div class="logo-ag">WH</div><div class="col grow" style="gap:2px"><p class="t3">Wellhub</p><p class="cap muted">Antigo Gympass · check-in e reserva de aula</p></div><span class="tag aviso sem-ponto">Aguardando aprovação</span></div>
+            <div class="con-cab"><div class="logo-ag wh">WH</div><div class="col grow" style="gap:2px"><p class="t3">Wellhub</p><p class="cap muted">Antigo Gympass · check-in e reserva de aula</p></div><span class="tag aviso sem-ponto">Aguardando aprovação</span></div>
             <div class="aviso-ag"><p class="b2m">Aguardando a aprovação da Wellhub</p><p class="cap muted">Gym ID 482913. A Wellhub aprova em até 5 dias úteis; o primeiro check-in que chegar confirma a conexão.</p></div>
             <div class="acoes-ag"><button class="btn ter">Cancelar pedido</button></div>
           </div>
@@ -241,10 +256,21 @@
 
     <div class="seta"></div>
 
-    <!-- 4 -->
+    <!-- 3b Wellhub em ajuste -->
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">4</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>Wellhub em ajuste</b><span>Enquanto a integração com a Wellhub está em ajuste, o card dela mostra a etiqueta "Em ajuste" e o aviso "Integração em ajuste", sem passos nem botão. A TotalPass segue com o passo a passo e "Conectar TotalPass". Quem já tinha a Wellhub conectada continua igual.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/agregadores-aula/03-conexoes-wellhub-em-ajuste.jpg" alt="Agregadores na aba Conexões: card verde da TotalPass Não conectado com os três passos, o campo Cole a API Key e Conectar TotalPass; abaixo, card magenta da Wellhub com a etiqueta Em ajuste e o aviso Integração em ajuste"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- 4 -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">5</div>
         <div class="passo-txt"><b>Conexão com erro</b><span class="ramo">Alternativa</span><span>Se o agregador recusar a chave, o card mostra o motivo e pede a API Key de novo. Você pode testar outra vez ou desconectar.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -252,7 +278,7 @@
           <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Agregadores</span><i data-lucide="x"></i></div>
           <div class="segm"><span class="on">Conexões</span><span>Conciliação</span></div>
           <div class="card con">
-            <div class="con-cab"><div class="logo-ag">TP</div><div class="col grow" style="gap:2px"><p class="t3">TotalPass</p><p class="cap muted">Último check-in: 27/09 · 18:05</p></div><span class="tag erro sem-ponto">Com erro</span></div>
+            <div class="con-cab"><div class="logo-ag tp">TP</div><div class="col grow" style="gap:2px"><p class="t3">TotalPass</p><p class="cap muted">Último check-in: 27/09 · 18:05</p></div><span class="tag erro sem-ponto">Com erro</span></div>
             <div class="aviso-ag perigo"><p class="b2m">A conexão precisa de atenção</p><p class="cap muted">A TotalPass não aceitou esta API Key. Confira no portal e tente de novo.</p></div>
             <div class="col">
               <div class="passo-ag"><span class="n">1</span><p class="b2 grow">No portal da TotalPass, abra Integrações › Integrações novas.</p></div>
@@ -272,7 +298,7 @@
     <!-- 5 -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">5</div>
+        <div class="passo-num">6</div>
         <div class="passo-txt"><b>Confirmar desconexão</b><span>Antes de desconectar, o app avisa que os check-ins param de chegar até você conectar de novo.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -280,9 +306,9 @@
           <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Agregadores</span><i data-lucide="x"></i></div>
           <div class="segm"><span class="on">Conexões</span><span>Conciliação</span></div>
           <div class="card con">
-            <div class="con-cab"><div class="logo-ag">TP</div><div class="col grow" style="gap:2px"><p class="t3">TotalPass</p><p class="cap muted">Último check-in: Hoje · 07:12</p></div><span class="tag ok sem-ponto">Conectado</span></div>
+            <div class="con-cab"><div class="logo-ag tp">TP</div><div class="col grow" style="gap:2px"><p class="t3">TotalPass</p><p class="cap muted">Último check-in: Hoje · 07:12</p></div><span class="tag ok sem-ponto">Conectado</span></div>
             <div class="linha-ag"><div class="col grow" style="gap:2px"><p class="b2m">Validar o check-in sozinho</p><p class="cap muted">Bateu com uma aula, a gente confirma na TotalPass na hora, sem ninguém tocar.</p></div><span class="toggle on"></span></div>
-            <div class="linha-ag"><div class="col grow" style="gap:2px"><p class="b2m">Publicar as aulas na TotalPass</p><p class="cap muted">As aulas das modalidades aceitas aparecem no app para reservar, de 24h antes até o início. Atualiza a cada 15 min.</p></div><span class="toggle on"></span></div>
+            <div class="linha-ag"><div class="col grow" style="gap:2px"><p class="b2m">Publicar as aulas na TotalPass</p><p class="cap muted">As aulas das modalidades aceitas aparecem no app para reservar, a partir do horário que cada turma abre (padrão 24h antes) até o início. Atualiza a cada 15 min.</p></div><span class="toggle on"></span></div>
           </div>
         </div>
         <div class="ios-veu"><div class="ios-alerta"><div class="tx"><b>Desconectar</b><span>Desconectar a TotalPass? Os check-ins param de chegar aqui até você conectar de novo.</span></div><div class="bt"><span>Cancelar</span><span>Desconectar</span></div></div></div>
@@ -294,8 +320,8 @@
     <!-- 6 -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">6</div>
-        <div class="passo-txt"><b>Conciliação do mês</b><span>Navegue entre os meses (até o atual) e confira as visitas com o extrato de cada portal. A receita é estimada pelo valor por visita.</span></div>
+        <div class="passo-num">7</div>
+        <div class="passo-txt"><b>Conciliação do mês</b><span>Navegue entre os meses (até o atual) e confira as visitas com o extrato de cada portal. A receita é estimada pelo valor por visita. Embaixo, "Reservas do mês" lista as reservas feitas no app da TotalPass e da Wellhub pela data da aula, com quantas vieram, faltaram e foram canceladas.</span></div>
       </div>
       <div class="phone longo"><div class="screen">
         <div class="screen-body corpo12">
@@ -318,6 +344,12 @@
               <div class="vl"><div class="col grow" style="gap:2px"><p class="b2m">Camila Torres</p><p class="cap muted">25/09 · 07:03 · Wellhub · Beach tennis iniciante</p></div><span class="tag erro sem-ponto">Recusada</span></div>
               <div class="vl"><div class="col grow" style="gap:2px"><p class="b2m">Tiago Mendes</p><p class="cap muted">24/09 · 18:40 · TotalPass · Futevôlei intermediário</p></div><span class="tag neutro sem-ponto">Expirada</span></div>
             </div>
+            <div class="card sem-pad">
+              <div class="vlista-cab"><p class="t3">Reservas do mês</p><p class="cap muted">9 reservadas · 5 vieram · 2 faltaram · 2 canceladas</p></div>
+              <div class="vl"><div class="col grow" style="gap:2px"><p class="b2m">Lucas Prado</p><p class="cap muted">28/09 · 07:00 · Wellhub · Beach tennis iniciante</p></div><span class="tag info sem-ponto">Reservada</span></div>
+              <div class="vl"><div class="col grow" style="gap:2px"><p class="b2m">Marina Costa</p><p class="cap muted">28/09 · 07:00 · TotalPass · Beach tennis iniciante</p></div><span class="tag ok sem-ponto">Veio</span></div>
+              <div class="vl"><div class="col grow" style="gap:2px"><p class="b2m">Tiago Mendes</p><p class="cap muted">26/09 · 18:00 · TotalPass · Futevôlei intermediário · cancelada pela arena</p></div><span class="tag neutro sem-ponto">Cancelada</span></div>
+            </div>
           </div>
           <div style="height:12px"></div>
         </div>
@@ -329,8 +361,8 @@
     <!-- 7 -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">7</div>
-        <div class="passo-txt"><b>Aula com gente do agregador</b><span>Na aula aparece quem entrou pelo agregador (com ou sem Desafiaê) e quem reservou e ainda não chegou. Você confirma ou recusa a visita pendente e encaixa o check-in que ficou sem aula.</span></div>
+        <div class="passo-num">8</div>
+        <div class="passo-txt"><b>Aula com gente do agregador</b><span>Na aula aparece quem entrou pelo agregador (com ou sem Desafiaê) e quem reservou e ainda não chegou, com o selo TP ou WH no canto da foto. Você confirma ou recusa a visita pendente e encaixa o check-in que ficou sem aula. Tudo chega sozinho, sem sair e entrar de novo na tela: reserva, cancelamento e check-in feitos no app do agregador aparecem em instantes, com as vagas.</span><span class="ramo">Alternativa</span><span>Com a aula publicada, "Receber reservas pelos agregadores" desligado tira a aula do app deles sem derrubar quem já reservou. "Cancelar reserva" cancela a reserva de alguém: o agregador avisa o aluno e a vaga volta.</span></div>
       </div>
       <div class="phone longo"><div class="screen">
         <div class="screen-body corpo12">
@@ -347,13 +379,14 @@
             <div class="card ins"><div class="col grow" style="gap:2px"><p class="b1m">Ju Castro</p><p class="cap muted">Avulsa</p></div><button class="btn inline sec sm">Marcar chegada</button></div>
           </div>
           <div class="col g8" style="margin-top:8px">
+            <div class="card receber"><div class="col grow" style="gap:2px"><p class="b1m">Receber reservas pelos agregadores</p><p class="cap muted">A aula aparece no app da TotalPass e da Wellhub pra reservar.</p></div><span class="toggle on"></span></div>
             <p class="t3" style="margin-bottom:4px">Pelo agregador (3)</p>
-            <div class="card col"><div class="row top"><div class="col grow" style="gap:2px"><p class="b1m">Marina Costa</p><p class="cap muted">TotalPass · sem app · check-in 07:12</p></div><span class="tag ok sem-ponto">Validada</span></div></div>
+            <div class="card col"><div class="row top" style="gap:12px"><span class="ava-ag"><span class="avatar md">M</span><span class="sel tp">TP</span></span><div class="col grow" style="gap:2px"><p class="b1m">Marina Costa</p><p class="cap muted">TotalPass · sem app · check-in 07:12</p></div><span class="tag ok sem-ponto">Validada</span></div></div>
             <div class="card col">
-              <div class="row top"><div class="col grow" style="gap:2px"><p class="b1m">Paula Nunes</p><p class="cap muted">TotalPass · tem Desafiaê · check-in 07:05</p><p class="cap aviso-cor">O agregador não respondeu. Tente de novo.</p></div><span class="tag aviso sem-ponto">A validar</span></div>
+              <div class="row top" style="gap:12px"><span class="ava-ag"><span class="avatar md">P</span><span class="sel tp">TP</span></span><div class="col grow" style="gap:2px"><p class="b1m">Paula Nunes</p><p class="cap muted">TotalPass · tem Desafiaê · check-in 07:05</p><p class="cap aviso-cor">O agregador não respondeu. Tente de novo.</p></div><span class="tag aviso sem-ponto">A validar</span></div>
               <div class="acoes-ag"><button class="btn contorno sm">Tentar validar de novo</button><button class="btn ter sm">Recusar</button></div>
             </div>
-            <div class="card col"><div class="row top"><div class="col grow" style="gap:2px"><p class="b1m">Lucas Prado</p><p class="cap muted">Wellhub · sem app · reservou pelo agregador</p></div><span class="tag info sem-ponto">Reservou, ainda não chegou</span></div></div>
+            <div class="card col"><div class="row top" style="gap:12px"><span class="ava-ag"><span class="avatar md">L</span><span class="sel wh">WH</span></span><div class="col grow" style="gap:2px"><p class="b1m">Lucas Prado</p><p class="cap muted">Wellhub · sem app</p></div><span class="tag info sem-ponto">Reservou, ainda não chegou</span></div><div class="acoes-ag"><button class="btn ter sm">Cancelar reserva</button></div></div>
           </div>
           <div class="card fora" style="margin-top:8px">
             <div class="row" style="gap:8px"><i data-lucide="clock" style="width:18px;height:18px;color:var(--warning)"></i><p class="b1m">1 check-in sem aula</p></div>
@@ -375,10 +408,21 @@
 
     <div class="seta"></div>
 
+    <!-- 7b topo da aula -->
+    <div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">9</div>
+        <div class="passo-txt"><b>A cara nova da aula</b><span>No topo, a data em bloco, o horário, a modalidade com o mascote, o professor, a quadra e a barra de vagas, que já soma quem vem pelo agregador. Cada inscrito tem a foto e um selo no canto: chapéu laranja para aluno da turma, ingresso escuro para avulso. Quem vem pelo agregador e tem conta no Desafiaê também aparece com a foto.</span></div>
+      </div>
+      <div class="phone print"><div class="screen"><img src="../img/prints/agregadores-aula/01-aula-topo.jpg" alt="Aula de Futevôlei de sexta, 27 de novembro, 19:00 às 20:00, com Bruno Sales na Quadra 4, mascote do futevôlei e a barra 5/8 vagas; inscritos Aline Moura e Fernanda Lopes com o selo de avulsa e Diego Farias e Gustavo Rocha com o selo de aluno e Plano em dia"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
     <!-- 8 -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">8</div>
+        <div class="passo-num">10</div>
         <div class="passo-txt"><b>Meus atletas, aba Agregador</b><span>Com agregador conectado, "Meus atletas" ganha a aba "Agregador": quem veio pela TotalPass ou Wellhub, visitas no mês, turmas e o que ainda espera a sua resposta.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -403,7 +447,7 @@
     <!-- 9 -->
     <div class="passo">
       <div class="passo-cab">
-        <div class="passo-num">9</div>
+        <div class="passo-num">11</div>
         <div class="passo-txt"><b>Agregadores sem Elite</b><span class="ramo">Alternativa</span><span>Fora do plano Elite, a tela mostra o cadeado. Professor e atendente veem só o aviso, sem botão.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -443,9 +487,10 @@
               <div class="col g16">
                 <div class="wcol">
                   <div class="card con">
-                    <div class="con-cab"><div class="logo-ag">TP</div><div class="col grow" style="gap:2px"><p class="t3">TotalPass</p><p class="cap muted">Último check-in: Hoje · 07:12</p></div><span class="tag ok sem-ponto">Conectado</span></div>
+                    <div class="con-cab"><div class="logo-ag tp">TP</div><div class="col grow" style="gap:2px"><p class="t3">TotalPass</p><p class="cap muted">Último check-in: Hoje · 07:12</p></div><span class="tag ok sem-ponto">Conectado</span></div>
                     <div class="linha-ag"><div class="col grow" style="gap:2px"><p class="b2m">Validar o check-in sozinho</p><p class="cap muted">Bateu com uma aula, a gente confirma na TotalPass na hora, sem ninguém tocar.</p></div><span class="toggle on"></span></div>
-                    <div class="linha-ag"><div class="col grow" style="gap:2px"><p class="b2m">Publicar as aulas na TotalPass</p><p class="cap muted">As aulas das modalidades aceitas aparecem no app para reservar, de 24h antes até o início. Atualiza a cada 15 min.</p><p class="cap muted">Última publicação: Hoje · 07:15</p></div><span class="toggle on"></span></div>
+                    <div class="linha-ag"><div class="col grow" style="gap:2px"><p class="b2m">Publicar as aulas na TotalPass</p><p class="cap muted">As aulas das modalidades aceitas aparecem no app para reservar, a partir do horário que cada turma abre (padrão 24h antes) até o início. Atualiza a cada 15 min.</p><p class="cap muted">Última publicação: Hoje · 07:15</p></div><span class="toggle on"></span></div>
+            <div class="linha-ag"><div class="col grow" style="gap:2px"><p class="b2m">Confirmar reservas pelo Desafiaê</p><p class="cap muted">A TotalPass espera o Desafiaê conferir a vaga antes de confirmar.</p></div><span class="toggle on"></span></div>
                     <div class="preco-ag">
                       <div class="col" style="gap:2px"><p class="b2m">Quanto você recebe por visita</p><p class="cap muted">Só pra estimar a receita. O repasse é o agregador quem faz.</p></div>
                       <div class="row"><div class="input grow" style="max-width:220px">22,00</div><button class="btn inline contorno">Salvar</button></div>
@@ -453,9 +498,9 @@
                     <div class="acoes-ag"><button class="btn contorno">Testar conexão</button><button class="btn ter">Desconectar</button></div>
                   </div>
                   <div class="card con">
-                    <div class="con-cab"><div class="logo-ag">WH</div><div class="col grow" style="gap:2px"><p class="t3">Wellhub</p><p class="cap muted">Último check-in: Hoje · 06:58</p></div><span class="tag ok sem-ponto">Conectado</span></div>
+                    <div class="con-cab"><div class="logo-ag wh">WH</div><div class="col grow" style="gap:2px"><p class="t3">Wellhub</p><p class="cap muted">Último check-in: Hoje · 06:58</p></div><span class="tag ok sem-ponto">Conectado</span></div>
                     <div class="linha-ag"><div class="col grow" style="gap:2px"><p class="b2m">Validar o check-in sozinho</p><p class="cap muted">Bateu com uma aula, a gente confirma na Wellhub na hora, sem ninguém tocar.</p></div><span class="toggle on"></span></div>
-                    <div class="linha-ag"><div class="col grow" style="gap:2px"><p class="b2m">Publicar as aulas na Wellhub</p><p class="cap muted">As aulas das modalidades aceitas aparecem no app para reservar, de 24h antes até o início. Atualiza a cada 15 min.</p></div><span class="toggle"></span></div>
+                    <div class="linha-ag"><div class="col grow" style="gap:2px"><p class="b2m">Publicar as aulas na Wellhub</p><p class="cap muted">As aulas das modalidades aceitas aparecem no app para reservar, a partir do horário que cada turma abre (padrão 24h antes) até o início. Atualiza a cada 15 min.</p></div><span class="toggle"></span></div>
                     <div class="preco-ag">
                       <div class="col" style="gap:2px"><p class="b2m">Quanto você recebe por visita</p><p class="cap muted">Só pra estimar a receita. O repasse é o agregador quem faz.</p></div>
                       <div class="row"><div class="input grow" style="max-width:220px">25,00</div><button class="btn inline contorno">Salvar</button></div>
@@ -527,7 +572,7 @@
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">3</div>
-        <div class="passo-txt"><b>Aula no painel</b><span>Inscritos e a seção do agregador ficam na coluna principal; vagas e ações da aula, na lateral.</span></div>
+        <div class="passo-txt"><b>Aula no painel</b><span>Inscritos e a seção do agregador ficam na coluna principal; vagas e ações da aula, na lateral. Aqui também a aula se atualiza sozinha, e dá para tirar a aula do app do agregador e cancelar uma reserva.</span></div>
       </div>
       <div class="browser-wrap"><div class="browser longo">
         <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>app.desafiae.com/arena-class-session/beach-tennis-iniciante-2809</div></div>
@@ -544,13 +589,14 @@
                     <div class="card ins"><div class="col grow" style="gap:2px"><p class="b1m">Ju Castro</p><p class="cap muted">Avulsa</p></div><button class="btn inline sec sm">Marcar chegada</button></div>
                   </div>
                   <div class="col g8">
+                    <div class="card receber"><div class="col grow" style="gap:2px"><p class="b1m">Receber reservas pelos agregadores</p><p class="cap muted">A aula aparece no app da TotalPass e da Wellhub pra reservar.</p></div><span class="toggle on"></span></div>
                     <p class="t3" style="margin-bottom:4px">Pelo agregador (3)</p>
-                    <div class="card col"><div class="row top"><div class="col grow" style="gap:2px"><p class="b1m">Marina Costa</p><p class="cap muted">TotalPass · sem app · check-in 07:12</p></div><span class="tag ok sem-ponto">Validada</span></div></div>
+                    <div class="card col"><div class="row top" style="gap:12px"><span class="ava-ag"><span class="avatar md">M</span><span class="sel tp">TP</span></span><div class="col grow" style="gap:2px"><p class="b1m">Marina Costa</p><p class="cap muted">TotalPass · sem app · check-in 07:12</p></div><span class="tag ok sem-ponto">Validada</span></div></div>
                     <div class="card col">
-                      <div class="row top"><div class="col grow" style="gap:2px"><p class="b1m">Paula Nunes</p><p class="cap muted">TotalPass · tem Desafiaê · check-in 07:05</p><p class="cap aviso-cor">O agregador não respondeu. Tente de novo.</p></div><span class="tag aviso sem-ponto">A validar</span></div>
+                      <div class="row top" style="gap:12px"><span class="ava-ag"><span class="avatar md">P</span><span class="sel tp">TP</span></span><div class="col grow" style="gap:2px"><p class="b1m">Paula Nunes</p><p class="cap muted">TotalPass · tem Desafiaê · check-in 07:05</p><p class="cap aviso-cor">O agregador não respondeu. Tente de novo.</p></div><span class="tag aviso sem-ponto">A validar</span></div>
                       <div class="acoes-ag"><button class="btn contorno sm">Tentar validar de novo</button><button class="btn ter sm">Recusar</button></div>
                     </div>
-                    <div class="card col"><div class="row top"><div class="col grow" style="gap:2px"><p class="b1m">Lucas Prado</p><p class="cap muted">Wellhub · sem app · reservou pelo agregador</p></div><span class="tag info sem-ponto">Reservou, ainda não chegou</span></div></div>
+                    <div class="card col"><div class="row top" style="gap:12px"><span class="ava-ag"><span class="avatar md">L</span><span class="sel wh">WH</span></span><div class="col grow" style="gap:2px"><p class="b1m">Lucas Prado</p><p class="cap muted">Wellhub · sem app</p></div><span class="tag info sem-ponto">Reservou, ainda não chegou</span></div><div class="acoes-ag"><button class="btn ter sm">Cancelar reserva</button></div></div>
                   </div>
                   <div class="card fora">
                     <div class="row" style="gap:8px"><i data-lucide="clock" style="width:18px;height:18px;color:var(--warning)"></i><p class="b1m">1 check-in sem aula</p></div>
@@ -644,7 +690,11 @@
     <details><summary>E se o check-in não bater com nenhuma aula?</summary><p>Se não houver aula da modalidade aceita começando até 15 min antes ou depois, o check-in fica "sem aula". A equipe encaixa numa aula ou recusa, e o professor da turma é avisado.</p></details>
     <details><summary>Quanto tempo leva para conectar a Wellhub?</summary><p>Na Wellhub você envia o pedido com o Gym ID, e ele fica aguardando por até 5 dias úteis. A TotalPass conecta na hora, com a API Key.</p></details>
     <details><summary>O valor das visitas entra no meu "Recebido"?</summary><p>Não. O valor por visita é só estimativa, porque quem paga é o agregador, fora do Mercado Pago. Use a conciliação do mês para conferir com o extrato de cada portal.</p></details>
-    <details><summary>Quando a aula publicada no agregador abre para reserva?</summary><p>24h antes do início, e fecha quando a aula começa. A reserva só é confirmada se houver vaga.</p></details>
+    <details><summary>Quando a aula publicada no agregador abre para reserva?</summary><p>Quando a turma abre para agendar: 24 horas antes (o padrão), ou 2, 3 ou 7 dias antes, conforme "Abre pra agendar" no cadastro da turma. Fecha quando a aula começa, e a reserva só é confirmada se houver vaga.</p></details>
+    <details><summary>Quero parar de receber reservas numa aula sem cancelar quem já reservou. Dá?</summary><p>Dá. Na aula, desligue "Receber reservas pelos agregadores": a aula sai do app da TotalPass e da Wellhub, quem já reservou continua e reserva nova é recusada. Ligue de novo para a aula voltar.</p></details>
+    <details><summary>Como cancelo a reserva de um aluno do agregador?</summary><p>Na aula, toque em "Cancelar reserva" na linha dele. O agregador avisa o aluno e a vaga volta para a turma.</p></details>
+    <details><summary>Mudei o horário da aula. Preciso mexer no app do agregador?</summary><p>Não. A publicação acompanha a aula editada (horário, professor, nome e janela) e publica de novo a aula que tiver sumido do lado do agregador.</p></details>
+    <details><summary>Por que não consigo conectar a Wellhub?</summary><p>A integração com a Wellhub está em ajuste e chega em breve. Por enquanto o card mostra "Em ajuste" e não dá para conectar. A TotalPass conecta normalmente.</p></details>
   </div>
 </section>
 
