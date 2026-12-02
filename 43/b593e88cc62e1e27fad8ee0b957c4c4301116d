@@ -1,0 +1,21 @@
+privacidade.html
+  s_dee0c609316d4a::t_9ab03e5d0d6756 52,86
+regras.html
+  s_dee0c609316d4a::t_d07022cf193db0 656,721-734
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "43b593e88cc62e1e27fad8ee0b957c4c4301116d",
+  "prompts": {},
+  "sessions": {
+    "s_dee0c609316d4a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "26e385f5-3984-471f-9a50-744ffe3986b5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
