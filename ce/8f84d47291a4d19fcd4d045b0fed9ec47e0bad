@@ -1,0 +1,21 @@
+manual/arena/agregadores.html
+  s_420401923ca5f7::t_65a1efaf461d5a 113,690
+regras.html
+  s_420401923ca5f7::t_1dae1aa9ca566d 842
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "ce8f84d47291a4d19fcd4d045b0fed9ec47e0bad",
+  "prompts": {},
+  "sessions": {
+    "s_420401923ca5f7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b8f1fbef-36b8-4c54-8586-4a9e8761bdbd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
