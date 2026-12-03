@@ -1,0 +1,21 @@
+regras.html
+  s_f2fc9d92e00e8d::t_5770f157b643ff 461-475,895-896
+vercel.json
+  s_f2fc9d92e00e8d::t_18d57661376d8c 108-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "f7c4d98e373f62af9bb035b39d843ebc8eb91602",
+  "prompts": {},
+  "sessions": {
+    "s_f2fc9d92e00e8d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "780184e3-faa1-44fd-9d09-9fa960e82ff7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
