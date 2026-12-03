@@ -106,6 +106,17 @@
       "destination": "/abrir"
     },
     {
+      "source": "/entrada/:id",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|Slackbot|Discordbot|LinkedInBot|SkypeUriPreview|redditbot|Iframely|vkShare|Applebot).*"
+        }
+      ],
+      "destination": "https://ckgxcylcnkqdhalsrptz.supabase.co/functions/v1/tournament-og?id=:id"
+    },
+    {
       "source": "/temporada/:id",
       "has": [
         {
