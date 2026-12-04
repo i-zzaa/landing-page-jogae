@@ -1,0 +1,21 @@
+regras.html
+  s_7e3f83dae34408::t_3573ecd797d310 374-380
+tutoriais/arbitro.html
+  s_7e3f83dae34408::t_079908888a4b48 1-96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "2246cc764083bab1a210d8393faff40adb6deb84",
+  "prompts": {},
+  "sessions": {
+    "s_7e3f83dae34408": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "488cea29-cf08-4891-bf06-bc0aee40e094",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
