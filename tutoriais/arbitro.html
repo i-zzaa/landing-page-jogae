@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tutorial do árbitro do Desafiaê: como marcar o placar do torneio pela mesa do placar e com o celular bloqueado." />
+  <meta name="theme-color" content="#ff6a00" />
+  <title>Tutorial do árbitro — Desafiaê</title>
+  <link rel="canonical" href="https://desafiae.com/tutoriais/arbitro" />
+  <meta property="og:title" content="Tutorial do árbitro — Desafiaê" />
+  <meta property="og:description" content="Dois vídeos curtos pra marcar o placar do torneio sem erro." />
+  <meta property="og:image" content="https://desafiae.com/assets/tutoriais/mesa-v1.jpg" />
+  <link rel="icon" href="/assets/logo-simplificada.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    /* Chat da equipe do torneio (0497): o link fixado no topo do chat abre aqui.
+       Vídeo novo entra nesta página com nome novo (assets/tutoriais/*-vN.mp4),
+       porque /assets fica em cache por um ano. */
+    body{background:#fcfbfa}
+    .tut-hero{padding:130px 0 28px}
+    .tut-hero .container,.tut-body .container,.tut-foot .container{max-width:980px}
+    .tut-hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;letter-spacing:-.04em;margin:16px 0 10px}
+    .tut-hero p{font-size:17px;color:#626262;max-width:620px;margin:0}
+    .tut-body{padding:8px 0 80px}
+    .tut-list{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .tut-card{background:#1f1f1f;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:220px 1fr;scroll-margin-top:110px}
+    .tut-card video{width:100%;aspect-ratio:9/16;display:block;background:#101010;object-fit:cover}
+    .tut-card .txt{padding:22px;display:grid;align-content:center;gap:8px;color:#fff}
+    .tut-card h2{font-size:20px;margin:0;letter-spacing:-.02em}
+    .tut-card .dur{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+    .tut-card p{margin:0;color:#c8c8c8;font-size:14px;line-height:1.55}
+    .tut-foot{border-top:1px solid var(--border);padding:26px 0 60px;font-size:13px;color:#777}
+    .tut-foot a{color:var(--orange);font-weight:600}
+    @media(max-width:900px){.tut-list{grid-template-columns:1fr}}
+    @media(max-width:640px){
+      .tut-hero{padding-top:100px}
+      .tut-card{grid-template-columns:1fr}
+      .tut-card .txt{padding:14px 16px 18px}
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="Desafiaê - início">
+        <img src="/assets/logo-completa.png" alt="Logo Desafiaê" />
+      </a>
+      <a class="btn btn-sm btn-secondary" href="/">Voltar ao site</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="tut-hero">
+      <div class="container">
+        <span class="eyebrow"><span class="dot"></span> Equipe do torneio</span>
+        <h1>Tutorial do árbitro</h1>
+        <p>Dois vídeos curtos pra marcar o placar do torneio sem erro: pela mesa do placar e com o celular bloqueado.</p>
+      </div>
+    </section>
+
+    <section class="tut-body">
+      <div class="container tut-list">
+        <article class="tut-card" id="mesa">
+          <video controls playsinline preload="metadata" poster="/assets/tutoriais/mesa-v1.jpg">
+            <source src="/assets/tutoriais/mesa-v1.mp4" type="video/mp4" />
+          </video>
+          <div class="txt">
+            <span class="dur">57 s</span>
+            <h2>Mesa do placar</h2>
+            <p>Onde achar a mesa, marcar ponto, desfazer o que entrou errado, fechar o jogo e ver a chave andar sozinha.</p>
+          </div>
+        </article>
+        <article class="tut-card" id="bloqueio">
+          <video controls playsinline preload="metadata" poster="/assets/tutoriais/bloqueio-v1.jpg">
+            <source src="/assets/tutoriais/bloqueio-v1.mp4" type="video/mp4" />
+          </video>
+          <div class="txt">
+            <span class="dur">38 s</span>
+            <h2>Tela de bloqueio</h2>
+            <p>Marcar o placar com o celular bloqueado, sem abrir o app e sem tirar o olho do jogo.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tut-foot">
+    <div class="container">
+      Dúvida no dia do torneio? Fale com a organização no chat da equipe, no app. · <a href="/regras">Regras do Desafiaê</a>
+    </div>
+  </footer>
+</body>
+</html>
