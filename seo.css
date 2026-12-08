@@ -1,0 +1,57 @@
+/* Páginas de busca (/beach-tennis, /padel, /futevolei, /sistema-de-torneio,
+   /assessoria-de-corrida, /fotos-de-eventos): topo, chamada e rodapé vêm do
+   lp.css; aqui só os blocos de conteúdo delas. */
+.lp-hero.busca .corpo { grid-template-columns: 1.1fr .9fr; }
+.lp-hero.busca h1 { font-size: 60px; line-height: 66px; }
+.lp-hero.busca .lead { color: var(--text-inverse-muted); }
+.lp-hero.busca .cena { height: 560px; }
+.lp-hero.busca .cena.masc img { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 92%; width: auto; max-width: none; }
+
+.lp-topicos { padding-block: 104px; }
+.lp-topicos .cab { display: grid; gap: 16px; max-width: 760px; }
+.lp-topicos .grade { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.lp-topicos .c { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 28px; display: grid; gap: 12px; align-content: start; }
+.lp-topicos .c .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--primary-wash); color: var(--primary); display: grid; place-items: center; }
+.lp-topicos .c .ico svg { width: 22px; height: 22px; }
+.lp-topicos .c h3 { font: 700 20px/26px var(--font); letter-spacing: -.01em; }
+.lp-topicos .c p { font: 400 15px/24px var(--font); color: #5c5c5c; }
+
+.lp-regra { padding-block: 96px; }
+.lp-regra .grade { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
+.lp-regra .itens { display: grid; gap: 0; }
+.lp-regra .it { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding-block: 20px; border-top: 1px solid var(--linha); }
+.lp-regra .it:first-child { border-top: 0; padding-top: 0; }
+.lp-regra .it .n { font: 700 28px/32px var(--font); color: var(--primary); }
+.lp-regra .it h3 { font: 600 18px/24px var(--font); }
+.lp-regra .it p { margin-top: 6px; font: 400 15px/24px var(--font); color: var(--text-inverse-muted); }
+
+.lp-faq { padding-block: 104px; }
+.lp-faq .grade { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: start; }
+.lp-faq details { border-top: 1px solid var(--border); padding-block: 20px; }
+.lp-faq details:last-child { border-bottom: 1px solid var(--border); }
+.lp-faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; font: 600 17px/24px var(--font); }
+.lp-faq summary::-webkit-details-marker { display: none; }
+.lp-faq summary::after { content: "+"; color: var(--primary); font: 600 22px/24px var(--font); flex: none; }
+.lp-faq details[open] summary::after { content: "–"; }
+.lp-faq details p { margin-top: 10px; font: 400 15px/24px var(--font); color: #5c5c5c; max-width: 64ch; }
+.lp-faq details a { color: var(--primary); font-weight: 600; }
+
+.lp-veja { padding-block: 0 104px; }
+.lp-veja .links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+.lp-veja .links a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font: 500 14px/20px var(--font); }
+.lp-veja .links a svg { width: 16px; height: 16px; color: var(--primary); }
+
+@container lp (max-width: 1000px) {
+  .lp-topicos .grade { grid-template-columns: 1fr 1fr; }
+  .lp-regra .grade, .lp-faq .grade { grid-template-columns: 1fr; gap: 32px; }
+}
+@container lp (max-width: 720px) {
+  .lp-hero.busca .corpo { grid-template-columns: 1fr; }
+  .lp-hero.busca h1 { font-size: 40px; line-height: 44px; }
+  .lp-hero.busca .cena { height: 460px; }
+  .lp-topicos, .lp-faq { padding-block: 64px; }
+  .lp-regra { padding-block: 64px; }
+  .lp-veja { padding-block: 0 64px; }
+  .lp-topicos .grade { grid-template-columns: 1fr; }
+  .lp-topicos .c { padding: 22px; }
+}

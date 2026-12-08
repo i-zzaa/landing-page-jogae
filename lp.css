@@ -175,7 +175,7 @@ body { margin: 0; background: var(--background); color: var(--text); font-family
 
 /* ---------- rodapé ---------- */
 .lp-rodape { background: var(--g); color: var(--text-inverse-muted); padding-block: 56px 32px; font: 400 14px/22px var(--font); }
-.lp-rodape .grade { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; }
+.lp-rodape .grade { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 32px; }
 .lp-rodape .logo { display: flex; align-items: center; gap: 10px; font: 700 20px/24px var(--font); color: #fff; }
 .lp-rodape .logo img { height: 30px; width: auto; }
 .lp-rodape .lema { margin-top: 12px; }
