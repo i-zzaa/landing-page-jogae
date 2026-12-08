@@ -3,7 +3,6 @@
    lp.css; aqui só os blocos de conteúdo delas. */
 .lp-hero.busca .corpo { grid-template-columns: 1.1fr .9fr; }
 .lp-hero.busca h1 { font-size: 60px; line-height: 66px; }
-.lp-hero.busca .lead { color: var(--text-inverse-muted); }
 .lp-hero.busca .cena { height: 560px; }
 .lp-hero.busca .cena.masc img { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 92%; width: auto; max-width: none; }
 

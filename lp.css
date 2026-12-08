@@ -64,7 +64,7 @@ body { margin: 0; background: var(--background); color: var(--text); font-family
 .lp-hero .pilula { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); font: 500 13px/18px var(--font); color: var(--text-inverse-muted); }
 .lp-hero .pilula b { background: var(--primary); color: #fff; border-radius: 999px; padding: 2px 10px; font-weight: 600; }
 .lp-hero h1 { font: 700 68px/72px var(--font); letter-spacing: -.035em; margin-top: 24px; text-wrap: balance; }
-.lp-hero .lead { margin-top: 24px; }
+.lp-hero .lead { margin-top: 24px; color: var(--text-inverse-muted); }
 .lp-hero .lojas { margin-top: 36px; }
 .lp-hero .miudo { margin-top: 20px; font: 400 13px/20px var(--font); color: #9a9a9a; display: flex; gap: 8px; align-items: center; }
 .lp-hero .miudo svg { width: 16px; height: 16px; color: var(--primary); }
