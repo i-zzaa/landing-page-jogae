@@ -1,0 +1,19 @@
+regras.html
+  s_4ff9c265cbf449::t_2a81e7510a9708 296
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "c87795d6fb332b41866a1982c9708f105a1faed3",
+  "prompts": {},
+  "sessions": {
+    "s_4ff9c265cbf449": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "de5db8b2-68cf-4382-ab19-d8de2a3fa475",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
