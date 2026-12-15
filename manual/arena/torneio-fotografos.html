@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Torneio: fotógrafos · Manual do Desafiaê</title>
+<meta name="claude:search" content="Protótipo do Desafiaê: na Mesa do placar do torneio, a organização e o moderador pausam uma quadra, retomam ou passam a quadra pra outra categoria. Telas de celular e navegador, com as confirmações e os casos de jogo em andamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.28.0/dist/umd/lucide.min.js"></script>
+<style>
+  .topo, .intro, .trilho-fluxo { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  .screen-body.lista { padding: 0; gap: 0; }
+  .app-hdr { display: flex; align-items: center; gap: 12px; padding: 8px 20px; min-height: 48px; }
+  .app-hdr > i, .app-hdr > svg { width: 24px; height: 24px; }
+  .app-hdr .titulo { flex: 1; text-align: center; margin-right: 24px; font: 600 18px/26px var(--font); }
+  .corpo { padding: 12px 20px 40px; display: flex; flex-direction: column; gap: 16px; }
+  .btn { font-weight: 500; } .btn.out { background: var(--surface); color: var(--text); border: 1px solid var(--border); } .btn.sec { background: var(--surface); color: var(--primary); border: 1px solid var(--primary); }
+  .btn svg { width: 18px; height: 18px; } .btn.off { opacity: .5; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; } .btns .btn { width: auto; flex: 1 1 130px; font-size: 14px; white-space: nowrap; }
+  
+  .rot { font: 500 12px/16px var(--font); color: var(--text-muted); text-transform: uppercase; margin-bottom: -8px; }
+  .quadras { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+  .q { display: flex; align-items: center; gap: 8px; padding: 12px 16px; } .q + .q { border-top: 1px solid var(--border); }
+  .q > svg { width: 18px; height: 18px; color: var(--text-muted); flex: none; } .q p { margin: 0; } .q.sel { background: var(--primary-wash); }
+  .q.off { opacity: .5; } .q .radio { width: 20px; height: 20px; }
+  .q.parada { background: var(--warning-soft); }
+  .minha { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 12px; background: var(--secondary); color: #fff; font: 500 14px/20px var(--font); }
+  .minha svg { width: 18px; height: 18px; color: var(--primary-tint); } .minha b { font-weight: 500; color: var(--primary-tint); margin-left: auto; }
+  .mesa { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); overflow: hidden; }
+  .mesa-t { background: var(--secondary); color: #fff; padding: 12px 16px; display: flex; gap: 8px; align-items: center; justify-content: space-between; font: 500 14px/20px var(--font); }
+  .mesa-t span { font: 400 12px/16px var(--font); color: var(--primary-tint); white-space: nowrap; }
+  .mesa-t { padding: 4px 16px; } .mesa-t .est { display: block; }
+  .ops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .op { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font: 500 14px/20px var(--font); } .op svg { width: 20px; height: 20px; color: var(--primary); flex: none; } .op.larga { grid-column: 1 / -1; }
+  .mesa-t { padding-right: 4px; } .mesa-t .hist { width: 44px; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #fff; background: rgba(255,255,255,.16); flex: none; } .mesa-t .hist svg { width: 20px; height: 20px; }
+  .ev { display: flex; gap: 12px; padding: 10px 16px; } .ev + .ev { border-top: 1px solid var(--border); } .ev .h { width: 40px; flex: none; font: 500 12px/20px var(--font); color: var(--text-muted); } .ev p { margin: 0; } .ev .p { font: 600 14px/20px var(--font); color: var(--primary); white-space: nowrap; } .ev.info { background: var(--primary-wash); } .ev.info svg { width: 16px; height: 16px; color: var(--primary); flex: none; margin-top: 2px; }
+  .placar { display: flex; align-items: center; text-align: center; } .placar > div { flex: 1; } .placar .num { font: 600 44px/52px var(--font); } .placar p { margin: 0; }
+  .pontos { display: flex; gap: 8px; } .pontos .btn { height: 64px; font-size: 18px; }
+  .mesa-c { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .vs { display: flex; align-items: center; gap: 8px; text-align: center; font: 500 16px/24px var(--font); } .vs > * { flex: 1; } .vs i { flex: none; font: 600 18px/26px var(--font); color: var(--text-muted); }
+  .centro { text-align: center; }
+  .folha { position: absolute; left: 0; right: 0; bottom: 0; background: var(--background); border-radius: 20px 20px 0 0; padding: 20px 20px 40px; z-index: 8; display: flex; flex-direction: column; gap: 16px; }
+  .cab { display: flex; align-items: flex-start; gap: 12px; } .cab > svg { width: 24px; height: 24px; }
+  .acao { display: flex; align-items: center; gap: 12px; padding: 12px 0; } .acao + .acao { border-top: 1px solid var(--border); }
+  .ac-ic { width: 40px; height: 40px; border-radius: 12px; background: var(--primary-wash); color: var(--primary); display: flex; align-items: center; justify-content: center; flex: none; } .ac-ic svg { width: 20px; height: 20px; }
+  .av { display: flex; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--info-soft); } .av svg { width: 16px; height: 16px; color: var(--info); flex: none; margin-top: 2px; }
+  .av.at { background: var(--warning-soft); } .av.at svg { color: var(--warning); }
+ 
+  .modal-card { position: absolute; z-index: 8; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 560px; background: var(--background); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .bloco-dec { max-width: 1180px; margin: 0 auto 64px; padding: 0 24px; } .bloco-dec ol { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; line-height: 22px; } .bloco-dec em { font-style: normal; color: #666; }
+  @media (max-width: 600px) { .intro h1 { font-size: 26px; line-height: 34px; } }
+</style>
+</head><body>
+<header id="proto" data-lado="arena" data-fluxo="torneio-fotografos"></header>
+<section class="intro">
+  <div class="lado"></div>
+  <h1>Torneio: fotógrafos</h1>
+  <p>Qualquer fotógrafo pode publicar fotos do seu torneio. Aqui você vê quem publicou e decide quem aparece na página do torneio.</p>
+  <ul class="regras">
+    <li>Aparece todo fotógrafo com pasta publicada do torneio, com quantas fotos e vídeos tem e se a pasta é de venda ou grátis. Rascunho não aparece.</li>
+    <li>Só a organização (a arena e o organizador do torneio) vê a lista e remove. O moderador, não.</li>
+    <li>Remover tira da página do torneio as pastas de hoje e as que a pessoa publicar depois.</li>
+    <li>A pasta não é apagada: o link continua no ar, e quem comprou continua baixando.</li>
+    <li>O fotógrafo recebe um aviso quando sai e quando volta.</li>
+  </ul>
+  <div class="plataforma"></div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular"><div class="passos">
+<div class="passo"><div class="passo-cab"><div class="passo-num">1</div><div class="passo-txt"><b>Abra a lista</b><span>Em "Gerenciar torneio", toque em "Fotógrafos do torneio". No computador, ela fica no painel do torneio.</span></div></div><div class="phone"><div class="screen"><div class="screen-body lista"><div class="app-hdr"><i data-lucide="arrow-left"></i><span class="titulo">Gerenciar torneio</span></div><div class="corpo"><div class="acao"><span class="ac-ic"><i data-lucide="camera"></i></span><div class="grow"><p class="b1m" style="margin:0">Fotógrafos do torneio</p><p class="cap muted" style="margin:0">Quem publicou fotos do torneio</p></div><i data-lucide="chevron-right" style="width:18px;height:18px"></i></div></div></div></div></div></div>
+<div class="seta"></div>
+<div class="passo"><div class="passo-cab"><div class="passo-num">2</div><div class="passo-txt"><b>Quem publicou</b><span>"Ver fotos" abre a pasta. "Remover" pede confirmação antes de tirar da página.</span></div></div><div class="phone"><div class="screen"><div class="screen-body lista"><div class="app-hdr"><i data-lucide="arrow-left"></i><span class="titulo">Fotógrafos do torneio</span></div><div class="corpo"><p class="b2 muted" style="margin:0">Todo fotógrafo que publica fotos deste torneio aparece aqui. Você pode remover quem não deve aparecer na página do torneio.</p><div class="card"><div style="display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:50%;background:var(--primary-wash);color:var(--primary);display:grid;place-items:center;font:600 16px/24px var(--font);flex:none">L</span><div class="grow"><p class="b1m" style="margin:0">Lia Porto</p><p class="cap muted" style="margin:0">312 fotos · 8 vídeos · Venda</p></div></div><div class="pontos" style="margin-top:12px"><button class="btn sec" style="height:44px;font-size:14px">Ver fotos</button><button class="btn sec" style="height:44px;font-size:14px">Remover</button></div></div><div class="card"><div style="display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:50%;background:var(--primary-wash);color:var(--primary);display:grid;place-items:center;font:600 16px/24px var(--font);flex:none">O</span><div class="grow"><p class="b1m" style="margin:0">Otto Viana</p><p class="cap muted" style="margin:0">96 fotos · Grátis</p></div></div><div class="pontos" style="margin-top:12px"><button class="btn sec" style="height:44px;font-size:14px">Ver fotos</button><button class="btn sec" style="height:44px;font-size:14px">Remover</button></div></div></div></div></div></div></div>
+<div class="seta"></div>
+<div class="passo"><div class="passo-cab"><div class="passo-num">3</div><div class="passo-txt"><b>Removido</b><span>A pessoa continua na lista, marcada. "Mostrar" desfaz.</span></div></div><div class="phone"><div class="screen"><div class="screen-body lista"><div class="app-hdr"><i data-lucide="arrow-left"></i><span class="titulo">Fotógrafos do torneio</span></div><div class="corpo"><p class="b2 muted" style="margin:0">Todo fotógrafo que publica fotos deste torneio aparece aqui. Você pode remover quem não deve aparecer na página do torneio.</p><div class="card"><div style="display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:50%;background:var(--primary-wash);color:var(--primary);display:grid;place-items:center;font:600 16px/24px var(--font);flex:none">L</span><div class="grow"><p class="b1m" style="margin:0">Lia Porto</p><p class="cap muted" style="margin:0">312 fotos · 8 vídeos · Venda</p></div></div><div class="pontos" style="margin-top:12px"><button class="btn sec" style="height:44px;font-size:14px">Ver fotos</button><button class="btn sec" style="height:44px;font-size:14px">Remover</button></div></div><div class="card"><div style="display:flex;gap:12px;align-items:center"><span style="width:44px;height:44px;border-radius:50%;background:var(--primary-wash);color:var(--primary);display:grid;place-items:center;font:600 16px/24px var(--font);flex:none">O</span><div class="grow"><p class="b1m" style="margin:0">Otto Viana</p><p class="cap muted" style="margin:0">96 fotos · Grátis</p><p class="capm" style="margin:0;color:var(--warning)">Removido da página do torneio</p></div></div><div class="pontos" style="margin-top:12px"><button class="btn sec" style="height:44px;font-size:14px">Ver fotos</button><button class="btn sec" style="height:44px;font-size:14px">Mostrar</button></div></div></div></div></div></div></div>
+</div></section>
+
+<section class="duvidas">
+  <h2>Dúvidas comuns</h2>
+  <div class="lista">
+    <details><summary>Removi por engano. Tem volta?</summary><p>Tem. Toque em "Mostrar", e as fotos voltam para a página do torneio.</p></details>
+    <details><summary>Consigo apagar as fotos?</summary><p>Não. O conteúdo é do fotógrafo e pode já ter sido vendido. Você só tira da página do torneio.</p></details>
+    <details><summary>O fotógrafo precisa da minha aprovação para publicar?</summary><p>Não. Ele publica direto, e você remove se não quiser que ele apareça na página.</p></details>
+  </div>
+</section>
+
+<script src="../kit.js"></script>
+</body>
+</html>

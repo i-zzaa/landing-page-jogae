@@ -22,6 +22,8 @@
       ['torneio-substituir', 'Torneio: substituir um atleta'],
       ['torneio-jogos', 'Torneio: o dia dos jogos'],
       ['torneio-mesa', 'Torneio: mesa do placar e árbitros'],
+      ['torneio-mesa-pausar', 'Torneio: pausar a quadra'],
+      ['torneio-fotografos', 'Torneio: fotógrafos'],
       ['torneio-equipe-chat', 'Chat da equipe do torneio'],
       ['entrada-publico', 'Entrada do público'],
       ['prova', 'Prova de corrida'],

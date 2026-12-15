@@ -93,7 +93,80 @@
   .chv .ln b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .outra{min-width:0}.outra .grow{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.outra .pl{flex:none}</style>
 
-</head>
+<style>.pz .topo, .pz .intro, .pz .trilho-fluxo { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+.pz .screen-body.lista { padding: 0; gap: 0; }
+.pz .app-hdr { display: flex; align-items: center; gap: 12px; padding: 8px 20px; min-height: 48px; }
+.pz .app-hdr > i, .pz .app-hdr > svg { width: 24px; height: 24px; }
+.pz .app-hdr .titulo { flex: 1; text-align: center; margin-right: 24px; font: 600 18px/26px var(--font); }
+.pz .corpo { padding: 12px 20px 40px; display: flex; flex-direction: column; gap: 16px; }
+.pz .btn { font-weight: 500; }
+.pz .btn.out { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+.pz .btn.sec { background: var(--surface); color: var(--primary); border: 1px solid var(--primary); }
+.pz .btn svg { width: 18px; height: 18px; }
+.pz .btn.off { opacity: .5; }
+.pz .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.pz .btns .btn { width: auto; flex: 1 1 130px; font-size: 14px; white-space: nowrap; }
+.pz .rot { font: 500 12px/16px var(--font); color: var(--text-muted); text-transform: uppercase; margin-bottom: -8px; }
+.pz .quadras { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.pz .q { display: flex; align-items: center; gap: 8px; padding: 12px 16px; }
+.pz .q + .q { border-top: 1px solid var(--border); }
+.pz .q > svg { width: 18px; height: 18px; color: var(--text-muted); flex: none; }
+.pz .q p { margin: 0; }
+.pz .q.sel { background: var(--primary-wash); }
+.pz .q.off { opacity: .5; }
+.pz .q .radio { width: 20px; height: 20px; }
+.pz .q.parada { background: var(--warning-soft); }
+.pz .minha { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 12px; background: var(--secondary); color: #fff; font: 500 14px/20px var(--font); }
+.pz .minha svg { width: 18px; height: 18px; color: var(--primary-tint); }
+.pz .minha b { font-weight: 500; color: var(--primary-tint); margin-left: auto; }
+.pz .mesa { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); overflow: hidden; }
+.pz .mesa-t { background: var(--secondary); color: #fff; padding: 12px 16px; display: flex; gap: 8px; align-items: center; justify-content: space-between; font: 500 14px/20px var(--font); }
+.pz .mesa-t span { font: 400 12px/16px var(--font); color: var(--primary-tint); white-space: nowrap; }
+.pz .mesa-t { padding: 4px 16px; }
+.pz .mesa-t .est { display: block; }
+.pz .ops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pz .op { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font: 500 14px/20px var(--font); }
+.pz .op svg { width: 20px; height: 20px; color: var(--primary); flex: none; }
+.pz .op.larga { grid-column: 1 / -1; }
+.pz .mesa-t { padding-right: 4px; }
+.pz .mesa-t .hist { width: 44px; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #fff; background: rgba(255,255,255,.16); flex: none; }
+.pz .mesa-t .hist svg { width: 20px; height: 20px; }
+.pz .ev { display: flex; gap: 12px; padding: 10px 16px; }
+.pz .ev + .ev { border-top: 1px solid var(--border); }
+.pz .ev .h { width: 40px; flex: none; font: 500 12px/20px var(--font); color: var(--text-muted); }
+.pz .ev p { margin: 0; }
+.pz .ev .p { font: 600 14px/20px var(--font); color: var(--primary); white-space: nowrap; }
+.pz .ev.info { background: var(--primary-wash); }
+.pz .ev.info svg { width: 16px; height: 16px; color: var(--primary); flex: none; margin-top: 2px; }
+.pz .placar { display: flex; align-items: center; text-align: center; }
+.pz .placar > div { flex: 1; }
+.pz .placar .num { font: 600 44px/52px var(--font); }
+.pz .placar p { margin: 0; }
+.pz .pontos { display: flex; gap: 8px; }
+.pz .pontos .btn { height: 64px; font-size: 18px; }
+.pz .mesa-c { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.pz .vs { display: flex; align-items: center; gap: 8px; text-align: center; font: 500 16px/24px var(--font); }
+.pz .vs > * { flex: 1; }
+.pz .vs i { flex: none; font: 600 18px/26px var(--font); color: var(--text-muted); }
+.pz .centro { text-align: center; }
+.pz .folha { position: absolute; left: 0; right: 0; bottom: 0; background: var(--background); border-radius: 20px 20px 0 0; padding: 20px 20px 40px; z-index: 8; display: flex; flex-direction: column; gap: 16px; }
+.pz .cab { display: flex; align-items: flex-start; gap: 12px; }
+.pz .cab > svg { width: 24px; height: 24px; }
+.pz .acao { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+.pz .acao + .acao { border-top: 1px solid var(--border); }
+.pz .ac-ic { width: 40px; height: 40px; border-radius: 12px; background: var(--primary-wash); color: var(--primary); display: flex; align-items: center; justify-content: center; flex: none; }
+.pz .ac-ic svg { width: 20px; height: 20px; }
+.pz .av { display: flex; gap: 8px; padding: 10px 12px; border-radius: 10px; background: var(--info-soft); }
+.pz .av svg { width: 16px; height: 16px; color: var(--info); flex: none; margin-top: 2px; }
+.pz .av.at { background: var(--warning-soft); }
+.pz .av.at svg { color: var(--warning); }
+.pz .modal-card { position: absolute; z-index: 8; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 560px; background: var(--background); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.pz .bloco-dec { max-width: 1180px; margin: 0 auto 64px; padding: 0 24px; }
+.pz .bloco-dec ol { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; line-height: 22px; }
+.pz .bloco-dec em { font-style: normal; color: #666; }
+
+  
+.pz .minha b{margin-left:auto!important;flex:none}.pz .minha{justify-content:flex-start}</style></head>
 <body>
 <header id="proto" data-lado="arena" data-fluxo="torneio-mesa"></header>
 <section class="intro">
@@ -106,15 +179,15 @@
     <li>Uma quadra por pessoa é o normal. "Pegar mais uma quadra" serve para a mesa central da organização, que cuida de várias.</li>
     <li>O jogo que chega na quadra espera o "Iniciar partida". Na chave, na aba Quadras e no link ao vivo, só o jogo iniciado aparece "Em jogo".</li>
     <li>Dá para marcar o ponto também pela tela de bloqueio do celular, depois de iniciar a partida.</li>
-    <li>Trocar a quadra do jogo: na Mesa ou em "Árbitros nas quadras", entre as quadras da categoria. Quadra livre recebe o jogo; quadra com jogo que não começou troca com ele; quadra com jogo começado não aceita. O placar vai junto, e quem joga é avisado.</li>
+    <li>Trocar a quadra do jogo: na Mesa, em "Trocar quadra", entre as quadras da categoria. Quadra livre recebe o jogo; quadra com jogo que não começou troca com ele; quadra pausada ou com jogo começado não aceita. O placar vai junto, e quem joga é avisado.</li>
     <li>Sem internet, a Mesa guarda os pontos e manda depois.</li>
+    <li>A quadra também pode ser pausada ou passar para outra categoria: veja em <a href="torneio-mesa-pausar.html">Torneio: pausar a quadra</a>.</li>
   </ul>
   <div class="plataforma"></div>
 </section>
 
 <section class="trilho-fluxo" data-plataforma="celular">
-  <div class="passos">
-<div class="passo">
+  <div class="passos"><div class="passo">
       <div class="passo-cab"><div class="passo-num">1</div>
         <div class="passo-txt"><b>Qual quadra você vai apitar?</b><span>Em "Gerenciar torneio", abra a "Mesa do placar". Nada vem marcado: cada quadra mostra o jogo dela e se está livre ou com outro árbitro.</span></div>
       </div>
@@ -137,35 +210,12 @@
       </div></div>
     </div>
 <div class="seta"></div>
-<div class="passo">
-      <div class="passo-cab"><div class="passo-num">2</div>
-        <div class="passo-txt"><b>A Mesa só com a sua quadra</b><span>No topo fica a sua quadra, com "Trocar". O card grande é o jogo dela, com os botões de ponto. As outras quadras aparecem embaixo, pequenas, só com o placar.</span></div>
-      </div>
-      <div class="phone"><div class="screen">
-        <div class="screen-body g12">
-          <div class="sh"><span class="ld"><i data-lucide="arrow-left"></i></span><span class="tt">Mesa</span><span class="ld"><i data-lucide="x"></i></span></div>
-          <div class="minha novo"><i data-lucide="map-pin"></i><b>Sua quadra: Quadra 3</b><span>Trocar</span></div>
-          <div class="qcard">
-            <div class="topo-q"><b>Quadra 3 · Iniciante Masculino</b><span><i></i>ao vivo</span></div>
-            <div class="corpo-q">
-              <span class="cap muted">J29 · Repescagem · Rodada 6</span>
-              <div class="placar-q"><div class="col g4"><span class="n l">7</span><span class="eq">Caio e Ivan</span></div><span class="x">x</span><div class="col g4"><span class="n">5</span><span class="eq">Gui e Samuel</span></div></div>
-              <div class="bt-ponto"><span>+1 Laranja</span><span class="p">+1 Preta</span></div>
-              <div class="acoes-q"><span><i data-lucide="undo-2"></i>Desfazer</span><span><i data-lucide="pencil"></i>Lançar placar</span></div>
-            </div>
-          </div>
-          <span class="cap muted">Outras quadras</span>
-          <div class="outras novo">
-            <div class="outra"><b>Q1</b><span class="grow">Júlio e João x Beto e Davi · Paula Siqueira</span><span class="pl">3 x 2</span></div>
-            <div class="outra"><b>Q2</b><span class="grow">Otto e Igor x Pedro e Léo · livre</span><span class="pl">0 x 0</span></div>
-            <div class="outra"><b>Q5</b><span class="grow">Rui e Danilo x Enzo e Vitor · Bruno Castro</span><span class="pl">11 x 9</span></div>
-          </div>
-        </div>
-      </div></div>
-    </div>
+<div class="passo pz"><div class="passo-cab"><div class="passo-num">2</div><div class="passo-txt"><b>Iniciar a partida</b><span>O card mostra o jogo da sua quadra. Ninguém marca ponto antes do toque em "Iniciar partida". As outras ações ficam logo abaixo.</span></div></div><div class="phone longo"><div class="screen"><div class="screen-body lista"><div class="app-hdr"><i data-lucide="arrow-left"></i><span class="titulo">Mesa</span></div><div class="corpo"><div class="minha"><i data-lucide="map-pin"></i>Sua quadra: Quadra 3<b>Trocar</b></div><div class="mesa"><div class="mesa-t"><div class="grow" style="padding:8px 0">Quadra 3 · Iniciante Masculino<span class="est">Aguardando início</span></div><span class="hist"><i data-lucide="history"></i></span></div><div class="mesa-c"><p class="capm muted centro">J29 · Repescagem</p><div class="vs"><span>Caio e Ivan</span><i>x</i><span>Gui e Samuel</span></div><button class="btn"><i data-lucide="play"></i>Iniciar partida</button></div></div><div class="ops"><div class="op "><i data-lucide="pencil"></i><span>Lançar placar</span></div><div class="op "><i data-lucide="map-pin"></i><span>Trocar quadra</span></div><div class="op novo"><i data-lucide="pause"></i><span>Pausar quadra</span></div><div class="op novo"><i data-lucide="arrow-right-left"></i><span>Trocar categoria</span></div></div><p class="rot">Na fila</p><div class="quadras"><div class="q"><div class="grow"><p class="cap muted">J33 · Iniciante Masculino · Repescagem</p><p class="b2m">Téo e Luan x Breno e Gil</p></div></div></div></div></div></div></div></div>
+<div class="seta"></div>
+<div class="passo pz"><div class="passo-cab"><div class="passo-num">3</div><div class="passo-txt"><b>Marcar os pontos</b><span>Depois do toque, aparecem o placar, os botões de cada cor e "Desfazer". Embaixo, entra "Marcar pela tela de bloqueio".</span></div></div><div class="phone longo"><div class="screen"><div class="screen-body lista"><div class="app-hdr"><i data-lucide="arrow-left"></i><span class="titulo">Mesa</span></div><div class="corpo"><div class="minha"><i data-lucide="map-pin"></i>Sua quadra: Quadra 3<b>Trocar</b></div><div class="mesa"><div class="mesa-t"><div class="grow" style="padding:8px 0">Quadra 3 · Iniciante Masculino<span class="est">Ao vivo</span></div><span class="hist"><i data-lucide="history"></i></span></div><div class="mesa-c"><p class="capm muted centro">J29 · Repescagem</p><div class="placar"><div><p class="capm muted">Laranja</p><p class="num laranja">7</p><p class="cap">Caio e Ivan</p></div><i class="t3 muted" style="font-style:normal">x</i><div><p class="capm muted">Preto</p><p class="num">5</p><p class="cap">Gui e Samuel</p></div></div><div class="pontos"><button class="btn"><i data-lucide="plus"></i>Laranja</button><button class="btn" style="background:var(--secondary)"><i data-lucide="plus"></i>Preto</button></div><button class="btn out"><i data-lucide="undo-2"></i>Desfazer</button></div></div><div class="ops"><div class="op larga"><i data-lucide="smartphone"></i><span>Marcar pela tela de bloqueio</span></div><div class="op "><i data-lucide="pencil"></i><span>Lançar placar</span></div><div class="op "><i data-lucide="map-pin"></i><span>Trocar quadra</span></div><div class="op novo"><i data-lucide="pause"></i><span>Pausar quadra</span></div><div class="op novo"><i data-lucide="arrow-right-left"></i><span>Trocar categoria</span></div></div><p class="rot">Na fila</p><div class="quadras"><div class="q"><div class="grow"><p class="cap muted">J33 · Iniciante Masculino · Repescagem</p><p class="b2m">Téo e Luan x Breno e Gil</p></div></div></div></div></div></div></div></div>
 <div class="seta"></div>
 <div class="passo">
-      <div class="passo-cab"><div class="passo-num">3</div>
+      <div class="passo-cab"><div class="passo-num">4</div>
         <div class="passo-txt"><b>Trocar ou pegar mais uma</b><span>"Trocar" abre a lista de novo. Escolher outra quadra solta a sua. "Pegar mais uma quadra" é para quem cuida de várias.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -188,7 +238,7 @@
     </div>
 <div class="seta"></div>
 <div class="passo">
-      <div class="passo-cab"><div class="passo-num">4</div>
+      <div class="passo-cab"><div class="passo-num">5</div>
         <div class="passo-txt"><b>Quadra com outro árbitro</b><span>Escolher uma quadra ocupada pede confirmação. O celular de quem estava com ela avisa que a quadra passou para você.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -206,73 +256,10 @@
       </div></div>
     </div>
 <div class="seta"></div>
-<div class="passo">
-      <div class="passo-cab"><div class="passo-num">5</div>
-        <div class="passo-txt"><b>Árbitros nas quadras</b><span>Em "Gerenciar torneio", a organização vê quem está em cada quadra e quais estão sem árbitro. É aqui também que ela muda um jogo de quadra.</span></div>
-      </div>
-      <div class="phone"><div class="screen">
-        <div class="screen-body g12">
-          <div class="sh"><span class="ld"><i data-lucide="arrow-left"></i></span><span class="tt">Árbitros nas quadras</span><span class="ld"><i data-lucide="x"></i></span></div>
-          <span class="b2 muted">Copa Maré Alta · agora</span>
-          <div class="qlist equipe-q novo">
-            <div class="qrow"><span class="av">PS</span><div class="tx"><b>Quadra 1</b><span>Paula Siqueira · ativo há 10 s</span></div></div>
-            <div class="qrow"><span class="av vz"><i data-lucide="user-x" style="width:16px;height:16px;margin-top:8px"></i></span><div class="tx"><b>Quadra 2</b><span>Sem árbitro · J27 em quadra</span></div><span class="pill ocup">Livre</span></div>
-            <div class="qrow"><span class="av">RL</span><div class="tx"><b>Quadra 3</b><span>Rafael Lima · ativo há 5 s</span></div></div>
-            <div class="qrow"><span class="av vz"><i data-lucide="user-x" style="width:16px;height:16px;margin-top:8px"></i></span><div class="tx"><b>Quadra 4</b><span>Sem árbitro · J19 em quadra</span></div><span class="pill ocup">Livre</span></div>
-            <div class="qrow"><span class="av">BC</span><div class="tx"><b>Quadra 5</b><span>Bruno Castro · ativo há 20 s</span></div></div>
-            <div class="qrow"><span class="av vz"><i data-lucide="user-x" style="width:16px;height:16px;margin-top:8px"></i></span><div class="tx"><b>Quadra 6</b><span>Sem árbitro · sem jogo agora</span></div></div>
-          </div>
-        </div>
-      </div></div>
-    </div>
-<div class="seta"></div>
-<div class="passo">
-      <div class="passo-cab"><div class="passo-num">6</div>
-        <div class="passo-txt"><b>Próximo jogo espera o Iniciar</b><span>Terminado um jogo, o card mostra o próximo com as duas equipes e "Iniciar partida". Ninguém marca ponto antes do toque.</span></div>
-      </div>
-      <div class="phone"><div class="screen">
-        <div class="screen-body g12">
-          <div class="sh"><span class="ld"><i data-lucide="arrow-left"></i></span><span class="tt">Mesa</span><span class="ld"><i data-lucide="x"></i></span></div>
-          <div class="minha"><i data-lucide="map-pin"></i><b>Sua quadra: Quadra 3</b><span>Trocar</span></div>
-          <div class="fim-q"><i data-lucide="circle-check"></i><span>J29 finalizado · Caio e Ivan 2 x 1</span></div>
-          <div class="qcard novo">
-            <div class="topo-q"><b>Quadra 3 · Iniciante Masculino</b><span class="esp"><i></i>aguardando início</span></div>
-            <div class="corpo-q">
-              <span class="cap muted">J31 · Repescagem · Rodada 7</span>
-              <div class="vs-q"><span class="eq">Caio e Ivan</span><span class="x">x</span><span class="eq">Otto e Igor</span></div>
-              <span class="cap muted">Chame as equipes pra quadra e toque quando a partida começar.</span>
-              <div class="bt-iniciar"><i data-lucide="play"></i>Iniciar partida</div>
-              <div class="acoes-q"><span><i data-lucide="pencil"></i>Lançar placar</span></div>
-            </div>
-          </div>
-        </div>
-      </div></div>
-    </div>
+<div class="passo pz"><div class="passo-cab"><div class="passo-num">6</div><div class="passo-txt"><span class="ramo">Organização</span><b>Quadras agora</b><span>A organização vê no topo da Mesa todas as quadras, com o árbitro, o jogo e o placar. Tocar numa quadra abre as opções dela.</span></div></div><div class="phone longo"><div class="screen"><div class="screen-body lista"><div class="app-hdr"><i data-lucide="arrow-left"></i><span class="titulo">Mesa</span></div><div class="corpo"><p class="rot">Quadras agora</p><div class="quadras"><div class="q "><div class="grow"><p class="b1m">Quadra 1 </p><p class="cap muted">Árbitro: Marina · Masculino B · J7</p><p class="b2m">Beto e Davi x Igor e Caio</p><p class="b2m laranja">12 x 9</p></div><i data-lucide="chevron-right"></i></div><div class="q novo"><div class="grow"><p class="b1m">Quadra 2 </p><p class="cap muted">Árbitro: Sérgio · Masculino B · J8</p><p class="b2m">Júlio e João x Enzo e Rui</p></div><i data-lucide="chevron-right"></i></div><div class="q "><div class="grow"><p class="b1m">Quadra 3 </p><p class="cap muted">Sem árbitro · Feminino C · J2</p><p class="b2m">Ana e Lu x Duda e Mel</p><p class="b2m laranja">6 x 8</p></div><i data-lucide="chevron-right"></i></div></div><div class="minha"><i data-lucide="map-pin"></i>Sua quadra: Quadra 1<b>Trocar</b></div><p class="rot">Na fila</p><div class="quadras"><div class="q"><div class="grow"><p class="cap muted">J9 · Masculino B · Rodada 1</p><p class="b2m">Téo e Luan x Breno e Gil</p></div></div><div class="q"><div class="grow"><p class="cap muted">J3 · Feminino C · Rodada 1</p><p class="b2m">Bia e Lara x Nina e Sol</p></div></div></div></div></div></div></div></div>
 <div class="seta"></div>
 <div class="passo">
       <div class="passo-cab"><div class="passo-num">7</div>
-        <div class="passo-txt"><b>Partida em jogo</b><span>Depois do toque, aparecem o placar, os botões +1, "Desfazer" e a tela de bloqueio.</span></div>
-      </div>
-      <div class="phone"><div class="screen">
-        <div class="screen-body g12">
-          <div class="sh"><span class="ld"><i data-lucide="arrow-left"></i></span><span class="tt">Mesa</span><span class="ld"><i data-lucide="x"></i></span></div>
-          <div class="minha"><i data-lucide="map-pin"></i><b>Sua quadra: Quadra 3</b><span>Trocar</span></div>
-          <div class="qcard">
-            <div class="topo-q"><b>Quadra 3 · Iniciante Masculino</b><span><i></i>ao vivo</span></div>
-            <div class="corpo-q">
-              <span class="cap muted">J31 · Repescagem · Rodada 7</span>
-              <div class="placar-q"><div class="col g4"><span class="n l">0</span><span class="eq">Caio e Ivan</span></div><span class="x">x</span><div class="col g4"><span class="n">0</span><span class="eq">Otto e Igor</span></div></div>
-              <div class="bt-ponto novo"><span>+1 Laranja</span><span class="p">+1 Preta</span></div>
-              <button class="btn sec"><i data-lucide="smartphone"></i>Placar na tela de bloqueio</button>
-              <div class="acoes-q"><span><i data-lucide="undo-2"></i>Desfazer</span><span><i data-lucide="pencil"></i>Lançar placar</span></div>
-            </div>
-          </div>
-        </div>
-      </div></div>
-    </div>
-<div class="seta"></div>
-<div class="passo">
-      <div class="passo-cab"><div class="passo-num">8</div>
         <div class="passo-txt"><b>Na chave: em jogo ou próximo</b><span>Quem olha a chave vê a diferença: o jogo iniciado fica "Em jogo", com a bolinha pulsando; o que tem quadra e ainda não começou fica como próximo.</span></div>
       </div>
       <div class="phone"><div class="screen">
@@ -294,7 +281,7 @@
   <h2>Dúvidas comuns</h2>
   <div class="lista">
     <details><summary>Outro árbitro está com a minha quadra. O que faço?</summary><p>Escolha a quadra e confirme em "Assumir". O celular do outro árbitro avisa que a quadra passou para você.</p></details>
-    <details><summary>Como mudo um jogo de quadra?</summary><p>No card do jogo, na Mesa, ou em "Árbitros nas quadras", dentro de "Gerenciar torneio". A quadra que ficou livre chama o próximo da fila.</p></details>
+    <details><summary>Como mudo um jogo de quadra?</summary><p>Na Mesa, em "Trocar quadra", abaixo do card do jogo. A organização também pode tocar na quadra em "Quadras agora". A quadra que ficou livre chama o próximo da fila.</p></details>
     <details><summary>Não vejo os botões de ponto. O que faço?</summary><p>Toque em "Iniciar partida". O placar, os botões +1 e a tela de bloqueio aparecem depois do toque.</p></details>
     <details><summary>Como ensino os árbitros do meu torneio?</summary><p>Os vídeos ficam em desafiae.com/tutoriais/arbitro. O link já vem fixado no chat da equipe do torneio.</p></details>
     <details><summary>A mesa funciona no navegador?</summary><p>Não. Ela fica no app do celular.</p></details>
