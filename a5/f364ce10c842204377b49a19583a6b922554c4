@@ -1,0 +1,19 @@
+regras.html
+  s_bd381cdbb4dae0::t_ddf533ad8d0480 77,103-104,167-168,171,175-178,182-184,214,216-220,231-233,262-278,282,293,328,354-355,402,404-405,433,440,465,487,520-566,581,588,617-618,738-739,741-743,818-819,864,867,869,874,898,903-911,968-970,1000-1002,1105,1119,1189-1249,1270
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "a5f364ce10c842204377b49a19583a6b922554c4",
+  "prompts": {},
+  "sessions": {
+    "s_bd381cdbb4dae0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3cbe7092-06c5-4f42-97a5-2031174a02f3",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
