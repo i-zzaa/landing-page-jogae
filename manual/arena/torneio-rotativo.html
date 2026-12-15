@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Torneio: duplas rotativas · Manual do Desafiaê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.28.0/dist/umd/lucide.min.js"></script>
+<style>
+  /* CSS só desta página, com as variáveis do kit */
+  .screen-body.lista { padding: 0; gap: 0; }
+  .app-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 20px; min-height: 48px; }
+  .app-hdr .lado { min-width: 24px; display: flex; gap: 12px; align-items: center; justify-content: flex-end; }
+  .app-hdr .lado:first-child { justify-content: flex-start; }
+  .app-hdr .lado svg { width: 24px; height: 24px; }
+  .app-hdr .lado .passo-conta { font: 500 14px/20px var(--font); color: var(--text-muted); white-space: nowrap; }
+  .app-hdr .titulo { flex: 1; text-align: center; font: 600 18px/26px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .corpo { padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .corpo.g12 { gap: 12px; }
+  .segapp { display: flex; background: var(--surface-alt); border-radius: 8px; padding: 4px; gap: 4px; }
+  .segapp span { flex: 1; text-align: center; padding: 8px 4px; border-radius: 6px; font: 500 14px/20px var(--font); color: var(--text-muted); }
+  .segapp span.on { background: var(--primary); color: var(--text-inverse); }
+  .campo-rot { font: 500 14px/20px var(--font); color: var(--text-muted); }
+  .campo-rot.cap { font: 500 12px/16px var(--font); }
+  .input .val { color: var(--text); }
+  .input > svg:last-child { margin-left: auto; }
+  .stile { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 12px; min-width: 0; }
+  .stile .ico { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .stile .ico svg { width: 18px; height: 18px; }
+  .chk { display: flex; align-items: center; gap: 8px; }
+  .regras-acc { display: flex; flex-direction: column; gap: 12px; }
+  .regras-acc .cab { display: flex; align-items: center; justify-content: space-between; }
+  .regras-acc .cab span { display: inline-flex; align-items: center; gap: 8px; font: 500 16px/24px var(--font); }
+  .regras-acc .cab svg { width: 20px; height: 20px; }
+  .hero { padding: 16px; border-radius: 14px; background: var(--primary-soft); display: flex; flex-direction: column; gap: 4px; }
+  .hero .modtag { align-self: flex-start; margin-top: 4px; padding: 4px 12px; border-radius: 999px; background: var(--surface); color: var(--primary); font: 500 12px/16px var(--font); }
+  .info-card { padding: 4px 16px; }
+  .info-lin { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+  .info-lin + .info-lin { border-top: 1px solid var(--border); }
+  .info-lin .ic-q { width: 32px; height: 32px; border-radius: 8px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; flex: none; }
+  .info-lin .ic-q svg { width: 16px; height: 16px; }
+  .shell-conteudo > *, .colunas > * { min-width: 0; }
+  .voltar { display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); font: 400 12px/16px var(--font); margin-bottom: -20px; }
+  .voltar svg { width: 16px; height: 16px; }
+  .colunas { display: flex; align-items: flex-start; gap: 16px; }
+  .princ { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .lat { width: 318px; flex: none; display: flex; flex-direction: column; gap: 16px; }
+  .wlin { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--border); }
+  .wlin.cab { border-top: 0; padding: 8px 16px; }
+  .wlin.cab > * { font: 400 12px/16px var(--font); color: var(--text-muted); }
+  .wlin.aberta { background: var(--primary-wash); }
+  .sugestao { display: flex; gap: 8px; align-items: flex-start; padding: 12px; border-radius: 12px; background: var(--info-soft); color: var(--info); }
+  .sugestao > svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+  .sugestao .tx { flex: 1; display: grid; gap: 4px; }
+  .nfs { display: flex; gap: 8px; }
+  .nfs.g16 { gap: 16px; }
+  .nf { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .nf > .capm { color: var(--text-muted); }
+  .stepper { justify-content: space-between; height: 44px; padding: 0 12px; }
+  .stepper > svg { width: 18px; height: 18px; padding: 4px; box-sizing: content-box; color: var(--text); stroke-width: 1.75; }
+  .stepper > svg.off { color: var(--text-muted); opacity: .4; }
+  .stepper .num { flex: 1; text-align: center; font: 600 15px/22px var(--font); font-variant-numeric: tabular-nums; }
+  .nf > .t3 { margin: 0 0 4px; font: 600 15px/22px var(--font); }
+  .secao { display: flex; flex-direction: column; gap: 20px; }
+  .secao + .secao { padding-top: 24px; border-top: 8px solid var(--surface-alt); margin-inline: -20px; padding-inline: 20px; }
+  .secao > .t3 { font-size: 18px; }
+  .mais-aj { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 0; border-block: 1px solid var(--border); color: var(--text); }
+  .nf > .cap { margin-top: 2px; }
+  .mais-aj svg { width: 18px; height: 18px; }
+  .regras-acc .b2 { margin: 0; }
+  .app-hdr.branco { color: var(--text-inverse); }
+  .bp-leg { display: flex; gap: 12px; flex-wrap: wrap; }
+  .bp-leg span { display: inline-flex; align-items: center; gap: 4px; font: 400 12px/16px var(--font); color: var(--text-muted); }
+  .bp-leg i { width: 10px; height: 10px; border-radius: 3px; display: block; }
+  .bp-lin { display: grid; gap: 4px; }
+  .bp-barra { display: flex; gap: 2px; height: 10px; }
+  .bp-barra i { display: block; border-radius: 3px; }
+  .nf .input .ph, .nf .input .val { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .busca-w .input { width: 320px; }
+  .caixa-link2 .input { flex: 1; min-width: 0; height: 44px; font-size: 14px; }
+  .caixa-link2 .input span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sugestao.ok-faixa { background: var(--success-soft); color: var(--success); }
+  .ac-lin .ic-q { width: 32px; height: 32px; border-radius: 8px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; flex: none; }
+  .ac-lin .ic-q svg { width: 16px; height: 16px; }
+  .ac-lin.perigo .ic-q { background: var(--danger-soft); color: var(--danger); }
+  .ct-premio .input { flex: 1; min-width: 0; }
+  .eq-chips { display: flex; gap: 8px; overflow: hidden; }
+  .eq-chips .chip { flex: none; height: 32px; font-size: 13px; }
+  .eq-regra { display: flex; gap: 8px; align-items: flex-start; }
+  .eq-regra > svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--text-muted); }
+  .eq-grafite .app-hdr { color: var(--text-inverse); }
+  .gt-l .ic16 { width: 16px; height: 16px; color: var(--text-muted); }
+  
+  .rodape-r { padding: 12px 20px 34px; }
+  .btn.sec { background: var(--surface); color: var(--primary); border: 1px solid var(--primary); }
+  .btn.off { opacity: .4; }
+  .sugestao.ok-faixa { background: var(--success-soft); color: var(--success); }
+  .ordem { display: grid; gap: 8px; }
+  .ord { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  .ord .n { width: 24px; height: 24px; border-radius: 12px; background: var(--primary); color: var(--text-inverse); font: 600 12px/24px var(--font); text-align: center; flex: none; }
+  .ord.off .n { background: var(--surface-alt); color: var(--text-muted); }
+  .ord svg { width: 18px; height: 18px; color: var(--text-muted); }
+  .grow { flex: 1; min-width: 0; }
+  .tab-pts { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px 8px; text-align: center; padding: 12px; border-radius: 12px; background: var(--surface-alt); }
+  .tab-pts span { font: 400 12px/16px var(--font); color: var(--text-muted); grid-row: 1; }
+  .tab-pts b { font: 600 15px/20px var(--font); grid-row: 2; font-variant-numeric: tabular-nums; }
+  .card.stile { flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 12px; }
+  .aviso { display: flex; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--danger-soft); color: var(--danger); }
+  .aviso > svg { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+  .lst .li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; position: relative; }
+  .lst .li + .li::before { content: ""; position: absolute; top: 0; left: 14px; right: 0; height: 1px; background: var(--border); }
+  .pill-s { font: 500 12px/16px var(--font); padding: 4px 10px; border-radius: 999px; background: var(--surface-alt); color: var(--text-muted); white-space: nowrap; }
+  .pill-s.on { background: var(--primary-soft); color: var(--primary-dark); }
+  .pill-s.ok { background: var(--success-soft); color: var(--success); }
+  .apagado { opacity: .7; }
+  .bp-barra { display: flex; gap: 3px; height: 8px; }
+  .bp-barra i { border-radius: 4px; display: block; }
+  .chv { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .chv .jg { display: grid; gap: 6px; padding: 12px 14px; position: relative; }
+  .chv .jg + .jg::before { content: ""; position: absolute; top: 0; left: 14px; right: 0; height: 1px; background: var(--border); }
+  .chv .st { display: flex; align-items: center; gap: 8px; font: 500 12px/16px var(--font); color: var(--text-muted); }
+  .chv .st i { width: 8px; height: 8px; border-radius: 4px; background: var(--text-muted); display: block; }
+  .chv .ln { display: flex; justify-content: space-between; font: 400 14px/20px var(--font); }
+  .rk { display: grid; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); }
+  .rk-cab, .rk-l { display: flex; align-items: center; gap: 8px; padding: 10px 12px; font: 400 13px/18px var(--font); font-variant-numeric: tabular-nums; }
+  .rk-cab { background: var(--surface-alt); font: 500 11px/16px var(--font); color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+  .rk-cab > span:not(.grow), .rk-l > span:not(.grow):not(.pos), .rk-l > b { width: 30px; text-align: center; flex: none; }
+  .rk-cab > span:last-child, .rk-l > span:last-child { width: 40px; }
+  .rk-cab > span:first-child, .rk-l .pos { width: 34px; flex: none; display: flex; align-items: center; gap: 2px; font-weight: 600; }
+  .rk-l + .rk-l { border-top: 1px solid var(--border); }
+  .rk-l .nm { display: flex; align-items: center; gap: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rk-l b { font-weight: 600; }
+  .rk-l .pos svg { width: 14px; height: 14px; }
+  .rk-l.p1 .pos { color: var(--gold); } .rk-l.p2 .pos { color: var(--text-muted); } .rk-l.p3 .pos { color: var(--bronze); }
+  .rk-l.p1 { background: var(--primary-soft); }
+  .push { display: flex; gap: 10px; padding: 12px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-card); border: 1px solid var(--border); }
+  .push .pi { width: 32px; height: 32px; border-radius: 8px; background: var(--secondary); display: flex; align-items: center; justify-content: center; flex: none; }
+  .push .pi img { width: 20px; height: 20px; object-fit: contain; }
+  .modal-w { position: absolute; top: 140px; left: 50%; transform: translateX(-50%); width: 520px; padding: 24px; border-radius: 20px; background: var(--surface); box-shadow: 0 20px 40px rgba(31,31,31,.18); display: flex; flex-direction: column; gap: 16px; z-index: 3; }
+  .modal-w svg { width: 20px; height: 20px; }
+</style>
+
+</head>
+<body>
+<header id="proto" data-lado="arena" data-fluxo="torneio-rotativo"></header>
+<section class="intro">
+  <div class="lado"></div>
+  <h1>Torneio: duplas rotativas</h1>
+  <p>Na categoria rotativa o atleta se inscreve e paga uma vez, e a dupla muda a cada etapa. Cada etapa tem a própria chave, e o pódio é de quem soma mais vitórias no fim, atleta por atleta. É o formato do mini campeonato que mistura todo mundo.</p>
+  <ul class="regras">
+    <li>"Rotativo" fica em "Como as equipes se formam", ao lado de equipe fixa e sorteio. Só vale em categoria de dupla, em qualquer plano, e só muda até a primeira inscrição.</li>
+    <li>Você ajusta: de 2 a 6 etapas; como o atleta pontua (vitórias, pontos feitos ou colocação na etapa); se a dupla pode repetir (nunca, evitar ou liberado); sorteio equilibrado pelo nível ou aleatório; a ordem do desempate; e quantos vão para o pódio.</li>
+    <li>Todas as etapas usam o formato e a regra de placar da categoria.</li>
+    <li>A etapa 1 sai com quem pagou e foi aprovado. Com número ímpar de atletas, ela não sai.</li>
+    <li>A etapa seguinte só é sorteada quando a anterior termina, com os mesmos atletas. Depois da etapa 1 ninguém entra nem sai: quem desiste perde por W.O., e o parceiro daquela etapa perde junto.</li>
+    <li>Com "Nunca repetir", o máximo é uma etapa a menos que o número de atletas (na mista, uma por homem). O número de etapas muda até gerar a etapa 1.</li>
+    <li>Cada vitória da dupla conta para os dois. Folga não conta. Quem empata em tudo divide a posição.</li>
+    <li>Placar, mesa, correção e link ao vivo funcionam como em qualquer categoria. A rotativa ainda não pontua na temporada.</li>
+  </ul>
+  <div class="plataforma"></div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="passos">
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Categoria: Rotativo</b><span>Em "Como as equipes se formam", escolha "Rotativo" e ajuste o bloco "Etapas e ranking". O padrão é 2 etapas, pontuar por vitórias, nunca repetir a dupla e pódio de 3.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Categoria</span><span class="lado"><i data-lucide="x"></i></span></div>
+          <div class="corpo">
+            <div class="secao">
+              <p class="t3">Composição da equipe</p>
+              <div class="nf"><p class="t3">Formato</p><div class="input stepper"><i data-lucide="minus"></i><span class="num">2x2</span><i data-lucide="plus"></i></div></div>
+              <div class="nf"><p class="t3">Inscrições por equipe</p><div class="input stepper"><i data-lucide="minus" class="off"></i><span class="num">2</span><i data-lucide="plus"></i></div></div>
+              <div class="nf novo"><p class="t3">Como as equipes se formam</p><div class="chips"><span class="chip">Equipe fixa</span><span class="chip">Sorteio</span><span class="chip on-laranja">Rotativo</span></div><span class="cap muted">Cada atleta se inscreve sozinho. Em cada etapa as duplas são sorteadas de novo e o ranking é por atleta.</span></div>
+            </div>
+            <div class="secao novo">
+              <p class="t3">Etapas e ranking</p>
+              <div class="nf"><p class="t3">Etapas</p><div class="input stepper"><i data-lucide="minus"></i><span class="num">2</span><i data-lucide="plus"></i></div><span class="cap muted">Cada etapa tem a própria chave, no formato da categoria. A próxima é sorteada quando a anterior termina.</span></div>
+              <div class="nf"><p class="t3">Como o atleta pontua</p><div class="chips"><span class="chip on-laranja">Vitórias</span><span class="chip">Pontos feitos</span><span class="chip">Colocação na etapa</span></div><span class="cap muted">Cada vitória da dupla conta 1 pra cada atleta.</span></div>
+              <div class="nf"><p class="t3">Repetir parceiro</p><div class="chips"><span class="chip on-laranja">Nunca</span><span class="chip">Evitar</span><span class="chip">Liberado</span></div><span class="cap muted">Nunca: cada atleta joga com um parceiro novo em cada etapa.</span></div>
+              <div class="nf"><p class="t3">Sorteio das duplas</p><div class="chips"><span class="chip on-laranja">Equilibrado pelo nível</span><span class="chip">Aleatório</span></div></div>
+              <div class="nf"><p class="t3">Pódio</p><div class="input stepper"><i data-lucide="minus"></i><span class="num">3 atletas</span><i data-lucide="plus"></i></div></div>
+              <div class="mais-aj"><span class="b2">Desempate: saldo de pontos, pontos feitos</span><i data-lucide="chevron-right"></i></div>
+            </div>
+            <div class="secao">
+              <p class="t3">Limite de inscrições</p>
+              <div class="chk"><span class="check on"><i data-lucide="check"></i></span><span class="b2 muted">Limitar o número de inscrições</span></div>
+              <div class="nf"><span class="capm">Quantos atletas</span><div class="input"><span class="val">24</span></div></div>
+            </div>
+          </div>
+          <div style="flex:1"></div>
+          <div class="rodape-r"><button class="btn">Salvar categoria</button></div>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Desempate e pontos por colocação</b><span>"Desempate" abre a ordem dos critérios: saldo de pontos, pontos feitos e confronto direto. Se o atleta pontua pela colocação na etapa, a mesma folha mostra a tabela de pontos, que dá para editar.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Categoria</span><span class="lado"><i data-lucide="x"></i></span></div>
+        </div>
+        <div class="sheet-veu"></div>
+        <div class="sheet">
+          <div class="row sb"><span class="t3">Desempate</span><i data-lucide="x"></i></div>
+          <span class="b2 muted">Quando dois atletas somam as mesmas vitórias, vale nesta ordem:</span>
+          <div class="ordem novo">
+            <div class="ord"><span class="n">1</span><span class="grow b1m">Saldo de pontos</span><i data-lucide="grip-vertical"></i></div>
+            <div class="ord"><span class="n">2</span><span class="grow b1m">Pontos feitos</span><i data-lucide="grip-vertical"></i></div>
+            <div class="ord off"><span class="n">–</span><span class="grow b1">Confronto direto</span><span class="capm laranja">Incluir</span></div>
+          </div>
+          <span class="cap muted">Empate em tudo divide a posição (1º, 1º, 3º), como no ranking geral.</span>
+          <p class="t3" style="font-size:16px">Com "Colocação na etapa"</p>
+          <div class="tab-pts">
+            <span>1º</span><b>100</b><span>2º</span><b>80</b><span>3º</span><b>65</b><span>4º</span><b>50</b><span>5º–8º</span><b>35</b><span>Demais</span><b>20</b>
+          </div>
+          <button class="btn">Salvar</button>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Número ímpar trava a etapa 1</b><span>Na aba Inscrições, o resumo conta atletas, duplas e sobra. Com 21 atletas, sobra 1: "Gerar etapa 1" fica desligado até você remover alguém ou entrar mais um.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Mini Campeonato</span><span class="lado"><i data-lucide="x"></i></span></div>
+          <div class="corpo g12">
+            <div class="segapp"><span>Geral</span><span class="on">Inscrições</span><span>Ranking</span></div>
+            <div class="row" style="gap:8px">
+              <div class="card stile"><span class="cap muted">Atletas</span><span class="t2">21</span></div>
+              <div class="card stile"><span class="cap muted">Duplas</span><span class="t2">10</span></div>
+              <div class="card stile"><span class="cap muted">Sobra</span><span class="t2 vermelho">1</span></div>
+            </div>
+            <div class="aviso novo"><i data-lucide="triangle-alert"></i><div class="col g4"><p class="b2m">A etapa 1 precisa de número par</p><p class="cap">Sobra a Carla Dias, a última inscrita. Remova um atleta (com estorno) ou espere mais uma inscrição.</p></div></div>
+            <div class="card sem-pad lst">
+              <div class="li"><span class="avatar md">CD</span><div class="grow col g4"><p class="b2m">Carla Dias</p><p class="cap muted">Pago · inscrita hoje às 18:40</p></div><span class="pill-s">Sobra</span></div>
+              <div class="li"><span class="avatar md">TR</span><div class="grow col g4"><p class="b2m">Tiago Rocha</p><p class="cap muted">Pago · nível C</p></div></div>
+              <div class="li"><span class="avatar md">BM</span><div class="grow col g4"><p class="b2m">Bia Moreira</p><p class="cap muted">Pago · nível B</p></div></div>
+              <div class="li"><span class="avatar md">LS</span><div class="grow col g4"><p class="b2m">Léo Santos</p><p class="cap muted">Pago · nível D</p></div></div>
+            </div>
+          </div>
+          <div style="flex:1"></div>
+          <div class="rodape-r"><button class="btn off">Gerar etapa 1</button></div>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Etapa 1 em andamento</b><span>Com 22 atletas saem 11 duplas. Na aba Geral, o card "Etapas" mostra o progresso da etapa 1, "Ver chave" e a etapa 2 esperando.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Mini Campeonato</span><span class="lado"><i data-lucide="message-circle"></i><i data-lucide="x"></i></span></div>
+          <div class="corpo g12">
+            <div class="segapp"><span class="on">Geral</span><span>Inscrições</span><span>Ranking</span></div>
+            <div class="hero"><p class="t3">Mini Campeonato de Verão</p><p class="cap muted">09/01 · 9h às 12h · Arena Maré Alta</p><span class="modtag">Futevôlei</span></div>
+            <div class="col g8 novo"><p class="t3">Etapas</p>
+              <div class="card col g8">
+                <div class="row sb"><p class="b1m">Etapa 1</p><span class="pill-s on">Em andamento</span></div>
+                <p class="cap muted">11 duplas sorteadas · eliminação simples</p>
+                <div class="bp-barra"><i style="flex:6;background:var(--success)"></i><i style="flex:2;background:var(--warning)"></i><i style="flex:3;background:var(--neutral-soft);box-shadow:inset 0 0 0 1px var(--border)"></i></div>
+                <p class="cap muted">6 de 11 jogos concluídos</p>
+                <span class="b2m laranja">Ver chave da etapa 1</span>
+              </div>
+              <div class="card col g8 apagado">
+                <div class="row sb"><p class="b1m">Etapa 2</p><span class="pill-s">Aguardando</span></div>
+                <p class="cap muted">Sorteada quando a etapa 1 terminar. Nenhuma dupla da etapa 1 se repete.</p>
+              </div>
+            </div>
+            <div class="col g8"><p class="t3">Como funciona</p>
+              <div class="card info-card">
+                <div class="info-lin"><span class="ic-q"><i data-lucide="shuffle"></i></span><div class="col" style="gap:0"><p class="cap muted">Equipes</p><p class="b2m">Rotativo · 2 etapas, duplas novas em cada uma</p></div></div>
+                <div class="info-lin"><span class="ic-q"><i data-lucide="trophy"></i></span><div class="col" style="gap:0"><p class="cap muted">Formato da etapa</p><p class="b2m">Eliminação simples · 18 pontos sem 2 de vantagem</p></div></div>
+                <div class="info-lin"><span class="ic-q"><i data-lucide="medal"></i></span><div class="col" style="gap:0"><p class="cap muted">Ranking</p><p class="b2m">Por atleta, soma das vitórias · pódio de 3</p></div></div>
+                <div class="info-lin"><span class="ic-q"><i data-lucide="map-pin"></i></span><div class="col" style="gap:0"><p class="cap muted">Quadras</p><p class="b2m">Quadra 1, Quadra 2</p></div></div>
+              </div>
+            </div>
+          </div>
+          <div style="flex:1"></div>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><b>Sortear etapa 2</b><span>Lançado o último placar da etapa 1, aparece "Sortear etapa 2". A folha confirma: os mesmos 22 atletas, 11 duplas novas, nenhuma repetida.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Mini Campeonato</span><span class="lado"><i data-lucide="x"></i></span></div>
+          <div class="corpo g12">
+            <div class="segapp"><span class="on">Geral</span><span>Inscrições</span><span>Ranking</span></div>
+            <div class="card col g8">
+              <div class="row sb"><p class="b1m">Etapa 1</p><span class="pill-s ok">Encerrada</span></div>
+              <p class="cap muted">Campeões: Bia Moreira e Léo Santos</p>
+            </div>
+            <div class="card col g8">
+              <div class="row sb"><p class="b1m">Etapa 2</p><span class="pill-s">Pronta pra sortear</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="sheet-veu"></div>
+        <div class="sheet novo">
+          <div class="row sb"><span class="t3">Sortear a etapa 2?</span><i data-lucide="x"></i></div>
+          <div class="row" style="gap:8px">
+            <div class="card stile"><span class="cap muted">Atletas</span><span class="t2">22</span></div>
+            <div class="card stile"><span class="cap muted">Duplas novas</span><span class="t2">11</span></div>
+          </div>
+          <div class="sugestao ok-faixa"><i data-lucide="circle-check"></i><div class="tx"><p class="cap">Nenhuma dupla da etapa 1 se repete. O sorteio equilibra o nível, como na etapa 1.</p></div></div>
+          <span class="cap muted">Os atletas recebem um aviso com o parceiro da etapa 2. Depois de sorteada, a etapa não se refaz.</span>
+          <button class="btn"><i data-lucide="shuffle"></i>Sortear etapa 2</button>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">6</div>
+        <div class="passo-txt"><b>Duplas da etapa 2</b><span>A chave abre com as duplas novas. Os botões no topo trocam de etapa.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Chaveamento</span><span class="lado"><i data-lucide="share-2"></i></span></div>
+          <div class="corpo g12">
+            <div class="eq-chips novo"><span class="chip">Etapa 1</span><span class="chip on">Etapa 2</span></div>
+            <span class="cap muted">1ª rodada · 11 duplas</span>
+            <div class="chv">
+              <div class="jg"><span class="st"><i></i>J1 · Quadra 1</span><div class="ln"><span>Bia Moreira e Tiago Rocha</span><b></b></div><div class="ln"><span>Léo Santos e Ana Lima</span><b></b></div></div>
+              <div class="jg"><span class="st"><i></i>J2 · Quadra 2</span><div class="ln"><span>Caio Mendes e Júlia Prado</span><b></b></div><div class="ln"><span>Rafa Costa e Duda Alves</span><b></b></div></div>
+              <div class="jg"><span class="st"><i></i>J3</span><div class="ln"><span>Gui Ramos e Lara Nunes</span><b></b></div><div class="ln"><span>Pedro Lins e Malu Reis</span><b></b></div></div>
+              <div class="jg"><span class="st"><i></i>J4</span><div class="ln"><span>Nina Torres e Davi Melo</span><b></b></div><div class="ln"><span>Enzo Farias e Lia Porto</span><b></b></div></div>
+              <div class="jg"><span class="st"><i></i>J5</span><div class="ln"><span>Igor Pires e Sofia Cruz</span><b></b></div><div class="ln"><span>Otto Viana e Cris Leal</span><b></b></div></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">7</div>
+        <div class="passo-txt"><b>Ranking por atleta</b><span>A aba Ranking lista atletas: as vitórias em cada etapa, o total e o saldo. Durante as etapas, o topo diz "Parcial". No fim, saem as medalhas e "Compartilhar ranking" gera a imagem do pódio.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Mini Campeonato</span><span class="lado"><i data-lucide="x"></i></span></div>
+          <div class="corpo g12">
+            <div class="segapp"><span>Geral</span><span>Inscrições</span><span class="on">Ranking</span></div>
+            <div class="row sb"><p class="t3">Ranking final</p><span class="pill-s ok">2 de 2 etapas</span></div>
+            <div class="rk novo">
+              <div class="rk-cab"><span>#</span><span class="grow">Atleta</span><span>E1</span><span>E2</span><span>V</span><span>Saldo</span></div>
+              <div class="rk-l p1"><span class="pos"><i data-lucide="medal"></i>1</span><span class="grow nm"><span class="avatar sm">BM</span>Bia Moreira</span><span>4</span><span>3</span><b>7</b><span>+38</span></div>
+              <div class="rk-l p2"><span class="pos"><i data-lucide="medal"></i>2</span><span class="grow nm"><span class="avatar sm">TR</span>Tiago Rocha</span><span>2</span><span>4</span><b>6</b><span>+29</span></div>
+              <div class="rk-l p3"><span class="pos"><i data-lucide="medal"></i>3</span><span class="grow nm"><span class="avatar sm">LS</span>Léo Santos</span><span>4</span><span>1</span><b>5</b><span>+21</span></div>
+              <div class="rk-l"><span class="pos">4</span><span class="grow nm"><span class="avatar sm">AL</span>Ana Lima</span><span>3</span><span>2</span><b>5</b><span>+12</span></div>
+              <div class="rk-l"><span class="pos">5</span><span class="grow nm"><span class="avatar sm">CM</span>Caio Mendes</span><span>1</span><span>3</span><b>4</b><span>+9</span></div>
+              <div class="rk-l"><span class="pos">5</span><span class="grow nm"><span class="avatar sm">JP</span>Júlia Prado</span><span>3</span><span>1</span><b>4</b><span>+9</span></div>
+              <div class="rk-l"><span class="pos">7</span><span class="grow nm"><span class="avatar sm">RC</span>Rafa Costa</span><span>2</span><span>1</span><b>3</b><span>+2</span></div>
+              <div class="rk-l"><span class="pos">8</span><span class="grow nm"><span class="avatar sm">DA</span>Duda Alves</span><span>1</span><span>1</span><b>2</b><span>−4</span></div>
+            </div>
+            <p class="cap muted">Vitórias somadas nas duas etapas. Empate: saldo de pontos, depois pontos feitos.</p>
+            <button class="btn sec">Compartilhar ranking</button>
+          </div>
+          <div style="flex:1"></div>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">8</div>
+        <div class="passo-txt"><span class="ramo">Atleta</span><b>O atleta vê o parceiro de cada etapa</b><span>Em "Minha inscrição", ele vê o parceiro e o jogo de cada etapa e a posição no ranking. Quando a etapa é sorteada, chega o aviso com o nome da dupla.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Minha inscrição</span><span class="lado"></span></div>
+          <div class="corpo g12">
+            <div class="push novo"><span class="pi"><img src="../img/logo-simbolo-laranja.png" alt=""></span><div class="col g4"><p class="b2m">Mini Campeonato de Verão</p><p class="cap">Sua dupla na etapa 2: Tiago Rocha. Primeiro jogo às 10:40 na Quadra 1.</p></div></div>
+            <div class="card row" style="gap:12px"><span class="avatar md">BM</span><div class="grow col g4"><p class="b1m">Bia Moreira</p><p class="cap muted">Pago · inscrição confirmada</p></div></div>
+            <div class="col g8 novo"><p class="t3">Suas etapas</p>
+              <div class="card col g8"><div class="row sb"><p class="b1m">Etapa 1</p><span class="pill-s ok">Campeã</span></div><p class="b2">Com Léo Santos · 4 vitórias</p></div>
+              <div class="card col g8"><div class="row sb"><p class="b1m">Etapa 2</p><span class="pill-s on">Em andamento</span></div><p class="b2">Com Tiago Rocha</p><p class="cap muted">J1 · Quadra 1 · contra Léo Santos e Ana Lima</p></div>
+            </div>
+            <div class="card row" style="gap:12px"><i data-lucide="medal" class="laranja"></i><div class="grow col g4"><p class="b2m">1º no ranking parcial</p><p class="cap muted">4 vitórias · saldo +24</p></div><i data-lucide="chevron-right" class="muted"></i></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo web">
+      <div class="passo-cab"><div class="passo-num">9</div>
+        <div class="passo-txt"><span class="ramo">Navegador</span><b>Etapas e ranking no painel</b><span>No computador, as etapas e o ranking ficam na coluna principal, e "Sortear etapa 2" vai para o topo quando a etapa 1 termina.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser">
+        <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>desafiae.com/arena-tournament-category/mini-campeonato</div></div>
+        <div class="browser-body">
+          <div class="shell" data-area="competicoes" data-item="Torneios">
+            <div class="shell-conteudo" style="gap:16px">
+              <span class="voltar" style="margin-bottom:0"><i data-lucide="arrow-left"></i>Mini Campeonato de Verão</span>
+              <div class="painel-cab"><div class="textos"><p class="t1">Mini Campeonato</p><p class="b2 muted">Mini Campeonato de Verão · Futevôlei · Rotativo</p></div><div class="acoes"><button class="btn inline novo"><i data-lucide="shuffle"></i>Sortear etapa 2</button></div></div>
+              <div class="colunas">
+                <div class="princ">
+                  <div class="card col">
+                    <div class="row sb"><p class="t3">Ranking por atleta</p><span class="pill-s">Parcial · etapa 1 de 2</span></div>
+                    <div class="rk">
+                      <div class="rk-cab"><span>#</span><span class="grow">Atleta</span><span>E1</span><span>E2</span><span>V</span><span>Saldo</span></div>
+                      <div class="rk-l"><span class="pos">1</span><span class="grow nm"><span class="avatar sm">BM</span>Bia Moreira</span><span>4</span><span>–</span><b>4</b><span>+24</span></div>
+                      <div class="rk-l"><span class="pos">1</span><span class="grow nm"><span class="avatar sm">LS</span>Léo Santos</span><span>4</span><span>–</span><b>4</b><span>+24</span></div>
+                      <div class="rk-l"><span class="pos">3</span><span class="grow nm"><span class="avatar sm">AL</span>Ana Lima</span><span>3</span><span>–</span><b>3</b><span>+15</span></div>
+                      <div class="rk-l"><span class="pos">3</span><span class="grow nm"><span class="avatar sm">JP</span>Júlia Prado</span><span>3</span><span>–</span><b>3</b><span>+15</span></div>
+                      <div class="rk-l"><span class="pos">5</span><span class="grow nm"><span class="avatar sm">TR</span>Tiago Rocha</span><span>2</span><span>–</span><b>2</b><span>+8</span></div>
+                    </div>
+                    <p class="cap muted">Na etapa 1 a dupla soma junto, então os dois empatam. A partir da etapa 2 os parceiros mudam e o ranking se separa.</p>
+                  </div>
+                </div>
+                <div class="lat" style="width:340px">
+                  <div class="col g8"><p class="t3">Etapas</p>
+                    <div class="card col g8"><div class="row sb"><p class="b1m">Etapa 1</p><span class="pill-s ok">Encerrada</span></div><p class="cap muted">Campeões: Bia Moreira e Léo Santos</p><span class="b2m laranja">Ver chave</span></div>
+                    <div class="card col g8"><div class="row sb"><p class="b1m">Etapa 2</p><span class="pill-s">Pronta pra sortear</span></div><p class="cap muted">22 atletas · 11 duplas novas</p></div>
+                  </div>
+                  <div class="card col g8"><div class="row" style="gap:8px"><i data-lucide="map-pin" class="ic laranja"></i><p class="b1m grow">Quadras</p><span class="b2m laranja">Editar quadras</span></div><p class="b2">Quadra 1, Quadra 2</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo web">
+      <div class="passo-cab"><div class="passo-num">10</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>Etapas demais para os atletas</b><span>Com 4 atletas dá para fazer no máximo 3 etapas sem repetir a dupla. Se a categoria tem 5, o app explica e deixa diminuir ali mesmo.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser">
+        <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>desafiae.com/arena-tournament-category/rei-da-areia</div></div>
+        <div class="browser-body">
+          <div class="shell" data-area="competicoes" data-item="Torneios">
+            <div class="shell-conteudo" style="gap:16px;position:relative">
+              <span class="voltar" style="margin-bottom:0"><i data-lucide="arrow-left"></i>Rei da Areia</span>
+              <div class="painel-cab"><div class="textos"><p class="t1">Rei da Areia</p><p class="b2 muted">Rotativo · 4 atletas · 5 etapas</p></div><div class="acoes"><button class="btn inline"><i data-lucide="git-fork"></i>Gerar etapa 1</button></div></div>
+              <div class="modal-w novo">
+                <div class="row sb"><span class="t3">Etapas demais pra 4 atletas</span><i data-lucide="x"></i></div>
+                <p class="b2">Sem repetir parceiro, 4 atletas fazem no máximo 3 etapas: cada um joga uma vez com cada outro. A categoria está com 5.</p>
+                <div class="sugestao"><i data-lucide="info"></i><div class="tx"><p class="cap">Outra saída é esperar mais inscritos: com 6 atletas, as 5 etapas fecham.</p></div></div>
+                <div class="row" style="gap:12px;justify-content:flex-end"><button class="btn inline sec">Voltar</button><button class="btn inline">Mudar pra 3 etapas</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+</div></section>
+
+<section class="duvidas">
+  <h2>Dúvidas comuns</h2>
+  <div class="lista">
+    <details><summary>O atleta paga cada etapa?</summary><p>Não. Ele se inscreve e paga uma vez, e joga todas as etapas.</p></details>
+    <details><summary>Sobrou um atleta. O que faço?</summary><p>Remova uma inscrição, com estorno, ou espere mais um. Com número ímpar a etapa 1 não sai.</p></details>
+    <details><summary>Um atleta desistiu no meio. Posso pôr outro?</summary><p>Depois que a etapa 1 sai, ninguém entra nem sai. Os jogos de quem desistiu viram W.O.</p></details>
+    <details><summary>Quem sorteia a etapa seguinte?</summary><p>Você, o organizador do torneio ou um moderador, em "Sortear etapa 2", quando a etapa anterior termina.</p></details>
+    <details><summary>Vale ponto no circuito da arena?</summary><p>Ainda não. A temporada conta a posição da dupla, e na rotativa quem tem posição é o atleta.</p></details>
+  </div>
+</section>
+
+<script src="../kit.js"></script>
+</body>
+</html>

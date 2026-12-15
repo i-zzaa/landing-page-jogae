@@ -120,10 +120,10 @@
 <section class="intro">
   <div class="lado"></div>
   <h1>Financeiro e Mercado Pago</h1>
-  <p>Você conecta a conta Mercado Pago que recebe reservas, ingressos, aulas avulsas e mensalidades, pelo app ou pelo navegador. Depois acompanha no "Financeiro", em Ajustes, quanto entrou no período, por origem, quadra, plano e forma de pagamento, e pode exportar tudo em CSV. Em "Pagamento da equipe" o app faz a conta de quanto pagar a cada professor no mês, e o professor vê os próprios ganhos.</p>
+  <p>Você conecta a conta Mercado Pago que recebe reservas, ingressos, aulas avulsas e mensalidades, pelo app ou pelo navegador. Depois acompanha no "Financeiro", em Ajustes, quanto entrou no período, por origem, quadra, plano e forma de pagamento, e pode exportar tudo em CSV. Em "Equipe interna", na aba Pagamento, o app faz a conta de quanto pagar a cada professor no mês, e o professor vê os próprios ganhos.</p>
   <ul class="regras">
     <li>O Financeiro é do plano Premium da arena.</li>
-    <li>Só dono, administrador e gerente abrem o Financeiro. Atendente e professor voltam para o Painel.</li>
+    <li>Só dono, administrador e gerente abrem o Financeiro. Recepção e professor voltam para o Painel.</li>
     <li>Sem Mercado Pago conectado, a arena não publica torneio nem recebe pelas reservas.</li>
     <li>A taxa do Desafiaê é de 10% em reserva, ingresso e aula avulsa, e de 2% em mensalidade.</li>
     <li>Em cada categoria de torneio você escolhe quem paga a taxa: se a arena absorve, ela sai do que você recebe; se repassa, o atleta já vê o valor com a taxa somada.</li>
@@ -133,7 +133,8 @@
     <li>A regra de cada professor tem um fixo do mês (opcional, proporcional aos dias entre a entrada e a saída dele) e valores padrão: por aula dada (dá para contar só aula com aluno presente), por aluno presente (check-in e visita validada de agregador), parte da mensalidade, parte da aula avulsa e por visita de agregador. A modalidade em que ele ganha diferente tem valores próprios; modalidade nova cai no padrão.</li>
     <li>A aula conta pela modalidade da turma e pelos valores de quem a deu: o substituto recebe pela regra dele. A porcentagem é sobre o que a arena recebeu (pelo app, já sem a taxa do Desafiaê; no balcão, cheio). A mensalidade paga é dividida pelos check-ins do aluno nas aulas do plano; sem check-in, fica com a arena.</li>
     <li>O mês corrente é prévia. A partir do dia 1º a gestão fecha o mês que terminou; se ninguém fechar, ele fecha sozinho no dia 5. Mês fechado não muda mais. Bônus e desconto, com motivo, entram até marcar como pago.</li>
-    <li>O pagamento é feito fora do app (Pix, dinheiro ou transferência) e você só marca como pago; dá para desfazer em até 7 dias. O professor recebe o aviso e o extrato em PDF. Vale em qualquer plano ativo da arena, não vale para assessoria e não entra no Financeiro.</li>
+    <li>O pagamento é feito fora do app (Pix, dinheiro ou transferência) e você só marca como pago; dá para desfazer em até 7 dias. O professor recebe o aviso e o extrato em PDF. Vale em qualquer plano ativo da arena, e não vale para assessoria. No Premium e no Elite, o mês fechado vira conta a pagar e, marcado como pago, sai do caixa.</li>
+    <li>O Financeiro tem as abas Caixa, Contas e Recebido. Esta página mostra o Recebido; o resto está em <a href="financeiro-contas.html">Caixa, contas e folha</a>.</li>
   </ul>
   <div class="plataforma"></div>
 </section>
@@ -146,7 +147,7 @@
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">1</div>
-        <div class="passo-txt"><b>Aviso na Home: Conecte o Mercado Pago</b><span>Se a arena ainda não tem conta conectada, o Painel mostra este aviso uma vez (e de novo se uma cobrança falhar por falta da conta). Toque em "Conectar agora" para ir à tela "Recebimentos".</span></div>
+        <div class="passo-txt"><b>Aviso no Painel: conecte o Mercado Pago</b><span>Se a arena ainda não tem conta conectada, o Painel mostra este aviso uma vez (e de novo se uma cobrança falhar por falta da conta). Toque em "Conectar agora" para ir à tela "Recebimentos".</span></div>
       </div>
       <div class="phone"><div class="screen">
         <div class="screen-body com-abas">
@@ -227,7 +228,7 @@
       <div class="phone"><div class="screen">
         <div class="screen-body com-abas" style="gap:16px">
           <div class="card sem-pad">
-            <div class="lrow"><i data-lucide="users"></i><span class="l">Usuários vinculados</span><i data-lucide="chevron-right" class="chev"></i></div>
+            <div class="lrow"><i data-lucide="users"></i><span class="l">Equipe interna</span><i data-lucide="chevron-right" class="chev"></i></div>
             <div class="lrow"><i data-lucide="chart-line"></i><span class="l">Analytics</span><i data-lucide="chevron-right" class="chev"></i></div>
             <div class="lrow"><i data-lucide="users-round"></i><span class="l">Meus atletas</span><i data-lucide="chevron-right" class="chev"></i></div>
             <div class="lrow"><i data-lucide="bell"></i><span class="l">Lembretes</span><i data-lucide="chevron-right" class="chev"></i></div>
@@ -414,7 +415,7 @@
     <div class="passo">
       <div class="passo-cab">
         <div class="passo-num">1</div>
-        <div class="passo-txt"><b>Ajustes</b><span>Na aba Ajustes, toque em "Pagamento da equipe". A linha só aparece para a gestão da arena (dono, administrador e gerente).</span></div>
+        <div class="passo-txt"><b>Ajustes</b><span>Na aba Ajustes, toque em "Equipe interna" e abra a aba "Pagamento". Ela só aparece para a gestão da arena (dono, administrador e gerente).</span></div>
       </div>
       <div class="phone print"><div class="screen"><img src="../img/prints/pagamento-equipe/01-ajustes.jpg" alt="Ajustes da arena com as linhas Analytics, Meus atletas, Lembretes, Plano, Financeiro, Pagamento da equipe e Agregadores"></div></div>
     </div>
@@ -745,7 +746,7 @@
       <div class="browser-wrap"><div class="browser b1440">
         <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>desafiae.com/arena-staff-pay</div></div>
         <div class="browser-body">
-          <div class="shell" data-area="dinheiro" data-item="Pagamento da equipe">
+          <div class="shell" data-area="pessoas" data-item="Equipe interna">
             <div class="shell-conteudo">
               <div class="wph"><div class="tx"><p class="t1">Pagamento da equipe</p><p class="b2 muted">Arena Maré Alta · Outubro de 2026</p></div><div class="ac"><button class="btn inline contorno"><i data-lucide="download"></i>Exportar CSV</button><button class="btn inline"><i data-lucide="check-check"></i>Marcar todos como pagos</button><span class="sino"><i data-lucide="bell"></i></span></div></div>
               <div><span class="mes-p"><i data-lucide="chevron-left"></i><span class="b2m">Outubro de 2026</span><i data-lucide="chevron-right"></i></span></div>
@@ -781,12 +782,12 @@
     <details><summary>Preciso conectar o Mercado Pago?</summary><p>Sim. Sem conta conectada, a arena não publica torneio nem recebe pelas reservas.</p></details>
     <details><summary>Posso trocar a conta que recebe?</summary><p>Sim. Em "Recebimentos", toque em "Conectar outra conta" e autorize a nova conta no site do Mercado Pago.</p></details>
     <details><summary>Por que as visitas da TotalPass e da Wellhub não entram no "Recebido"?</summary><p>Porque quem paga é o agregador, fora do Mercado Pago. O valor dessas visitas é só uma estimativa.</p></details>
-    <details><summary>Quem da equipe vê o Financeiro?</summary><p>Dono, administrador e gerente. Atendente e professor não abrem a tela.</p></details>
+    <details><summary>Quem da equipe vê o Financeiro?</summary><p>Dono, administrador e gerente. Recepção e professor não abrem a tela.</p></details>
     <details><summary>Consigo conectar o Mercado Pago pelo computador?</summary><p>Sim. Em "Recebimentos", no painel do navegador, clique em "Conectar com Mercado Pago", autorize no site do Mercado Pago e você volta direto para o painel com a conta conectada. Não precisa do app.</p></details>
     <details><summary>Como o app calcula quanto pagar a cada professor?</summary><p>Pela regra que você define para ele: fixo do mês (opcional) e valores por aula dada, por aluno presente, parte da mensalidade, parte da aula avulsa e por visita de agregador, com valores próprios na modalidade em que ele ganha diferente. A conta usa as aulas, os check-ins e os pagamentos que já estão no app.</p></details>
     <details><summary>Como a mensalidade entra no ganho do professor?</summary><p>A mensalidade paga é dividida entre as aulas em que o aluno fez check-in no período. Cada professor fica com a porcentagem dele sobre a parte das próprias aulas. Quem não fez nenhum check-in não entra na divisão, e a mensalidade fica com a arena.</p></details>
     <details><summary>Esqueci de fechar o mês. E agora?</summary><p>Ele fecha sozinho no dia 5. Depois de fechado, os valores não mudam, mas bônus e desconto ainda entram até você marcar como pago.</p></details>
-    <details><summary>O app paga o professor?</summary><p>Não. Você paga fora do app (Pix, dinheiro ou transferência) e só marca como pago. O professor recebe o aviso e o extrato em PDF. Esse pagamento não entra no Financeiro.</p></details>
+    <details><summary>O app paga o professor?</summary><p>Não. Você paga fora do app (Pix, dinheiro ou transferência) e só marca como pago. O professor recebe o aviso e o extrato em PDF. No Premium e no Elite, esse pagamento aparece nas contas a pagar e no caixa.</p></details>
     <details><summary>O professor vê quanto os outros ganham?</summary><p>Não. Ele vê só os próprios ganhos, em "Meus ganhos" e no card "Seus ganhos" da Início. A recepção não vê o pagamento da equipe.</p></details>
   </div>
 </section>

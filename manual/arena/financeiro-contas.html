@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caixa, contas e folha · Manual do Desafiaê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.28.0/dist/umd/lucide.min.js"></script>
+<style>
+  /* CSS só desta página, sempre com as variáveis do kit (peças de arena/equipe-pagamento.html) */
+  .topo, .intro, .trilho-fluxo, .bloco-dec { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  .sh { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; flex: none; }
+  .sh .t { font: 600 18px/26px var(--font); text-align: center; flex: 1; }
+  .sh svg { width: 24px; height: 24px; }
+  .corpo12 { gap: 12px; }
+  .tag.sem-ponto::before { display: none; }
+  .rot-sec { font: 500 12px/16px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+  .rodape { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 34px; display: flex; flex-direction: column; gap: 8px; background: var(--background); border-top: 1px solid var(--border); z-index: 3; }
+  .com-rodape { padding-bottom: 120px; }
+  /* Ajustes */
+  .aj-ln { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .aj-ln:last-child { border-bottom: 0; }
+  .aj-ln > svg:first-child { width: 20px; height: 20px; flex: none; color: var(--text-muted); }
+  .aj-ln .rot { flex: 1; font: 400 16px/24px var(--font); }
+  .aj-ln .chev { width: 20px; height: 20px; color: var(--text-muted); }
+  .aj-ln.novo { background: var(--primary-wash); }
+  .aj-ln.novo > svg:first-child { color: var(--primary); }
+  /* listas */
+  .grupo { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-card); }
+  .prof { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .prof:last-child { border-bottom: 0; }
+  .prof .txt { flex: 1; min-width: 0; display: grid; gap: 4px; }
+  .prof .txt p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .prof > svg { width: 20px; height: 20px; color: var(--text-muted); flex: none; }
+  .prof .acoes { display: flex; gap: 8px; }
+  .funcs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .alerta { display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--warning-soft); border: 1px solid #fbdcbc; align-items: flex-start; }
+  .alerta > svg { width: 20px; height: 20px; color: var(--warning); flex: none; }
+  .alerta.erro { background: var(--danger-soft); border-color: #f6cfcc; }
+  .alerta.erro > svg { color: var(--danger); }
+  .info-box { display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--info-soft); border: 1px solid #cfe0f1; align-items: flex-start; }
+  .info-box > svg { width: 20px; height: 20px; color: var(--info); flex: none; }
+  .sheet-cab { display: flex; align-items: center; justify-content: space-between; }
+  .sheet-cab svg { width: 24px; height: 24px; }
+  /* papel */
+  .papel { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  .papel.on { border-color: var(--primary); background: var(--primary-wash); }
+  .papel .txt { flex: 1; display: grid; gap: 2px; }
+  /* matriz de permissões */
+  .matriz { width: 100%; border-collapse: collapse; font: 400 12px/16px var(--font); }
+  .matriz th { font: 500 11px/14px var(--font); color: var(--text-muted); text-align: center; padding: 6px 2px; }
+  .matriz th:first-child, .matriz td:first-child { text-align: left; }
+  .matriz td { padding: 8px 2px; border-top: 1px solid var(--border); text-align: center; }
+  .matriz td svg { width: 16px; height: 16px; }
+  .matriz .s { color: var(--success); } .matriz .n { color: #cfcfcf; } .matriz .p { color: var(--warning); }
+  .matriz tr.novo td { background: var(--primary-wash); }
+  /* semana */
+  .semana { display: flex; align-items: center; justify-content: space-between; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; }
+  .semana svg { width: 20px; height: 20px; color: var(--text-muted); }
+  .semana .m { font: 500 16px/24px var(--font); }
+  .dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .dia { display: grid; justify-items: center; gap: 2px; padding: 6px 0; border-radius: 10px; font: 500 11px/14px var(--font); color: var(--text-muted); position: relative; }
+  .dia b { font: 600 15px/20px var(--font); color: var(--text); }
+  .dia.on { background: var(--secondary); color: var(--text-inverse-muted); }
+  .dia.on b { color: var(--text-inverse); }
+  .dia .bur { position: absolute; top: 4px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--danger); }
+  /* faixa de cobertura (07h–23h = 16h) */
+  .cob { display: grid; gap: 6px; }
+  .cob .cab { display: flex; justify-content: space-between; align-items: baseline; }
+  .trilho { position: relative; height: 28px; border-radius: 8px; background: var(--surface-alt); overflow: hidden; }
+  .trilho .seg-t { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding: 0 8px; font: 500 11px/14px var(--font); color: #fff; white-space: nowrap; overflow: hidden; border-right: 2px solid var(--surface); }
+  .trilho .bur-t { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, var(--danger-soft) 0 6px, #f9d9d6 6px 12px); border: 1.5px dashed var(--danger); border-radius: 6px; display: flex; align-items: center; justify-content: center; font: 600 11px/14px var(--font); color: var(--danger); }
+  .horas { display: flex; justify-content: space-between; font: 400 10px/12px var(--font); color: var(--text-muted); }
+  .f-rec { background: var(--primary); } .f-prof { background: var(--secondary); } .f-man { background: var(--info); } .f-bar { background: var(--accent); color: var(--text) !important; } .f-lim { background: var(--success); }
+  /* turno */
+  .turno { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .turno:last-child { border-bottom: 0; }
+  .turno .hr { width: 74px; font: 500 13px/18px var(--font); font-variant-numeric: tabular-nums; }
+  .turno .barra { width: 4px; align-self: stretch; border-radius: 2px; }
+  .turno .txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .toast2 { position: absolute; left: 12px; right: 12px; top: 54px; background: var(--surface); border-radius: 16px; box-shadow: 0 10px 24px rgba(31,31,31,.18); padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; z-index: 9; }
+  .toast2 img { width: 32px; height: 32px; border-radius: 8px; }
+  .toast2 .txt { display: grid; gap: 2px; flex: 1; }
+  .sub-cand { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  .sub-cand.on { border-color: var(--primary); background: var(--primary-wash); }
+  .sub-cand.off { background: var(--surface-alt); }
+  .sub-cand.off .b1m { color: var(--text-muted); }
+  .sub-cand .txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .proximo { background: var(--secondary); color: var(--text-inverse); border-radius: 12px; padding: 14px 16px; display: grid; gap: 4px; }
+  .proximo .v { font: 600 20px/26px var(--font); }
+  .proximo .cap { color: var(--text-inverse-muted); }
+  .passos-troca { display: grid; gap: 0; }
+  .pt { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; }
+  .pt .bol { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--surface-alt); color: var(--text-muted); font: 600 11px/1 var(--font); }
+  .pt .bol.ok { background: var(--success); color: #fff; }
+  .pt .bol.ok svg { width: 14px; height: 14px; }
+  .pt .bol.vez { background: var(--primary); color: #fff; }
+
+  /* ---- navegador ---- */
+  .wph { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .wph .textos { display: grid; gap: 4px; }
+  .wph .ac { display: flex; align-items: center; gap: 12px; }
+  .wph .btn { width: auto; }
+  .w-cols { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+  .grade { width: 100%; border-collapse: separate; border-spacing: 0; font: 400 12px/16px var(--font); }
+  .grade th { font: 500 12px/16px var(--font); color: var(--text-muted); text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+  .grade th.hoje { color: var(--primary); }
+  .grade td { padding: 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .grade td:first-child { padding: 10px 12px; white-space: nowrap; }
+  .grade tr.fn td { background: var(--surface-alt); font: 500 11px/14px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); padding: 6px 12px; }
+  .grade tr.cobre td { background: var(--surface); }
+  .pill { display: block; border-radius: 6px; padding: 4px 6px; font: 500 11px/14px var(--font); font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+  .pill.rec { background: var(--primary-soft); color: var(--primary-dark); }
+  .pill.prof { background: var(--secondary-soft); color: var(--text); border: 1px solid var(--border); }
+  .pill.man { background: var(--info-soft); color: var(--info); }
+  .pill.bar { background: var(--accent-soft); color: #9a6a00; }
+  .pill.folga { background: transparent; color: var(--text-muted); border: 1px dashed var(--border); }
+  .pill.bur { background: var(--danger-soft); color: var(--danger); border: 1px dashed var(--danger); }
+  .pill.ok { background: var(--success-soft); color: var(--success); }
+  .pill.troca { background: var(--primary-wash); color: var(--primary-dark); border: 1px dashed var(--primary); }
+  .pn { display: flex; align-items: center; gap: 10px; }
+  .bloco-dec { max-width: 1180px; margin: 0 auto 64px; }
+  .bloco-dec .card { display: grid; gap: 12px; }
+  .bloco-dec ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 21px; }
+  .bloco-dec em { font-style: normal; color: #777; }
+
+  /* peças das páginas de presença, tarefas, chat e desempenho */
+  .qr { width: 160px; height: 160px; margin: 0 auto; border-radius: 12px; background:
+    conic-gradient(from 90deg at 18% 18%, var(--text) 25%, transparent 0) 0 0/40px 40px,
+    repeating-linear-gradient(90deg, var(--text) 0 6px, transparent 6px 14px),
+    repeating-linear-gradient(0deg, transparent 0 8px, #fff 8px 13px); border: 10px solid #fff; box-shadow: 0 0 0 1px var(--border); }
+  .camera { position: relative; flex: 1; min-height: 420px; border-radius: 0; background: linear-gradient(160deg, #3a3a3a, #161616); display: grid; place-items: center; }
+  .camera .mira { width: 200px; height: 200px; border-radius: 20px; border: 3px solid var(--primary); box-shadow: 0 0 0 999px rgba(0,0,0,.35); display: grid; place-items: center; }
+  .camera .mira .qr { width: 140px; height: 140px; border-width: 8px; }
+  .camera .leg-c { position: absolute; left: 20px; right: 20px; bottom: 40px; color: #fff; text-align: center; display: grid; gap: 4px; }
+  .grande { display: grid; justify-items: center; gap: 6px; padding: 16px 0 8px; text-align: center; }
+  .grande .ic-ok { width: 64px; height: 64px; border-radius: 50%; background: var(--success-soft); display: grid; place-items: center; }
+  .grande .ic-ok svg { width: 32px; height: 32px; color: var(--success); }
+  .grande .v { font: 600 32px/40px var(--font); font-variant-numeric: tabular-nums; }
+  .tiles { display: flex; gap: 12px; }
+  .tile { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-card); padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .tile .v { font: 600 20px/28px var(--font); font-variant-numeric: tabular-nums; }
+  .tile .v.hl { color: var(--primary); } .tile .v.vermelho { color: var(--danger); } .tile .v.verde { color: var(--success); }
+  .ln { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .ln:last-child { border-bottom: 0; }
+  .ln .txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .ln .n { font: 500 14px/20px var(--font); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ln .n.verde { color: var(--success); } .ln .n.vermelho { color: var(--danger); } .ln .n.laranja { color: var(--warning); }
+  .item-ck { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .item-ck:last-child { border-bottom: 0; }
+  .item-ck .txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .item-ck .foto { width: 44px; height: 44px; border-radius: 8px; background: linear-gradient(135deg, #d9c7a8, #a88f6a); flex: none; }
+  .item-ck .foto.pede { background: var(--surface-alt); border: 1.5px dashed var(--border); display: grid; place-items: center; }
+  .item-ck .foto.pede svg { width: 18px; height: 18px; color: var(--text-muted); }
+  .progresso { height: 8px; border-radius: 4px; background: var(--surface-alt); overflow: hidden; }
+  .progresso i { display: block; height: 100%; background: var(--primary); border-radius: 4px; }
+  .msgs { display: grid; gap: 10px; }
+  .msg { max-width: 78%; display: grid; gap: 2px; }
+  .msg .bal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px 16px 16px 4px; padding: 8px 12px; font: 400 14px/20px var(--font); }
+  .msg.eu { justify-self: end; } .msg.eu .bal { background: var(--primary); color: #fff; border-color: var(--primary); border-radius: 16px 16px 4px 16px; }
+  .msg .quem { font: 500 11px/14px var(--font); color: var(--text-muted); padding-left: 4px; }
+  .sis { justify-self: center; font: 500 12px/16px var(--font); color: var(--text-muted); background: var(--surface-alt); border-radius: 999px; padding: 4px 12px; display: flex; gap: 6px; align-items: center; }
+  .sis svg { width: 14px; height: 14px; }
+  .mural { background: var(--accent-soft); border: 1px solid #f6e0a8; border-radius: 12px; padding: 12px 14px; display: grid; gap: 6px; }
+  .mural .cab { display: flex; gap: 8px; align-items: center; }
+  .mural .cab svg { width: 16px; height: 16px; color: #9a6a00; }
+  .campo-msg { display: flex; gap: 8px; align-items: center; padding: 10px 16px 30px; border-top: 1px solid var(--border); background: var(--surface); position: absolute; left: 0; right: 0; bottom: 0; }
+  .campo-msg .input { flex: 1; height: 40px; border-radius: 999px; }
+  .campo-msg .env { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); display: grid; place-items: center; color: #fff; }
+  .campo-msg .env svg { width: 18px; height: 18px; }
+  .barras { display: flex; align-items: flex-end; gap: 8px; height: 90px; }
+  .barras div { flex: 1; display: grid; gap: 4px; justify-items: center; align-self: stretch; align-content: end; }
+  .barras i { display: block; width: 100%; border-radius: 6px 6px 0 0; background: var(--primary-tint); }
+  .barras div.at i { background: var(--primary); }
+  .barras span { font: 400 10px/12px var(--font); color: var(--text-muted); }
+  .estrelas { display: flex; gap: 6px; justify-content: center; }
+  .estrelas svg { width: 34px; height: 34px; color: var(--border); }
+  .estrelas svg.on { color: var(--gold); fill: var(--gold); }
+  .nota-p { display: inline-flex; gap: 4px; align-items: center; font: 600 14px/20px var(--font); }
+  .nota-p svg { width: 14px; height: 14px; color: var(--gold); fill: var(--gold); }
+  .w-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .stat .v.hl { color: var(--primary); }
+  .tabela td.dir, .tabela th.dir { text-align: right; }
+  .tabela tr.sel td { background: var(--primary-wash); }
+  .w-cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+</style>
+<style>
+  /* peças desta página: duas camadas, fluxo de caixa e e-mail do repasse */
+  .camada { display: inline-flex; align-items: center; gap: 4px; font: 500 11px/14px var(--font); color: var(--text-muted); }
+  .camada svg { width: 12px; height: 12px; }
+  .camada.app { color: var(--info); }
+  .saldo { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-card); padding: 14px 16px; display: grid; gap: 6px; }
+  .saldo .v { font: 600 28px/36px var(--font); font-variant-numeric: tabular-nums; }
+  .saldo .pares { display: flex; gap: 16px; }
+  .saldo .pares div { display: grid; gap: 2px; }
+  .fluxo-barras { display: flex; align-items: flex-end; gap: 14px; height: 120px; padding-top: 8px; }
+  .fluxo-barras .sem { flex: 1; display: grid; gap: 6px; justify-items: center; align-self: stretch; align-content: end; }
+  .fluxo-barras .par { display: flex; gap: 3px; align-items: flex-end; height: 96px; width: 100%; justify-content: center; }
+  .fluxo-barras .par i { display: block; width: 40%; border-radius: 4px 4px 0 0; }
+  .fluxo-barras .par i.e { background: var(--success); }
+  .fluxo-barras .par i.s { background: var(--danger); opacity: .85; }
+  .fluxo-barras .par i.prev { opacity: .35; }
+  .fluxo-barras span { font: 400 10px/12px var(--font); color: var(--text-muted); }
+  .legenda { display: flex; gap: 14px; flex-wrap: wrap; }
+  .legenda span { display: inline-flex; gap: 6px; align-items: center; font: 400 12px/16px var(--font); color: var(--text-muted); }
+  .legenda i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .venc { font: 500 12px/16px var(--font); color: var(--text-muted); white-space: nowrap; }
+  .venc.atraso { color: var(--danger); }
+  .email { background: #f4f4f4; padding: 18px 14px; display: grid; gap: 12px; }
+  .email .cx { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  .email .cx-top { background: var(--primary); padding: 16px; display: flex; justify-content: center; }
+  .email .cx-top img { height: 26px; filter: brightness(0) invert(1); }
+  .email .cx-corpo { padding: 16px; display: grid; gap: 10px; }
+  .email .meta { font: 400 12px/16px var(--font); color: var(--text-muted); display: grid; gap: 2px; padding: 0 4px; }
+  .anexo { display: flex; gap: 10px; align-items: center; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .anexo svg { width: 20px; height: 20px; color: var(--danger); flex: none; }
+</style>
+</head>
+<body>
+<header id="proto" data-lado="arena" data-fluxo="financeiro-contas"></header>
+<section class="intro">
+  <div class="lado"></div>
+  <h1>Caixa, contas e folha</h1>
+  <p>O Financeiro mostra o caixa da arena, não só o que já entrou. O que o app sabe vira conta a receber sozinho: mensalidade, reserva, inscrição, matrícula e aluguel fixo. Você lança o que paga, e a folha e o repasse dos professores viram contas do mês. No celular, são as abas Caixa, Contas e Recebido do Financeiro; no navegador, Contas e Folha têm item próprio no menu Dinheiro.</p>
+  <ul class="regras">
+    <li>Cada linha diz de onde veio. "Pelo app" é o que passou pelo provedor de pagamento, já sem as taxas, e bate com o extrato dele. "Lançado" é o que a arena registrou à mão: balcão, despesas, folha e repasse. O saldo soma as duas.</li>
+    <li>As contas a receber nascem sozinhas: mensalidade em aberto (com a matrícula na primeira), reserva confirmada sem pagamento e ingresso com lote reservado. Pago pelo app, a baixa é sozinha; no balcão, a gestão marca como recebido.</li>
+    <li>Aluguel fixo é o espaço que a arena aluga por mês (loja, bar, escolinha de fora). A conta de cada mês nasce 10 dias antes do vencimento, até a data de fim.</li>
+    <li>Matrícula é uma taxa única por plano de aluno, cobrada na primeira fatura de quem nunca pagou mensalidade na arena. Não volta na renovação, na pausa nem na troca de plano.</li>
+    <li>A folha controla o que você paga: salário (proporcional à entrada e à saída no mês), diária do autônomo, vale-transporte por dia e bonificação ou desconto com motivo. INSS, FGTS, IRRF e eSocial ficam com o contador.</li>
+    <li>O repasse dos professores, em Equipe interna, aba Pagamento, vira conta a pagar quando o mês fecha e, marcado como pago, sai do caixa.</li>
+    <li>Só a gestão (dono, administrador e gerente) vê o caixa, as contas e a folha. Do plano Premium para cima.</li>
+  </ul>
+  <div class="plataforma"></div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="passos">
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div><div class="passo-txt"><b>Caixa do mês</b><span>Em Ajustes, toque em "Financeiro", na aba Caixa. Em cima, o saldo de hoje e o previsto para o fim do mês. Depois, as entradas e saídas de cada semana: o que já aconteceu em cor cheia e o previsto em cor clara.</span></div></div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body corpo12">
+          <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Financeiro</span><i data-lucide="x"></i></div>
+          <div class="seg"><span class="on">Caixa</span><span>Contas</span><span>Recebido</span></div>
+          <div class="row sb"><i data-lucide="chevron-left" style="width:20px;height:20px"></i><p class="b1m">Dezembro de 2026</p><i data-lucide="chevron-right" style="width:20px;height:20px"></i></div>
+          <div class="saldo">
+            <span class="cap muted">Saldo hoje, 11/12</span>
+            <span class="v">R$ 12.760,00</span>
+            <div class="pares">
+              <div><span class="cap muted">Previsto em 31/12</span><span class="b2m num">R$ 12.267,60</span></div>
+              <div><span class="cap muted">Saldo em 1/12</span><span class="b2m num">R$ 8.200,00</span></div>
+            </div>
+          </div>
+          <div class="tiles">
+            <div class="tile"><span class="cap muted">Entradas</span><span class="v verde">R$ 16.800,00</span><span class="cap muted">R$ 6.940,00 já entrou</span></div>
+            <div class="tile"><span class="cap muted">Saídas</span><span class="v vermelho">R$ 12.732,40</span><span class="cap muted">R$ 2.380,00 já saiu</span></div>
+          </div>
+          <div class="card" style="display:grid;gap:10px">
+            <p class="t3">Por semana</p>
+            <div class="fluxo-barras">
+              <div class="sem"><div class="par"><i class="e" style="height:62%"></i><i class="s" style="height:20%"></i></div><span>1–7</span></div>
+              <div class="sem"><div class="par"><i class="e" style="height:30%"></i><i class="s prev" style="height:48%"></i></div><span>8–14</span></div>
+              <div class="sem"><div class="par"><i class="e prev" style="height:44%"></i><i class="s prev" style="height:14%"></i></div><span>15–21</span></div>
+              <div class="sem"><div class="par"><i class="e prev" style="height:38%"></i><i class="s prev" style="height:96%"></i></div><span>22–31</span></div>
+            </div>
+            <div class="legenda"><span><i style="background:var(--success)"></i>Entrada</span><span><i style="background:var(--danger)"></i>Saída</span><span><i style="background:var(--border)"></i>Previsto</span></div>
+          </div>
+          <p class="rot-sec">Próximos dias</p>
+          <div class="grupo" style="padding:0 16px">
+            <div class="ln"><div class="txt"><p class="b2m">Mensalidades · 9 alunos</p><span class="camada app"><i data-lucide="smartphone"></i>Pelo app</span></div><span class="venc">12/12</span><span class="n verde">+ R$ 2.160,00</span></div>
+            <div class="ln"><div class="txt"><p class="b2m">Conta de luz</p><span class="camada"><i data-lucide="pencil"></i>Lançado</span></div><span class="venc">15/12</span><span class="n vermelho">− R$ 1.250,00</span></div>
+            <div class="ln"><div class="txt"><p class="b2m">Aluguel · Loja Point Beach</p><span class="camada"><i data-lucide="pencil"></i>Lançado</span></div><span class="venc">15/12</span><span class="n verde">+ R$ 1.800,00</span></div>
+          </div>
+          <div style="height:12px"></div>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div><div class="passo-txt"><b>Contas a receber</b><span>Na aba Contas, em "A receber", por ordem de vencimento, com as vencidas em cima. Cada conta mostra a origem. Nada disso foi digitado.</span></div></div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body corpo12">
+          <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Financeiro</span><i data-lucide="x"></i></div>
+          <div class="seg"><span>Caixa</span><span class="on">Contas</span><span>Recebido</span></div>
+          <div class="chips"><span class="chip on">A receber</span><span class="chip">A pagar</span></div>
+          <div class="tiles">
+            <div class="tile"><span class="cap muted">Vencido</span><span class="v vermelho">R$ 600,00</span></div>
+            <div class="tile"><span class="cap muted">Até 31/12</span><span class="v">R$ 9.860,00</span></div>
+          </div>
+          <p class="rot-sec">Vencidas</p>
+          <div class="grupo" style="padding:0 16px">
+            <div class="ln"><div class="txt"><p class="b2m">Mensalidade · Bia Moreira</p><p class="cap muted">Beach tennis 2x · dezembro</p><span class="camada app"><i data-lucide="smartphone"></i>Pelo app</span></div><div class="col" style="align-items:flex-end;gap:2px"><span class="n">R$ 240,00</span><span class="venc atraso">05/12</span></div></div>
+            <div class="ln"><div class="txt"><p class="b2m">Mensalidade + matrícula · Leo Prado</p><p class="cap muted">Futevôlei 3x · 1ª fatura</p><span class="camada app"><i data-lucide="smartphone"></i>Pelo app</span></div><div class="col" style="align-items:flex-end;gap:2px"><span class="n">R$ 360,00</span><span class="venc atraso">08/12</span></div></div>
+          </div>
+          <p class="rot-sec">Esta semana</p>
+          <div class="grupo" style="padding:0 16px">
+            <div class="ln"><div class="txt"><p class="b2m">Mensalidades · 9 alunos</p><p class="cap muted">Vencimento dia 12</p><span class="camada app"><i data-lucide="smartphone"></i>Pelo app</span></div><div class="col" style="align-items:flex-end;gap:2px"><span class="n">R$ 2.160,00</span><span class="venc">12/12</span></div></div>
+            <div class="ln"><div class="txt"><p class="b2m">Reserva · Quadra 1 · Caio Lima</p><p class="cap muted">Confirmada, paga na hora</p><span class="camada"><i data-lucide="store"></i>Balcão</span></div><div class="col" style="align-items:flex-end;gap:2px"><span class="n">R$ 120,00</span><span class="venc">13/12</span></div></div>
+            <div class="ln"><div class="txt"><p class="b2m">Aluguel · Loja Point Beach</p><p class="cap muted">Aluguel fixo de dezembro</p><span class="camada"><i data-lucide="pencil"></i>Lançado</span></div><div class="col" style="align-items:flex-end;gap:2px"><span class="n">R$ 1.800,00</span><span class="venc">15/12</span></div></div>
+            <div class="ln"><div class="txt"><p class="b2m">Inscrições · Open de Verão</p><p class="cap muted">6 ingressos com lote reservado</p><span class="camada app"><i data-lucide="smartphone"></i>Pelo app</span></div><div class="col" style="align-items:flex-end;gap:2px"><span class="n">R$ 720,00</span><span class="venc">até 16/12</span></div></div>
+          </div>
+          <button class="btn contorno"><i data-lucide="house"></i>Aluguéis fixos</button>
+          <div style="height:12px"></div>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div><div class="passo-txt"><b>Marcar como recebido</b><span>Só aparece em conta do balcão ou lançada. A conta paga pelo app tem baixa sozinha. Dá para receber só uma parte, e o resto fica em aberto.</span></div></div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body"><div class="sh"><i data-lucide="arrow-left"></i><span class="t">Financeiro</span><span style="width:24px"></span></div></div>
+        <div class="sheet-veu"></div>
+        <div class="sheet" style="gap:12px">
+          <div class="sheet-cab"><p class="t3">Aluguel · Loja Point Beach</p><i data-lucide="x"></i></div>
+          <p class="cap muted">Vence em 15/12 · aluguel fixo de dezembro</p>
+          <div class="field"><span class="rot">Valor recebido</span><div class="input">R$ 1.800,00</div></div>
+          <div class="field"><span class="rot">Como</span><div class="chips"><span class="chip on">Pix</span><span class="chip">Dinheiro</span><span class="chip">Cartão na maquininha</span><span class="chip">Transferência</span></div></div>
+          <div class="field"><span class="rot">Data</span><div class="input">11/12/2026</div></div>
+          <p class="nota"><i data-lucide="info"></i>Isso entra no caixa como "Lançado" e pode ser desfeito em até 7 dias.</p>
+          <button class="btn"><i data-lucide="check"></i>Marcar recebido</button>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div><div class="passo-txt"><b>Aluguel fixo</b><span>Quem aluga, o quê, o valor, o dia do vencimento, o início e o fim (opcional).</span></div></div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body corpo12 com-rodape">
+          <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Aluguel fixo</span><i data-lucide="x"></i></div>
+          <div class="field"><span class="rot">Quem aluga</span><div class="input">Loja Point Beach</div></div>
+          <div class="field"><span class="rot">O que é alugado</span><div class="input">Loja da entrada</div></div>
+          <div class="row" style="gap:8px"><div class="field grow"><span class="rot">Valor por mês</span><div class="input">R$ 1.800,00</div></div><div class="field grow"><span class="rot">Vence todo dia</span><div class="input">15</div></div></div>
+          <div class="row" style="gap:8px"><div class="field grow"><span class="rot">Começa em</span><div class="input">01/01/2026</div></div><div class="field grow"><span class="rot">Termina em</span><div class="input muted">Sem fim</div></div></div>
+          <div class="field"><span class="rot">Contato (opcional)</span><div class="input">(61) 99812-4410</div></div>
+          <p class="rot-sec" style="margin-top:4px">Últimos meses</p>
+          <div class="grupo" style="padding:0 16px">
+            <div class="ln"><div class="txt"><p class="b2m">Novembro</p></div><span class="tag ok sem-ponto">Recebido 14/11</span></div>
+            <div class="ln"><div class="txt"><p class="b2m">Outubro</p></div><span class="tag ok sem-ponto">Recebido 16/10</span></div>
+          </div>
+        </div>
+        <div class="rodape"><button class="btn">Salvar aluguel</button></div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div><div class="passo-txt"><b>Matrícula no plano do aluno</b><span>No plano de alunos, preencha "Taxa de matrícula" se quiser. Ela entra uma vez, na primeira fatura, e o aluno vê o valor separado antes de assinar.</span></div></div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body corpo12 com-rodape">
+          <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Plano de aluno</span><i data-lucide="x"></i></div>
+          <div class="field"><span class="rot">Nome do plano</span><div class="input">Futevôlei 3x</div></div>
+          <div class="field"><span class="rot">Modalidades</span><div class="chips"><span class="chip on">Futevôlei</span><span class="chip">Beach tennis</span><span class="chip">Vôlei de praia</span></div></div>
+          <div class="row" style="gap:8px"><div class="field grow"><span class="rot">Aulas por semana</span><div class="input">3</div></div><div class="field grow"><span class="rot">Mensalidade</span><div class="input">R$ 280,00</div></div></div>
+          <div class="card" style="display:grid;gap:8px;border-color:var(--primary);background:var(--primary-wash)">
+            <div class="field"><span class="rot">Taxa de matrícula</span><div class="input">R$ 80,00</div></div>
+            <p class="cap muted">Cobrada uma vez, na primeira mensalidade. Deixe vazio pra não cobrar.</p>
+          </div>
+          <p class="rot-sec">O aluno vê assim</p>
+          <div class="grupo" style="padding:0 16px">
+            <div class="ln"><div class="txt"><p class="b2">1ª mensalidade</p></div><span class="n">R$ 280,00</span></div>
+            <div class="ln"><div class="txt"><p class="b2">Matrícula</p></div><span class="n">R$ 80,00</span></div>
+            <div class="ln"><div class="txt"><p class="b2m">Total da 1ª fatura</p></div><span class="n">R$ 360,00</span></div>
+          </div>
+        </div>
+        <div class="rodape"><button class="btn">Salvar plano</button></div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">6</div><div class="passo-txt"><b>Contas a pagar</b><span>Na aba Contas, em "A pagar". A folha e o repasse dos professores aparecem sozinhos, uma linha cada. O resto é você que lança; a conta que se repete vem com o ícone de repetir.</span></div></div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body corpo12">
+          <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Financeiro</span><i data-lucide="x"></i></div>
+          <div class="seg"><span>Caixa</span><span class="on">Contas</span><span>Recebido</span></div>
+          <div class="chips"><span class="chip">A receber</span><span class="chip on">A pagar</span></div>
+          <div class="tiles">
+            <div class="tile"><span class="cap muted">Pago em dezembro</span><span class="v">R$ 2.380,00</span></div>
+            <div class="tile"><span class="cap muted">Falta pagar</span><span class="v vermelho">R$ 10.352,40</span></div>
+          </div>
+          <p class="rot-sec">Equipe</p>
+          <div class="grupo">
+            <div class="prof"><div class="txt"><p class="b1m">Repasse dos professores · novembro</p><p class="cap muted">2 professores · 1 já pago</p></div><div class="col" style="align-items:flex-end;gap:2px"><span class="b2m num">R$ 1.960,00</span><span class="venc">10/12</span></div><i data-lucide="chevron-right"></i></div>
+            <div class="prof"><div class="txt"><p class="b1m">Folha de dezembro</p><p class="cap muted">3 pessoas · prévia</p></div><div class="col" style="align-items:flex-end;gap:2px"><span class="b2m num">R$ 6.012,40</span><span class="venc">05/01</span></div><i data-lucide="chevron-right"></i></div>
+          </div>
+          <p class="rot-sec">Contas da arena</p>
+          <div class="grupo" style="padding:0 16px">
+            <div class="ln"><div class="txt"><p class="b2m">Conta de luz</p><p class="cap muted">Energia · <i data-lucide="repeat" style="width:12px;height:12px;vertical-align:-2px"></i> todo mês</p></div><div class="col" style="align-items:flex-end;gap:2px"><span class="n">R$ 1.250,00</span><span class="venc">15/12</span></div></div>
+            <div class="ln"><div class="txt"><p class="b2m">Distribuidora de bebidas</p><p class="cap muted">Bar</p></div><div class="col" style="align-items:flex-end;gap:2px"><span class="n">R$ 640,00</span><span class="venc">18/12</span></div></div>
+            <div class="ln"><div class="txt"><p class="b2m">Água</p><p class="cap muted">Água · <i data-lucide="repeat" style="width:12px;height:12px;vertical-align:-2px"></i> todo mês</p></div><div class="col" style="align-items:flex-end;gap:2px"><span class="n">R$ 310,00</span><span class="venc">20/12</span></div></div>
+            <div class="ln"><div class="txt"><p class="b2m">Internet</p><p class="cap muted">Internet · <i data-lucide="repeat" style="width:12px;height:12px;vertical-align:-2px"></i> todo mês</p></div><div class="col" style="align-items:flex-end;gap:2px"><span class="n">R$ 180,00</span><span class="venc">22/12</span></div></div>
+          </div>
+          <button class="btn"><i data-lucide="plus"></i>Lançar conta a pagar</button>
+          <div style="height:12px"></div>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">7</div><div class="passo-txt"><b>Lançar conta a pagar</b><span>Descrição, categoria, valor e vencimento. "Repetir todo mês" cria a do mês seguinte quando esta é paga. Se já pagou, marque na hora.</span></div></div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body"><div class="sh"><i data-lucide="arrow-left"></i><span class="t">Financeiro</span><span style="width:24px"></span></div></div>
+        <div class="sheet-veu"></div>
+        <div class="sheet" style="gap:12px">
+          <div class="sheet-cab"><p class="t3">Conta a pagar</p><i data-lucide="x"></i></div>
+          <div class="field"><span class="rot">Descrição</span><div class="input">Conta de luz</div></div>
+          <div class="field"><span class="rot">Categoria</span><div class="chips"><span class="chip on">Energia</span><span class="chip">Água</span><span class="chip">Internet</span><span class="chip">Manutenção</span><span class="chip">Bar</span><span class="chip">Impostos</span><span class="chip">Outro</span></div></div>
+          <div class="row" style="gap:8px"><div class="field grow"><span class="rot">Valor</span><div class="input">R$ 1.250,00</div></div><div class="field grow"><span class="rot">Vencimento</span><div class="input">15/12/2026</div></div></div>
+          <div class="row sb"><p class="b2m">Repetir todo mês</p><span class="toggle on"></span></div>
+          <div class="row sb"><p class="b2m">Já está paga</p><span class="toggle"></span></div>
+          <button class="btn">Salvar</button>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">8</div><div class="passo-txt"><b>Folha do mês</b><span>A prévia sai sozinha com quem está na equipe naquele mês. Confira, lance bonificação ou desconto e feche. Fechada, não muda mais. Depois marque cada pessoa como paga.</span></div></div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body corpo12 com-rodape">
+          <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Folha de dezembro</span><i data-lucide="file-down"></i></div>
+          <div class="info-box"><i data-lucide="info"></i><p class="cap">É o controle do que a arena paga a cada pessoa. INSS, FGTS, IRRF e eSocial ficam com o seu contador.</p></div>
+          <div class="tiles">
+            <div class="tile"><span class="cap muted">Total do mês</span><span class="v hl">R$ 6.012,40</span></div>
+            <div class="tile"><span class="cap muted">Bonificações</span><span class="v">R$ 150,00</span></div>
+          </div>
+          <div class="grupo">
+            <div class="prof"><span class="avatar sm">CS</span><div class="txt"><p class="b1m">Carla Souza</p><p class="cap muted">Recepção · CLT · salário + VT + bônus</p></div><span class="b2m num">R$ 2.461,20</span><i data-lucide="chevron-right"></i></div>
+            <div class="prof"><span class="avatar sm">JS</span><div class="txt"><p class="b1m">João Santos</p><p class="cap muted">Manutenção · CLT · salário + VT</p></div><span class="b2m num">R$ 2.111,20</span><i data-lucide="chevron-right"></i></div>
+            <div class="prof"><span class="avatar sm">PR</span><div class="txt"><p class="b1m">Paula Reis</p><p class="cap muted">Limpeza · autônoma · 12 diárias</p></div><span class="b2m num">R$ 1.440,00</span><i data-lucide="chevron-right"></i></div>
+          </div>
+          <p class="nota"><i data-lucide="info"></i>Professor recebe pelo Pagamento da equipe e não entra aqui, a não ser que tenha também uma função com salário.</p>
+        </div>
+        <div class="rodape"><button class="btn">Fechar a folha de dezembro</button></div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">9</div><div class="passo-txt"><b>Uma pessoa na folha</b><span>Os valores vêm do cadastro da pessoa. Os dias podem ser ajustados só nesta folha. Bonificação e desconto pedem motivo.</span></div></div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body corpo12 com-rodape">
+          <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Carla Souza</span><i data-lucide="pencil"></i></div>
+          <div class="row" style="gap:8px"><span class="tag info sem-ponto">CLT</span><span class="tag neutro sem-ponto">Recepção</span><span class="cap muted">desde 03/2025</span></div>
+          <div class="card" style="padding:0 16px">
+            <div class="ln"><div class="txt"><p class="b2m">Salário</p><p class="cap muted">Mês cheio</p></div><span class="n">R$ 2.100,00</span></div>
+            <div class="ln"><div class="txt"><p class="b2m">Vale-transporte</p><p class="cap muted">22 dias × R$ 9,60 · <span class="capm laranja">ajustar dias</span></p></div><span class="n">R$ 211,20</span></div>
+            <div class="ln"><div class="txt"><p class="b2m">Bonificação</p><p class="cap muted">Meta de reservas no balcão batida</p></div><span class="n verde">+ R$ 150,00</span></div>
+            <div class="ln"><div class="txt"><p class="b1m">A pagar</p></div><span class="n" style="font-weight:600">R$ 2.461,20</span></div>
+          </div>
+          <div class="row" style="gap:8px"><button class="btn contorno grow"><i data-lucide="plus"></i>Bonificação</button><button class="btn contorno grow"><i data-lucide="minus"></i>Desconto</button></div>
+          <p class="nota"><i data-lucide="info"></i>O desconto do VT na folha (até 6% do salário) é feito pelo contador. Aqui fica só o que a arena paga.</p>
+        </div>
+        <div class="rodape"><button class="btn off">Marcar pago (fecha a folha antes)</button></div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">10</div><div class="passo-txt"><b>Salário e vale-transporte no cadastro</b><span>Na pessoa, em Equipe interna, a seção "Pagamento" guarda o salário do mês (CLT e PJ) ou a diária (autônomo) e o vale-transporte por dia. Só a gestão vê. O professor continua com a regra dele.</span></div></div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body corpo12 com-rodape">
+          <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Paula Reis</span><span style="width:24px"></span></div>
+          <p class="rot-sec">Pagamento</p>
+          <div class="field"><span class="rot">Vínculo</span><div class="seg"><span>CLT</span><span>PJ</span><span class="on">Autônomo</span></div></div>
+          <div class="row" style="gap:8px"><div class="field grow"><span class="rot">Diária</span><div class="input">R$ 120,00</div></div><div class="field grow"><span class="rot">VT por dia</span><div class="input muted">Não recebe</div></div></div>
+          <div class="field"><span class="rot">Paga até o dia</span><div class="input">5 do mês seguinte</div></div>
+          <p class="nota"><i data-lucide="info"></i>As diárias do mês são lançadas na folha.</p>
+        </div>
+        <div class="rodape"><button class="btn">Salvar</button></div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">11</div><div class="passo-txt"><b>E-mail do repasse</b><span>O professor recebe o extrato em PDF por e-mail quando o mês fecha e outro e-mail quando você marca como pago.</span></div></div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body" style="padding:0">
+          <div class="email">
+            <div class="meta"><span><b style="color:var(--text)">Arena Maré Alta pelo Desafiaê</b></span><span>Para: Diego Alves</span><span>Assunto: Seu repasse de novembro: R$ 2.380,00</span></div>
+            <div class="cx">
+              <div class="cx-top"><img src="../img/logo-completa.png" alt="Desafiaê"></div>
+              <div class="cx-corpo">
+                <p class="t3">Oi, Diego</p>
+                <p class="b2">A Arena Maré Alta fechou novembro. Esse é o seu repasse:</p>
+                <div style="padding:0 2px">
+                  <div class="ln"><div class="txt"><p class="b2">Fixo do mês</p></div><span class="n">R$ 800,00</span></div>
+                  <div class="ln"><div class="txt"><p class="b2">36 aulas dadas</p></div><span class="n">R$ 1.080,00</span></div>
+                  <div class="ln"><div class="txt"><p class="b2">Parte das mensalidades</p></div><span class="n">R$ 400,00</span></div>
+                  <div class="ln"><div class="txt"><p class="b2">Bônus</p></div><span class="n verde">+ R$ 100,00</span></div>
+                  <div class="ln"><div class="txt"><p class="b2m">Total</p></div><span class="n" style="font-weight:600">R$ 2.380,00</span></div>
+                </div>
+                <div class="anexo"><i data-lucide="file-text"></i><div class="col g4"><p class="b2m">extrato-novembro-2026.pdf</p><p class="cap muted">Aulas, presenças e ajustes</p></div></div>
+                <button class="btn">Ver no app</button>
+                <p class="cap muted">O pagamento é feito pela arena. Dúvida sobre o valor? Fale com a gestão da Arena Maré Alta.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+</div></section>
+
+<section class="trilho-fluxo web" data-plataforma="navegador">
+  <div class="passos">
+<div class="passo web">
+      <div class="passo-cab"><div class="passo-num">1</div><div class="passo-txt"><b>Caixa no painel</b><span>Em Dinheiro, Financeiro, aba Caixa. À esquerda, o saldo e as semanas; à direita, cada dia do mês com entrada, saída e o saldo depois dele. "Exportar CSV" leva tudo.</span></div></div>
+      <div class="browser-wrap"><div class="browser longo">
+        <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>desafiae.com/arena-financial</div></div>
+        <div class="browser-body">
+          <div class="shell" data-area="dinheiro" data-item="Financeiro">
+            <div class="shell-conteudo">
+              <div class="wph"><div class="textos"><p class="t1">Financeiro</p><p class="b2 muted">Arena Maré Alta · dezembro de 2026</p></div><div class="ac"><div class="seg" style="width:220px"><span class="on">Caixa</span><span>Recebido</span></div><button class="btn inline contorno"><i data-lucide="download"></i>Exportar CSV</button></div></div>
+              <div class="w-stats">
+                <div class="stat"><span class="cap muted">Saldo hoje</span><span class="v hl">R$ 12.760,00</span></div>
+                <div class="stat"><span class="cap muted">Entradas do mês</span><span class="v">R$ 16.800,00</span></div>
+                <div class="stat"><span class="cap muted">Saídas do mês</span><span class="v">R$ 12.732,40</span></div>
+                <div class="stat"><span class="cap muted">Previsto em 31/12</span><span class="v">R$ 12.267,60</span></div>
+              </div>
+              <div class="w-cols2" style="margin-top:16px">
+                <div class="card" style="display:grid;gap:10px">
+                  <p class="t3">Por semana</p>
+                  <div class="fluxo-barras" style="height:160px">
+                    <div class="sem"><div class="par" style="height:136px"><i class="e" style="height:62%"></i><i class="s" style="height:20%"></i></div><span>1–7</span></div>
+                    <div class="sem"><div class="par" style="height:136px"><i class="e" style="height:30%"></i><i class="s prev" style="height:48%"></i></div><span>8–14</span></div>
+                    <div class="sem"><div class="par" style="height:136px"><i class="e prev" style="height:44%"></i><i class="s prev" style="height:14%"></i></div><span>15–21</span></div>
+                    <div class="sem"><div class="par" style="height:136px"><i class="e prev" style="height:38%"></i><i class="s prev" style="height:96%"></i></div><span>22–31</span></div>
+                  </div>
+                  <div class="legenda"><span><i style="background:var(--success)"></i>Entrada</span><span><i style="background:var(--danger)"></i>Saída</span><span><i style="background:var(--border)"></i>Previsto</span></div>
+                </div>
+                <div class="card sem-pad">
+                  <table class="tabela">
+                    <thead><tr><th>Dia</th><th>O quê</th><th>Camada</th><th class="dir">Valor</th><th class="dir">Saldo</th></tr></thead>
+                    <tbody>
+                      <tr><td>10/12</td><td class="b2m">Repasse · Diego Alves</td><td><span class="camada"><i data-lucide="pencil"></i>Lançado</span></td><td class="dir" style="color:var(--danger)">− R$ 2.380,00</td><td class="dir">R$ 12.760,00</td></tr>
+                      <tr class="sel"><td>11/12</td><td class="b2m muted">hoje</td><td></td><td></td><td class="dir">R$ 12.760,00</td></tr>
+                      <tr><td>12/12</td><td class="b2m">Mensalidades · 9 alunos</td><td><span class="camada app"><i data-lucide="smartphone"></i>Pelo app</span></td><td class="dir" style="color:var(--success)">+ R$ 2.160,00</td><td class="dir muted">R$ 14.920,00</td></tr>
+                      <tr><td>15/12</td><td class="b2m">Aluguel · Loja Point Beach</td><td><span class="camada"><i data-lucide="pencil"></i>Lançado</span></td><td class="dir" style="color:var(--success)">+ R$ 1.800,00</td><td class="dir muted">R$ 16.720,00</td></tr>
+                      <tr><td>15/12</td><td class="b2m">Conta de luz</td><td><span class="camada"><i data-lucide="pencil"></i>Lançado</span></td><td class="dir" style="color:var(--danger)">− R$ 1.250,00</td><td class="dir muted">R$ 15.470,00</td></tr>
+                      <tr><td>16/12</td><td class="b2m">Inscrições · Open de Verão</td><td><span class="camada app"><i data-lucide="smartphone"></i>Pelo app</span></td><td class="dir" style="color:var(--success)">+ R$ 720,00</td><td class="dir muted">R$ 16.190,00</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo web">
+      <div class="passo-cab"><div class="passo-num">2</div><div class="passo-txt"><b>Contas no painel</b><span>Em Dinheiro, Contas. A receber e a pagar ficam numa tabela só, com filtro, e a ação fica na própria linha.</span></div></div>
+      <div class="browser-wrap"><div class="browser">
+        <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>desafiae.com/arena-accounts</div></div>
+        <div class="browser-body">
+          <div class="shell" data-area="dinheiro" data-item="Contas">
+            <div class="shell-conteudo">
+              <div class="wph"><div class="textos"><p class="t1">Contas</p><p class="b2 muted">Arena Maré Alta · dezembro de 2026</p></div><div class="ac"><button class="btn inline contorno"><i data-lucide="house"></i>Aluguéis fixos</button><button class="btn inline"><i data-lucide="plus"></i>Lançar conta a pagar</button></div></div>
+              <div class="row" style="gap:8px;margin-bottom:12px"><div class="chips"><span class="chip on">Tudo</span><span class="chip">A receber</span><span class="chip">A pagar</span><span class="chip">Vencidas</span></div></div>
+              <div class="card sem-pad">
+                <table class="tabela">
+                  <thead><tr><th>Vencimento</th><th>Conta</th><th>Origem</th><th>Camada</th><th class="dir">Valor</th><th>Situação</th><th></th></tr></thead>
+                  <tbody>
+                    <tr><td style="color:var(--danger)">05/12</td><td class="b2m">Mensalidade · Bia Moreira</td><td>Mensalidade</td><td><span class="camada app"><i data-lucide="smartphone"></i>Pelo app</span></td><td class="dir" style="color:var(--success)">+ R$ 240,00</td><td><span class="tag erro sem-ponto">Vencida</span></td><td></td></tr>
+                    <tr><td style="color:var(--danger)">08/12</td><td class="b2m">Mensalidade + matrícula · Leo Prado</td><td>Matrícula</td><td><span class="camada app"><i data-lucide="smartphone"></i>Pelo app</span></td><td class="dir" style="color:var(--success)">+ R$ 360,00</td><td><span class="tag erro sem-ponto">Vencida</span></td><td></td></tr>
+                    <tr><td>10/12</td><td class="b2m">Repasse dos professores · novembro</td><td>Equipe</td><td><span class="camada"><i data-lucide="pencil"></i>Lançado</span></td><td class="dir" style="color:var(--danger)">− R$ 1.960,00</td><td><span class="tag aviso sem-ponto">1 de 2 pago</span></td><td><span class="capm laranja">Abrir</span></td></tr>
+                    <tr><td>13/12</td><td class="b2m">Reserva · Quadra 1 · Caio Lima</td><td>Reserva</td><td><span class="camada"><i data-lucide="store"></i>Balcão</span></td><td class="dir" style="color:var(--success)">+ R$ 120,00</td><td><span class="tag neutro sem-ponto">Aberta</span></td><td><span class="capm laranja">Recebido</span></td></tr>
+                    <tr><td>15/12</td><td class="b2m">Aluguel · Loja Point Beach</td><td>Aluguel</td><td><span class="camada"><i data-lucide="pencil"></i>Lançado</span></td><td class="dir" style="color:var(--success)">+ R$ 1.800,00</td><td><span class="tag neutro sem-ponto">Aberta</span></td><td><span class="capm laranja">Recebido</span></td></tr>
+                    <tr><td>15/12</td><td class="b2m">Conta de luz</td><td>Energia</td><td><span class="camada"><i data-lucide="pencil"></i>Lançado</span></td><td class="dir" style="color:var(--danger)">− R$ 1.250,00</td><td><span class="tag neutro sem-ponto">Aberta</span></td><td><span class="capm laranja">Pago</span></td></tr>
+                    <tr><td>05/01</td><td class="b2m">Folha de dezembro</td><td>Equipe</td><td><span class="camada"><i data-lucide="pencil"></i>Lançado</span></td><td class="dir" style="color:var(--danger)">− R$ 6.012,40</td><td><span class="tag info sem-ponto">Prévia</span></td><td><span class="capm laranja">Abrir</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo web">
+      <div class="passo-cab"><div class="passo-num">3</div><div class="passo-txt"><b>Folha no painel</b><span>Em Dinheiro, Folha. Uma linha por pessoa, com cada parte numa coluna. Clique na célula para lançar bonificação. "Fechar a folha" e "Baixar PDF" ficam no topo.</span></div></div>
+      <div class="browser-wrap"><div class="browser">
+        <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>desafiae.com/arena-payroll</div></div>
+        <div class="browser-body">
+          <div class="shell" data-area="dinheiro" data-item="Folha">
+            <div class="shell-conteudo">
+              <div class="wph"><div class="textos"><p class="t1">Folha de dezembro</p><p class="b2 muted">Arena Maré Alta · prévia, paga até 05/01</p></div><div class="ac"><button class="btn inline contorno"><i data-lucide="file-down"></i>Baixar PDF</button><button class="btn inline">Fechar a folha</button></div></div>
+              <div class="info-box" style="margin-bottom:12px"><i data-lucide="info"></i><p class="cap">É o controle do que a arena paga a cada pessoa. INSS, FGTS, IRRF e eSocial ficam com o seu contador; o PDF leva o que ele precisa.</p></div>
+              <div class="card sem-pad">
+                <table class="tabela">
+                  <thead><tr><th>Pessoa</th><th>Função</th><th>Vínculo</th><th class="dir">Salário / diárias</th><th class="dir">Vale-transporte</th><th class="dir">Bonificação</th><th class="dir">Desconto</th><th class="dir">A pagar</th><th>Situação</th></tr></thead>
+                  <tbody>
+                    <tr><td class="b2m">Carla Souza</td><td>Recepção</td><td>CLT</td><td class="dir">R$ 2.100,00</td><td class="dir">R$ 211,20</td><td class="dir" style="color:var(--success)">R$ 150,00</td><td class="dir muted">—</td><td class="dir b2m">R$ 2.461,20</td><td><span class="tag info sem-ponto">Prévia</span></td></tr>
+                    <tr><td class="b2m">João Santos</td><td>Manutenção</td><td>CLT</td><td class="dir">R$ 1.900,00</td><td class="dir">R$ 211,20</td><td class="dir muted">—</td><td class="dir muted">—</td><td class="dir b2m">R$ 2.111,20</td><td><span class="tag info sem-ponto">Prévia</span></td></tr>
+                    <tr><td class="b2m">Paula Reis</td><td>Limpeza</td><td>Autônoma</td><td class="dir">12 × R$ 120,00</td><td class="dir muted">—</td><td class="dir muted">—</td><td class="dir muted">—</td><td class="dir b2m">R$ 1.440,00</td><td><span class="tag info sem-ponto">Prévia</span></td></tr>
+                    <tr class="sel"><td class="b2m">Total</td><td></td><td></td><td class="dir">R$ 5.440,00</td><td class="dir">R$ 422,40</td><td class="dir">R$ 150,00</td><td class="dir">—</td><td class="dir b2m">R$ 6.012,40</td><td></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+</div></section>
+
+<section class="duvidas">
+  <h2>Dúvidas comuns</h2>
+  <div class="lista">
+    <details><summary>O caixa bate com o extrato do Mercado Pago?</summary><p>A parte "Pelo app", sim. O que está como "Lançado" não passou por lá: é o balcão, as despesas, a folha e o repasse que você registrou.</p></details>
+    <details><summary>Marquei como recebido por engano. Dá para desfazer?</summary><p>Dá, em até 7 dias.</p></details>
+    <details><summary>O cliente pagou só uma parte. Como registro?</summary><p>Ao marcar como recebido, digite o valor que entrou. O resto continua em aberto.</p></details>
+    <details><summary>A conta de luz vem todo mês. Preciso lançar sempre?</summary><p>Não. Marque "Repetir todo mês": quando você paga uma, a do mês seguinte nasce com o mesmo valor, que dá para mudar.</p></details>
+    <details><summary>O app paga o salário ou calcula os encargos?</summary><p>Não. Você paga por fora e marca como pago. INSS, FGTS, IRRF e eSocial ficam com o contador, e a folha em PDF serve de resumo para ele.</p></details>
+    <details><summary>Quem aluga a loja precisa ter conta no app?</summary><p>Não. Basta o nome, o que aluga, o valor e o dia do vencimento.</p></details>
+  </div>
+</section>
+
+<script src="../kit.js"></script>
+</body>
+</html>

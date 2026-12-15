@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Torneio: o dia dos jogos · Manual do Desafiaê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.28.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+<header id="proto" data-lado="arena" data-fluxo="torneio-jogos"></header>
+
+<section class="intro">
+  <div class="lado"></div>
+  <h1>Torneio: o dia dos jogos</h1>
+  <p>Do chaveamento ao campeão: confira o formato e gere a chave (sorteando as duplas, se a categoria for por sorteio), comece os jogos no horário ou antes, cobre o check-in, troque equipes de lugar, acompanhe as quadras, marque o placar na mesa e corrija o que saiu errado. A criação do torneio, as inscrições e o chaveamento em si estão em <a href="torneio.html">Torneios</a>.</p>
+  <ul class="regras">
+    <li>Gerar o chaveamento não começa os jogos. Cada categoria começa sozinha no horário dela (ou no início do torneio) ou quando você ou o moderador tocam em "Começar jogos", o que vier primeiro. Antes disso é só a chave: ninguém é chamado pra quadra e o placar, W.O. inclusive, fica fechado.</li>
+    <li>O check-in é opcional e vem desligado no torneio novo. Ligado, a equipe sem check-in completo perde por W.O. quando chega a vez do jogo dela. Quem chega atrasado faz check-in e joga dali pra frente. O check-in não mexe na chave nem no sorteio.</li>
+    <li>Na categoria por sorteio, as duplas saem no mesmo passo de gerar o chaveamento, com quem está pago e aprovado, equilibradas pelo nível (o mais forte com o mais fraco). Na mista, toda dupla tem uma mulher e um homem. Nas modalidades de dupla, cada dupla sai com um atleta de cada lado sempre que dá.</li>
+    <li>Se os inscritos não fecham as duplas, sobra quem se inscreveu por último e a chave não sai: você remove a inscrição (com estorno) ou espera mais gente.</li>
+    <li>A organização troca duas equipes de lugar na chave do chaveamento gerado até a categoria encerrar. No mata-mata e na dupla eliminação, só na 1ª rodada da chave principal; nos grupos, antes do mata-mata ser montado. Liga não tem troca. Jogo com placar, W.O. ou anulado não troca.</li>
+    <li>O número do jogo (J1, J2...) é a ordem em que ele vai pra quadra, contando as quadras que a categoria tinha quando a chave foi gerada.</li>
+    <li>A mesa do placar vale em qualquer plano ativo da arena. O passo a passo está em <a href="torneio-mesa.html">Torneio: mesa do placar e árbitros</a>.</li>
+    <li>O torneio vira "Finalizado" quando todas as categorias não canceladas encerram, ou no dia seguinte à data de fim. O chat da categoria fecha e é apagado 48h depois do fim.</li>
+    <li>O link ao vivo cai 1 dia depois do fim: a partir daí ele mostra a capa, o nome e o campeão de cada categoria.</li>
+    <li>Todos jogam a 1ª rodada: na dupla eliminação e no mata-mata com 7 equipes ou mais, ninguém começa folgando. Com número ímpar, a equipe que sobra espera e joga na rodada seguinte.</li>
+    <li>O jogo com quadra só aparece "Em jogo" depois de iniciado. Antes disso, ele é o próximo da quadra.</li>
+  </ul>
+  <div class="plataforma"></div>
+</section>
+
+<!-- CELULAR -->
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="passos">
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Confira o formato antes de gerar</b><span>Na categoria, "Fechar inscrições e gerar chaveamento" abre a folha "Formato do chaveamento", com quantas equipes vão pra chave. Dá pra trocar o formato até a chave sair: eliminação simples, dupla eliminação, grupos + eliminação, todos contra todos ou pontos corridos, e marcar a disputa de 3º lugar.</span><span class="ramo">Alternativa</span><span>Se o formato não fecha com as equipes (ex.: mais grupos do que equipes), aparece o aviso e o botão fica travado até você ajustar.</span></div>
+      </div>
+      <div class="phone print"><div class="screen" data-sem-status><img src="../img/prints/torneio-jogos/01-formato.jpg" alt="Folha Formato do chaveamento com 4 equipes e Eliminação simples marcada"></div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><span class="ramo">Sorteio</span><b>Sortear duplas: quando sobra alguém</b><span>Na categoria por sorteio, o botão é "Sortear e gerar chaveamento". A folha mostra quantos estão no sorteio, quantas duplas saem e a sobra. Se os inscritos não fecham as duplas, aparece "Os inscritos não fecham as duplas" com quem sobrou (o último a se inscrever) e o botão fica travado. Toque em "Remover" pra tirar a inscrição com estorno, ou espere mais inscritos.</span></div>
+      </div>
+      <div class="phone print"><div class="screen" data-sem-status><img src="../img/prints/torneio-jogos/02-sorteio-sobra.jpg" alt="Folha Sortear duplas com 13 no sorteio, 6 duplas, sobra 1 e o botão Remover"></div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><span class="ramo">Sorteio</span><b>Sortear e gerar</b><span>Sem sobra, a folha explica como as duplas saem (equilibrando o nível, o mais forte com o mais fraco) e avisa que, depois de sortear, as duplas não mudam e as inscrições fecham. Toque em "Sortear e gerar chaveamento".</span></div>
+      </div>
+      <div class="phone print"><div class="screen" data-sem-status><img src="../img/prints/torneio-jogos/03-sorteio-confirmar.jpg" alt="Folha Sortear duplas com 12 no sorteio, 6 duplas e sobra 0"></div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><span class="ramo">Sorteio</span><b>Duplas sorteadas</b><span>A categoria mostra "Duplas sorteadas" com a data e quantas duplas saíram, e "Ver chaveamento" abre a chave. Cada atleta recebe o aviso "Sua dupla foi sorteada" com o nome do parceiro.</span></div>
+      </div>
+      <div class="phone print"><div class="screen" data-sem-status><img src="../img/prints/torneio-jogos/04-duplas-sorteadas.jpg" alt="Categoria com o selo Duplas sorteadas, 6 duplas, e o botão Ver chaveamento"></div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><b>Começar os jogos</b><span>Com a chave gerada, cada categoria começa sozinha no horário dela. Pra começar antes, toque em "Começar jogos" no Gerenciar torneio (uma categoria ou "Começar todas") ou no chaveamento da categoria. Enquanto não começa, a chave avisa "Por enquanto é só o chaveamento" e ninguém é chamado pra quadra. As telas são as mesmas do navegador.</span></div>
+      </div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">6</div>
+        <div class="passo-txt"><span class="ramo">Check-in ligado</span><b>Quem falta no check-in</b><span>Com "Check-in dos atletas" ligado no Editar torneio, o ingresso do atleta mostra o QR de chegada. Ao começar com alguém faltando, o app lista quem falta e você escolhe "Esperar" (avisa quem falta, no máximo a cada 5 minutos) ou "Continuar". Quem não fizer check-in perde por W.O. quando chegar a vez do jogo dele.</span><span class="ramo">Alternativa</span><span>No horário, faltando alguém, a categoria não começa: você e os moderadores recebem um aviso, e ela começa sozinha quando o último fizer check-in.</span></div>
+      </div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">7</div>
+        <div class="passo-txt"><b>Trocar equipes de lugar na chave</b><span>No chaveamento, toque no ícone ao lado do número do jogo (J1, J2...) ou do nome do grupo. A folha "Trocar no J1" pede quem sai do lugar e com quem trocar. Dá pra trocar entre jogos, no mesmo jogo ("Trocar os lados") e com quem passa direto, que leva junto a vaga da 2ª rodada. Nos grupos, a troca é entre grupos.</span><span>A troca mantém quadra e horário, avisa as equipes e quem passou a enfrentá-las e deixa uma mensagem no chat da categoria. Pagamento, aprovação e check-in não mudam. Quem já avançou vencendo não troca: aí é corrigir o placar.</span></div>
+      </div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">8</div>
+        <div class="passo-txt"><b>Aba Quadras</b><span>Na categoria, a aba Quadras mostra "Jogos por quadra": o jogo em cada quadra agora, os próximos na ordem da fila e os já jogados. A fila é compartilhada: o próximo jogo vai pra primeira quadra da categoria dele que liberar. Quem vê o torneio também vê essa aba, e o atleta acha o próprio jogo marcado como "Seu jogo". Você também abre pelo Gerenciar torneio.</span><span>O número de cada jogo segue essa ordem: com mais de uma quadra, os jogos que podem acontecer juntos ganham números seguidos, e quem espera outro jogo vem depois. Mexer nas quadras depois não muda os números.</span></div>
+      </div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">9</div>
+        <div class="passo-txt"><b>Corrigir placar</b><span>No confronto finalizado, "Corrigir placar" vale enquanto a categoria não encerra (a final e o último jogo da liga não têm). Mantendo o vencedor, corrige sempre. Se o placar novo troca o vencedor, aparece "O vencedor muda" e o botão vira "Trocar o vencedor": só dá enquanto o jogo seguinte não tem placar. O passo a passo completo está em <a href="torneio.html">Torneios</a>.</span></div>
+      </div>
+      <div class="phone print"><div class="screen" data-sem-status><img src="../img/prints/torneio-jogos/05-corrigir-placar.jpg" alt="Folha Corrigir placar com 0 x 2, o aviso O vencedor muda e o botão Trocar o vencedor"></div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">10</div>
+        <div class="passo-txt"><b>Fim do torneio e do chat</b><span>O placar da final de cada categoria encerra a categoria. Quando a última categoria não cancelada encerra, o torneio vira "Finalizado". Se passou da data de fim com jogo sem placar, o app finaliza o torneio no dia seguinte. O chat da categoria para de aceitar mensagens 48h depois do fim e é apagado, com enquetes e reações. O chat das partidas não é apagado.</span></div>
+      </div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">11</div>
+        <div class="passo-txt"><b>Ajustar o link ao vivo</b><span>No chaveamento, toque no lápis ao lado do link. A folha "Link ao vivo" deixa corrigir o nome do torneio e da categoria no endereço e mostra como vai ficar. Quem abrir o link antigo continua chegando no lugar certo. "Compartilhar link" manda o endereço.</span></div>
+      </div>
+      <div class="phone print"><div class="screen" data-sem-status><img src="../img/prints/torneio-jogos/06-link-ao-vivo.jpg" alt="Folha Link ao vivo com os campos Torneio e Categoria e a prévia do endereço"></div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">12</div>
+        <div class="passo-txt"><b>Link ao vivo depois do torneio</b><span>1 dia depois da data de fim, o link ao vivo troca a chave pela capa, o nome do torneio e o campeão de cada categoria, pra quem está logado ou não. Vale só pro torneio público e não cancelado; o privado segue como não encontrado.</span></div>
+      </div>
+    </div>
+</div></section>
+
+<!-- NAVEGADOR -->
+<section class="trilho-fluxo web" data-plataforma="navegador">
+  <div class="passos">
+
+    <!-- W1 CHECK-IN -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Ligar o check-in</b><span>Em "Editar torneio", ligue "Check-in dos atletas" se quiser confirmar quem chegou pelo QR do ingresso. Quem não fizer check-in perde por W.O. quando chegar a vez do jogo.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/torneio-jogos/w1-checkin.jpg" alt="Editar torneio com a chave Check-in dos atletas ligada e Placar por pulseira Elite"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- W2 CHAVE ANTES -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Chave gerada, jogos ainda não</b><span>Depois de gerar, o chaveamento avisa quando a categoria começa (aqui, "Começa às 14:00"): "Por enquanto é só o chaveamento. Ninguém é chamado pra quadra e o placar fica fechado até os jogos começarem." O botão "Começar jogos" no topo começa esta categoria agora.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/torneio-jogos/w4-chave-antes.jpg" alt="Chaveamento com o aviso Começa às 14:00 e o botão Começar jogos"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- W3 COMEÇAR -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Começar jogos</b><span>No torneio, "Começar jogos" abre a lista de categorias com o horário de cada uma. Clique em "Começar" numa categoria ou em "Começar todas".</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/torneio-jogos/w2-comecar-jogos.jpg" alt="Folha Começar jogos com Dupla A e Dupla B e o botão Começar todas"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- W4 QUEM FALTA -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><span class="ramo">Check-in ligado</span><b>Falta equipe no check-in</b><span>Se alguém ainda não fez check-in, aparece quem falta. "Esperar" avisa quem falta e segura a categoria; "Continuar" começa assim mesmo, e quem não chegar perde por W.O. na vez do jogo. Quem chega depois ainda faz check-in e joga dali pra frente.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/torneio-jogos/w3-quem-falta.jpg" alt="Alerta Falta 1 equipe no check-in com Equipe 04 e os botões Esperar e Continuar"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- W5 COMEÇADO -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><b>Jogos em andamento</b><span>Com tudo começado, o botão "Começar jogos" some e o torneio mostra as equipes prontas pra jogar, os jogos feitos e o check-in. A "Fila de jogos" chama os jogos por quadra, cada um com "Lançar placar".</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/torneio-jogos/w5-tudo-comecado.jpg" alt="Torneio em andamento com Check-in feito 15 de 16 e a Fila de jogos"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- W6 SORTEIO -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">6</div>
+        <div class="passo-txt"><span class="ramo">Sorteio</span><b>Inscritos no sorteio</b><span>Na categoria por sorteio, cada inscrito aparece com a ordem de inscrição e "No sorteio". Se os números não fecham as duplas, o último aparece como "Sobra no sorteio". As duplas saem ao gerar o chaveamento, como no celular.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/torneio-jogos/w6-sorteio-sobra.jpg" alt="Categoria Dupla Sorteada com 13 inscritos e o último marcado como Sobra no sorteio"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <!-- W7 TEXTO -->
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">7</div>
+        <div class="passo-txt"><b>Trocar equipes, aba Quadras e correção</b><span>No navegador valem as mesmas regras do celular: o ícone ao lado do J1 ou do grupo troca equipes de lugar, a aba Quadras mostra os jogos por quadra e "Corrigir placar" fica no confronto finalizado. A mesa do placar fica no app do celular.</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="duvidas">
+  <h2>Dúvidas comuns</h2>
+  <div class="lista">
+    <details><summary>Gerei o chaveamento. Os jogos já começaram?</summary><p>Não. Cada categoria começa no horário dela (ou no início do torneio) ou quando você toca em "Começar jogos". Antes disso ninguém é chamado pra quadra e o placar fica fechado.</p></details>
+    <details><summary>O check-in é obrigatório?</summary><p>Não. Vem desligado no torneio novo. Ligado, a equipe sem check-in completo perde por W.O. quando chega a vez do jogo dela. Na prova de corrida, o check-in é a retirada do kit e vale sempre.</p></details>
+    <details><summary>O sorteio usa quem fez check-in?</summary><p>Não. As duplas saem com quem está pago e aprovado na hora de gerar o chaveamento. O check-in não mexe no sorteio nem na chave.</p></details>
+    <details><summary>Sobrou uma pessoa no sorteio. E agora?</summary><p>A chave não sai enquanto sobra alguém. Remova a inscrição de quem sobrou (ele recebe o estorno) ou espere mais inscritos pra fechar as duplas.</p></details>
+    <details><summary>Até quando dá pra trocar equipes de lugar na chave?</summary><p>Do chaveamento gerado até a categoria encerrar, só na 1ª rodada (ou entre grupos, antes do mata-mata) e só em jogo sem placar, W.O. ou anulação. Pra mudar quem avançou, corrija o placar.</p></details>
+    <details><summary>Preciso do Elite pra usar a mesa do placar?</summary><p>Não. A mesa com os botões +1 e a tela de bloqueio valem em qualquer plano ativo da arena.</p></details>
+    <details><summary>Por que o J3 joga antes do J2?</summary><p>Não joga: o número é a ordem em que o jogo vai pra quadra, contando as quadras da categoria quando a chave foi gerada. Com mais de uma quadra, os jogos que podem acontecer juntos ganham números seguidos.</p></details>
+    <details><summary>O que acontece com o link ao vivo depois do torneio?</summary><p>1 dia depois da data de fim, ele mostra a capa, o nome e o campeão de cada categoria, no lugar da chave. Isso vale pro torneio público; o privado aparece como não encontrado.</p></details>
+  </div>
+</section>
+
+<script src="../kit.js"></script>
+</body>
+</html>

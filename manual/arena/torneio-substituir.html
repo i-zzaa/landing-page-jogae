@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Torneio: substituir um atleta · Manual do Desafiaê</title>
+<meta name="claude:search" content="Protótipo do Desafiaê: a organização do torneio substitui o atleta de uma inscrição já paga por outro, pela folha da equipe. Telas de celular e navegador, com a busca, a confirmação, os avisos e os casos de chaveamento pronto. Também chamado de trocar inscrição ou trocar atleta da dupla.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.28.0/dist/umd/lucide.min.js"></script>
+<style>
+  /* CSS só desta página, sempre com as variáveis do kit (peças copiadas de arena/torneio.html, arena/torneio-modalidades.html e jogador/torneio.html) */
+  .topo, .intro, .trilho-fluxo { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  .screen-body.lista { padding: 0; gap: 0; }
+  .app-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 20px; min-height: 48px; }
+  .app-hdr .lado { min-width: 24px; display: flex; gap: 12px; align-items: center; justify-content: flex-end; }
+  .app-hdr .lado:first-child { justify-content: flex-start; }
+  .app-hdr .lado svg { width: 24px; height: 24px; }
+  .app-hdr .lado .passo-conta { font: 500 14px/20px var(--font); color: var(--text-muted); white-space: nowrap; }
+  .app-hdr .titulo { flex: 1; text-align: center; font: 600 18px/26px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .corpo { padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .corpo.g12 { gap: 12px; }
+  .rodape { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 34px; display: flex; flex-direction: column; gap: 8px; background: var(--background); z-index: 3; }
+  .btn { font-weight: 500; }
+  .btn.sec { background: var(--surface); color: var(--primary); border: 1px solid var(--primary); }
+  .btn.dng { background: var(--surface); color: var(--danger); border: 1px solid var(--danger); }
+  .btn.out { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn.mini { height: 36px; font-size: 14px; width: auto; padding: 0 14px; }
+  .btn.sec svg, .btn.out svg { width: 18px; height: 18px; }
+  .card.cc { display: flex; flex-direction: column; gap: 4px; }
+  .campo-rot { font: 500 14px/20px var(--font); color: var(--text-muted); }
+  .input .val { color: var(--text); }
+  .choice { display: flex; gap: 8px; }
+  .choice .ch { flex: 1; min-height: 76px; padding: 8px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); display: flex; flex-direction: column; gap: 4px; }
+  .choice .ch.on { border-color: var(--primary); background: var(--primary-wash); }
+  .ch-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  .ch-t { display: inline-flex; align-items: center; gap: 4px; }
+  .ch-t svg { width: 16px; height: 16px; color: var(--primary); }
+  .rd { width: 18px; height: 18px; border-radius: 9px; border: 2px solid var(--text-muted); display: flex; align-items: center; justify-content: center; flex: none; }
+  .rd.on { border-color: var(--primary); }
+  .rd i { width: 8px; height: 8px; border-radius: 4px; background: var(--primary); }
+  .capa-foto { height: 120px; border-radius: 12px; position: relative; }
+  .foto-sol { background: linear-gradient(170deg, #f4b46b 0%, var(--accent) 35%, var(--primary) 70%, var(--primary-dark) 100%); }
+  .stile { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 12px; min-width: 0; }
+  .stile .ico { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .stile .ico svg { width: 18px; height: 18px; }
+  .ico.marca { background: var(--primary-wash); color: var(--primary); } .ico.info { background: var(--info-soft); color: var(--info); } .ico.verde { background: var(--success-soft); color: var(--success); } .ico.aviso { background: var(--warning-soft); color: var(--warning); }
+  .sheet-veu { position: absolute; inset: 0; background: var(--overlay); z-index: 7; }
+  .folha-cal { position: absolute; left: 0; right: 0; bottom: 0; background: var(--background); border-radius: 20px 20px 0 0; padding: 20px 20px 40px; z-index: 8; display: flex; flex-direction: column; gap: 12px; }
+  .sheet-cab { display: flex; align-items: center; gap: 12px; }
+  .sheet-cab .t3, .sheet-cab .grow { flex: 1; }
+  .sheet-cab > svg { width: 24px; height: 24px; }
+  .acao { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+  .sheet-cab + .acao { border-top: 0; }
+  .ac-ic { width: 40px; height: 40px; border-radius: 12px; background: var(--primary-wash); color: var(--primary); display: flex; align-items: center; justify-content: center; flex: none; }
+  .ac-ic svg { width: 20px; height: 20px; }
+  .acao.perigo .ac-ic { background: var(--danger-soft); color: var(--danger); }
+  .acao.perigo .b1m { color: var(--danger); }
+  .tag.sem-ponto::before { display: none; }
+  .segc { display: flex; background: var(--surface-alt); border-radius: 8px; padding: 4px; gap: 4px; }
+  .segc > span { flex: 1; text-align: center; padding: 8px 0; border-radius: 6px; font: 500 14px/20px var(--font); color: var(--text-muted); }
+  .segc > span.on { background: var(--primary); color: var(--text-inverse); }
+  .linha2 { display: flex; gap: 8px; align-items: center; } .linha2 > * { flex: 1; }
+  .nv { width: 20px; height: 20px; flex: none; }
+
+  /* peças novas: uniforme */
+  .uni-ic { width: 40px; height: 40px; border-radius: 12px; background: var(--primary-wash); color: var(--primary); display: flex; align-items: center; justify-content: center; flex: none; }
+  .uni-ic svg { width: 20px; height: 20px; }
+  .uni-foto { height: 140px; border-radius: 12px; background: var(--surface-alt); border: 1px dashed var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--text-muted); }
+  .uni-foto svg { width: 28px; height: 28px; }
+  .uni-foto.cheia { border: 0; background: linear-gradient(160deg, var(--secondary) 0%, #3a3a3a 100%); color: var(--primary); position: relative; }
+  .uni-foto.cheia svg { width: 72px; height: 72px; }
+  .uni-foto.cheia .troca { position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; border-radius: 999px; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; }
+  .uni-foto.cheia .troca svg { width: 14px; height: 14px; }
+  .modelo { display: flex; flex-direction: column; gap: 10px; }
+  .modelo .topo-m { display: flex; align-items: center; gap: 8px; }
+  .modelo .topo-m svg { width: 18px; height: 18px; color: var(--text-muted); }
+  .tams { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tam { min-width: 44px; height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; font: 500 14px/20px var(--font); color: var(--text-muted); position: relative; }
+  .tam.on { border-color: var(--primary); background: var(--primary-wash); color: var(--primary-dark); }
+  .tam.sel { background: var(--primary); border-color: var(--primary); color: var(--text-inverse); }
+  .tam .qt { position: absolute; top: -7px; right: -7px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--secondary); color: #fff; font: 600 10px/18px var(--font); text-align: center; padding: 0 4px; }
+  .add-linha { display: flex; align-items: center; gap: 6px; font: 500 14px/20px var(--font); color: var(--primary); }
+  .add-linha svg { width: 18px; height: 18px; }
+  .uni-linha { display: flex; align-items: center; gap: 12px; }
+  .uni-linha .val-u { font: 600 16px/24px var(--font); }
+  .tot { display: grid; grid-template-columns: 1fr repeat(5, 36px); gap: 0; font: 400 14px/20px var(--font); }
+  .tot > span { padding: 8px 0; border-bottom: 1px solid var(--border); text-align: center; font-variant-numeric: tabular-nums; }
+  .tot > span.h { font: 500 12px/16px var(--font); color: var(--text-muted); }
+  .tot > span.n { text-align: left; font-weight: 500; }
+  .tot > span.z { color: var(--border); }
+  .tot > span.f { border-bottom: 0; font-weight: 600; }
+  .pess { display: flex; align-items: center; gap: 10px; padding: 10px 0; }
+  .pess + .pess { border-top: 1px solid var(--border); }
+  .pess .nome { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0; }
+  .pess .nome p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tam-pill { padding: 2px 10px; border-radius: 999px; background: var(--surface-alt); font: 600 12px/18px var(--font); white-space: nowrap; flex: none; }
+  .tam-pill.falta { background: var(--warning-soft); color: var(--warning); }
+  .sugestao { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--info-soft); }
+  .sugestao svg { width: 16px; height: 16px; color: var(--info); flex: none; margin-top: 1px; }
+  .alerta { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--warning-soft); }
+  .alerta svg { width: 16px; height: 16px; color: var(--warning); flex: none; margin-top: 1px; }
+  .web .tot { grid-template-columns: 1fr repeat(6, 56px) 70px; }
+  /* proposta: entregue */
+  .entrega { width: 32px; height: 32px; border-radius: 16px; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; flex: none; color: var(--text-muted); background: var(--surface); }
+  .entrega svg { width: 16px; height: 16px; }
+  .entrega.on { background: var(--success); border-color: var(--success); color: #fff; }
+  .proposta { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--primary); color: #fff; font: 600 11px/16px var(--font); letter-spacing: .04em; text-transform: uppercase; margin-left: 6px; vertical-align: 2px; }
+  .pess .quem { font: 400 11px/14px var(--font); color: var(--success); }
+  .chk { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--border); display: inline-flex; align-items: center; justify-content: center; }
+  .chk.on { background: var(--success); border-color: var(--success); color: #fff; } .chk svg { width: 13px; height: 13px; }
+  .bloco-dec { max-width: 1180px; margin: 0 auto 64px; padding: 0 24px; }
+  .bloco-dec .card { display: grid; gap: 12px; } .bloco-dec ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 21px; } .bloco-dec em { font-style: normal; color: #777; }
+  .web .shell-conteudo .card { padding: 20px; }
+
+  @media (max-width: 600px) { .intro h1 { font-size: 26px; line-height: 34px; } }
+
+  /* peças novas: Pix pela arena */
+  .linha2 .btn { height: 44px; font-size: 15px; padding: 0 10px; }
+  .btn.novo { box-shadow: 0 0 0 3px var(--primary-tint); }
+  .acao-t { display: inline-flex; align-items: center; gap: 6px; font: 500 14px/20px var(--font); }
+  .acao-t svg { width: 18px; height: 18px; }
+  .t2 { font: 700 26px/32px var(--font); margin: 0; }
+  .qr-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-card); padding: 12px; align-self: center; }
+  .qr-card .qr { width: 168px; height: 168px; border-width: 0; outline: 0; }
+  .codigo { font: 400 11px/16px var(--mono); word-break: break-all; margin: 0; }
+  .centro { text-align: center; }
+  .partes { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 10px; background: var(--surface-alt); }
+  .eq-pix { border-color: var(--primary-tint); background: var(--primary-wash); }
+  .espera { width: 8px; height: 8px; border-radius: 4px; background: var(--warning); flex: none; }
+  .vencido { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 12px; border-radius: 12px; background: var(--surface-alt); }
+  .vencido svg { width: 32px; height: 32px; color: var(--text-muted); }
+  .modal-veu { position: absolute; inset: 0; background: var(--overlay); z-index: 7; }
+  .modal-card { position: absolute; z-index: 8; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 560px; background: var(--background); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 40px rgba(31,31,31,.25); }
+
+  /* peças novas: substituir atleta */
+  .acao-t.novo { box-shadow: 0 0 0 3px var(--primary-tint); border-radius: 6px; }
+  .acao-t.apagada { color: var(--text-muted); opacity: .6; }
+  .troca-par { display: flex; flex-direction: column; gap: 8px; }
+  .troca-par .desce { width: 20px; height: 20px; margin-left: 14px; color: var(--text-muted); }
+  .fica { display: flex; align-items: center; gap: 10px; }
+  .fica > svg { width: 18px; height: 18px; color: var(--text-muted); flex: none; }
+  .btn.peq { height: 36px; width: auto; padding: 0 14px; font-size: 14px; flex: none; }
+  .aviso-app { display: flex; gap: 12px; align-items: flex-start; }
+</style>
+
+</head>
+<body>
+<header id="proto" data-lado="arena" data-fluxo="torneio-substituir"></header>
+<section class="intro">
+  <div class="lado"></div>
+  <h1>Torneio: substituir um atleta</h1>
+  <p>O atleta se inscreveu, pagou e não vai mais jogar, e a equipe já tem outra pessoa para o lugar. Você troca a pessoa pela folha da equipe, e a inscrição paga continua valendo para quem entra.</p>
+  <ul class="regras">
+    <li>Só a arena ou o organizador do torneio substitui. O moderador, não.</li>
+    <li>O que é da vaga fica: pagamento, lote, uniforme e aprovação. Ninguém paga de novo e nenhum estorno sai; o acerto é entre os dois atletas.</li>
+    <li>Quem entra passa pelas regras da categoria (nível, gênero, idade, uma equipe por categoria) e fica confirmado na hora.</li>
+    <li>Vale até o primeiro jogo da equipe começar, mesmo com o chaveamento pronto ou a saída travada. Na categoria rotativa, até sair a etapa 1; na prova de corrida, até a largada.</li>
+    <li>Com Pix ou cartão em aberto na vaga, espere o pagamento cair ou vencer. Equipe do Jogue comigo não troca.</li>
+    <li>O check-in de quem saiu é desfeito: quem entra faz o dele. Se quem saiu era o capitão, a capitania passa para o confirmado mais antigo.</li>
+    <li>Se a inscrição foi paga pelo app e quem entrou sair depois com estorno, o dinheiro volta para a conta que pagou.</li>
+  </ul>
+  <div class="plataforma"></div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="passos">
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Folha da equipe</b><span>Toque na equipe e, no card de quem vai sair, em "Substituir". "Remover" continua sendo o caminho de quem quer o dinheiro de volta.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista"><div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Masculino B</span><span class="lado"></span></div></div>
+        <div class="sheet-veu"></div>
+        <div class="folha-cal"><div class="sheet-cab"><div class="grow"><p class="t3">Júlio e João</p><p class="b2 muted">Masculino B</p></div><i data-lucide="x"></i></div><div class="row sb"><span class="tag sem-ponto ok">Confirmada</span><span class="b2 muted">0 vagas</span></div><div class="card col g8">
+            <div class="row"><span class="avatar">J</span><div class="grow"><p class="b1m">Júlio Prado</p><p class="cap muted">Capitão · Confirmado</p></div><i data-lucide="chevron-right" class="ic muted"></i></div>
+            <div class="row sb"><p class="b2m verde">Pago pelo app</p><span class="acao-t laranja"><i data-lucide="file-text"></i>Recibo</span></div>
+            <div class="row" style="gap:8px"><i data-lucide="shirt" class="ic16 muted"></i><span class="b2 grow">Camiseta · M</span><span class="b2m laranja">Trocar</span></div>
+            <div class="divider"></div><div class="row sb"><span class="acao-t laranja"><i data-lucide="arrow-left-right"></i>Mover</span><span class="acao-t laranja novo"><i data-lucide="user-round-pen"></i>Substituir</span><span class="acao-t vermelho"><i data-lucide="trash-2"></i>Remover</span></div>
+          </div><div class="card col g8">
+            <div class="row"><span class="avatar">J</span><div class="grow"><p class="b1m">João Tavares</p><p class="cap muted">Confirmado</p></div><i data-lucide="chevron-right" class="ic muted"></i></div>
+            <div class="row sb"><p class="b2m verde">Pago pelo app</p><span class="acao-t laranja"><i data-lucide="file-text"></i>Recibo</span></div>
+            <div class="row" style="gap:8px"><i data-lucide="shirt" class="ic16 muted"></i><span class="b2 grow">Camiseta · G</span><span class="b2m laranja">Trocar</span></div>
+            <div class="divider"></div><div class="row sb"><span class="acao-t laranja"><i data-lucide="arrow-left-right"></i>Mover</span><span class="acao-t laranja"><i data-lucide="user-round-pen"></i>Substituir</span><span class="acao-t vermelho"><i data-lucide="trash-2"></i>Remover</span></div>
+          </div><p class="cap muted">Inscrição aprovada. Mover ou remover alguém volta a pedir aprovação.</p><button class="btn dng">Remover equipe</button></div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Escolha quem entra</b><span>Busque pelo nome. Quem não cabe na categoria ou já está em outra equipe dela aparece com o motivo, sem botão.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista"><div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Masculino B</span><span class="lado"></span></div></div>
+        <div class="sheet-veu"></div>
+        <div class="folha-cal"><div class="sheet-cab"><div class="grow"><p class="t3">Quem entra no lugar do Júlio?</p><p class="b2 muted">Júlio e João · Masculino B</p></div><i data-lucide="x"></i></div><div class="input foco"><i data-lucide="search"></i><span class="val">Rafa</span></div><div class="card row"><span class="avatar md">R</span><div class="grow"><p class="b1m">Rafael Moura</p><p class="cap muted">Nível B</p></div><button class="btn sec peq">Escolher</button></div><div class="card row"><span class="avatar md">R</span><div class="grow"><p class="b1m">Rafaela Dias</p><p class="cap muted">Categoria masculina</p></div><span class="cap muted">Não pode entrar</span></div><div class="card row"><span class="avatar md">R</span><div class="grow"><p class="b1m">Rafa Siqueira</p><p class="cap muted">Nível B</p></div><span class="cap muted">Já está em outra equipe</span></div><button class="btn out"><i data-lucide="user-plus"></i>Não tem conta? Cadastrar atleta</button></div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>Quem entra não tem conta</b><span>Preencha o cadastro ali mesmo, com a opção do e-mail do Desafiaê para quem não tem e-mail.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista"><div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Masculino B</span><span class="lado"></span></div></div>
+        <div class="sheet-veu"></div>
+        <div class="folha-cal"><div class="sheet-cab"><div class="grow"><p class="t3">Cadastrar atleta</p><p class="b2 muted">Entra no lugar do Júlio</p></div><i data-lucide="x"></i></div><div class="col g4"><p class="campo-rot">Nome</p><div class="input"><span class="val">Rafael Moura</span></div></div>
+<div class="col g4"><p class="campo-rot">E-mail</p><div class="input"><span class="val">rafael@exemplo.com</span></div></div>
+<div class="col g4"><p class="campo-rot">Confirme o e-mail</p><div class="input"><span class="val">rafael@exemplo.com</span></div></div>
+<div class="row" style="gap:8px"><span class="chk" style="flex:none"></span><span class="b2">Não tem e-mail: usar um e-mail do Desafiaê</span></div>
+<div class="col g4"><p class="campo-rot">Gênero</p><div class="segc"><span>Feminino</span><span class="on">Masculino</span></div></div>
+<div class="col g4"><p class="campo-rot">Qual o nível dessa pessoa? Toque em um</p><div class="tams"><span class="tam">C</span><span class="tam sel">B</span></div></div>
+<button class="btn">Continuar</button></div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Confirme</b><span>A folha mostra quem sai, quem entra e o que fica na vaga. Dá para trocar o uniforme ali, dentro do que o prazo e a sobra permitem.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista"><div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Masculino B</span><span class="lado"></span></div></div>
+        <div class="sheet-veu"></div>
+        <div class="folha-cal"><div class="sheet-cab"><div class="grow"><p class="t3">Substituir atleta</p><p class="b2 muted">Júlio e João · Masculino B</p></div><i data-lucide="x"></i></div><div class="card troca-par">
+<div class="row"><span class="avatar">J</span><div class="grow"><p class="b1m">Júlio Prado</p><p class="cap vermelho">Sai da equipe</p></div></div>
+<i data-lucide="arrow-down" class="desce"></i>
+<div class="row"><span class="avatar">R</span><div class="grow"><p class="b1m">Rafael Moura</p><p class="cap verde">Entra já confirmado</p></div></div></div>
+<div class="card col g12"><p class="b1m">Fica na vaga</p>
+<div class="fica"><i data-lucide="circle-check"></i><span class="b2 grow">Inscrição paga pelo app</span><span class="b2m">R$ 155,00</span></div>
+<div class="fica"><i data-lucide="shirt"></i><span class="b2 grow">Camiseta · M</span><span class="b2m laranja">Trocar</span></div>
+<div class="fica"><i data-lucide="shield-check"></i><span class="b2 grow">Inscrição aprovada</span></div></div>
+<div class="alerta"><i data-lucide="triangle-alert"></i><p class="b2">O Júlio não recebe estorno: o pagamento dele passa a valer pro Rafael. O acerto é entre eles.</p></div>
+<button class="btn">Substituir</button><button class="btn out">Voltar</button></div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><b>Pronto</b><span>A equipe segue paga e aprovada. O nome da dupla é refeito e, se quem saiu era o capitão, outro assume.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista"><div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Masculino B</span><span class="lado"></span></div></div>
+        <div class="toast"><i data-lucide="circle-check" class="ic"></i>Rafael entrou no lugar do Júlio</div><div class="sheet-veu"></div>
+        <div class="folha-cal"><div class="sheet-cab"><div class="grow"><p class="t3">João e Rafael</p><p class="b2 muted">Masculino B</p></div><i data-lucide="x"></i></div><div class="row sb"><span class="tag sem-ponto ok">Confirmada</span><span class="b2 muted">0 vagas</span></div><div class="card col g8">
+            <div class="row"><span class="avatar">J</span><div class="grow"><p class="b1m">João Tavares</p><p class="cap muted">Capitão · Confirmado</p></div><i data-lucide="chevron-right" class="ic muted"></i></div>
+            <div class="row sb"><p class="b2m verde">Pago pelo app</p><span class="acao-t laranja"><i data-lucide="file-text"></i>Recibo</span></div>
+            <div class="row" style="gap:8px"><i data-lucide="shirt" class="ic16 muted"></i><span class="b2 grow">Camiseta · G</span><span class="b2m laranja">Trocar</span></div>
+            <div class="divider"></div><div class="row sb"><span class="acao-t laranja"><i data-lucide="arrow-left-right"></i>Mover</span><span class="acao-t laranja"><i data-lucide="user-round-pen"></i>Substituir</span><span class="acao-t vermelho"><i data-lucide="trash-2"></i>Remover</span></div>
+          </div><div class="card col g8">
+            <div class="row"><span class="avatar">R</span><div class="grow"><p class="b1m">Rafael Moura</p><p class="cap muted">Confirmado</p></div><i data-lucide="chevron-right" class="ic muted"></i></div>
+            <div class="row sb"><p class="b2m verde">Pago pelo app</p><span class="acao-t laranja"><i data-lucide="file-text"></i>Recibo</span></div>
+            <div class="row" style="gap:8px"><i data-lucide="shirt" class="ic16 muted"></i><span class="b2 grow">Camiseta · M</span><span class="b2m laranja">Trocar</span></div>
+            <div class="divider"></div><div class="row sb"><span class="acao-t laranja"><i data-lucide="arrow-left-right"></i>Mover</span><span class="acao-t laranja"><i data-lucide="user-round-pen"></i>Substituir</span><span class="acao-t vermelho"><i data-lucide="trash-2"></i>Remover</span></div>
+          </div><p class="cap muted">Inscrição aprovada. Mover ou remover alguém volta a pedir aprovação.</p><button class="btn dng">Remover equipe</button></div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">6</div>
+        <div class="passo-txt"><span class="ramo">Atletas</span><b>Avisos</b><span>Cada um recebe um aviso só, com o que mudou para ele.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen"><div class="screen-body lista"><div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Notificações</span><span class="lado"></span></div><div class="corpo g12"><p class="campo-rot">Pro Júlio, que saiu</p><div class="card aviso-app"><span class="ac-ic"><i data-lucide="user-round-pen"></i></span><div class="grow"><p class="b1m">Você saiu da equipe</p><p class="b2 muted">A organização colocou Rafael no seu lugar em Júlio e João. Sua inscrição paga ficou com a equipe, sem estorno.</p></div></div><p class="campo-rot">Pro Rafael, que entrou</p><div class="card aviso-app"><span class="ac-ic"><i data-lucide="ticket"></i></span><div class="grow"><p class="b1m">Você está inscrito</p><p class="b2 muted">A organização colocou você com João na Masculino B da Copa Maré Alta. A inscrição já está paga.</p></div></div><p class="campo-rot">Pro João, que ficou</p><div class="card aviso-app"><span class="ac-ic"><i data-lucide="users"></i></span><div class="grow"><p class="b1m">Rafael entrou na sua equipe</p><p class="b2 muted">Ele entrou no lugar do Júlio. A equipe continua confirmada e você é o capitão.</p></div></div></div></div></div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">7</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>O chaveamento já saiu</b><span>Ainda dá, até o primeiro jogo da equipe começar. A chave não muda, e o jogo marcado passa para quem entra.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista"><div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Masculino B</span><span class="lado"></span></div></div>
+        <div class="sheet-veu"></div>
+        <div class="folha-cal"><div class="sheet-cab"><div class="grow"><p class="t3">Substituir atleta</p><p class="b2 muted">Júlio e João · Masculino B</p></div><i data-lucide="x"></i></div><div class="card troca-par">
+<div class="row"><span class="avatar">J</span><div class="grow"><p class="b1m">Júlio Prado</p><p class="cap vermelho">Sai da equipe</p></div></div>
+<i data-lucide="arrow-down" class="desce"></i>
+<div class="row"><span class="avatar">R</span><div class="grow"><p class="b1m">Rafael Moura</p><p class="cap verde">Entra já confirmado</p></div></div></div>
+<div class="card col g12"><p class="b1m">Fica na vaga</p>
+<div class="fica"><i data-lucide="circle-check"></i><span class="b2 grow">Inscrição paga pelo app</span><span class="b2m">R$ 155,00</span></div>
+<div class="fica"><i data-lucide="shirt"></i><span class="b2 grow">Camiseta · M</span><span class="b2m laranja">Trocar</span></div>
+<div class="fica"><i data-lucide="shield-check"></i><span class="b2 grow">Inscrição aprovada</span></div></div><div class="card col g4"><p class="b1m">Próximo jogo</p><p class="b2 muted">J5 · Quadra 2 · contra Beto e Davi</p><p class="b2">O Rafael entra nesse jogo no lugar do Júlio.</p></div>
+<div class="alerta"><i data-lucide="triangle-alert"></i><p class="b2">O Júlio não recebe estorno: o pagamento dele passa a valer pro Rafael. O acerto é entre eles.</p></div>
+<button class="btn">Substituir</button><button class="btn out">Voltar</button></div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">8</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>A equipe já jogou</b><span>Depois que o primeiro jogo começa, "Substituir" fica apagado, com o motivo em cima.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista"><div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Masculino B</span><span class="lado"></span></div></div>
+        <div class="sheet-veu"></div>
+        <div class="folha-cal"><div class="sheet-cab"><div class="grow"><p class="t3">Júlio e João</p><p class="b2 muted">Masculino B</p></div><i data-lucide="x"></i></div><div class="row sb"><span class="tag sem-ponto ok">Confirmada</span><span class="b2 muted">0 vagas</span></div><div class="sugestao"><i data-lucide="info"></i><p class="b2">Essa equipe já começou a jogar. Não dá mais pra substituir atleta.</p></div><div class="card col g8"><div class="row"><span class="avatar">J</span><div class="grow"><p class="b1m">Júlio Prado</p><p class="cap muted">Capitão · Confirmado</p></div><i data-lucide="chevron-right" class="ic muted"></i></div><p class="b2m verde">Pago pelo app</p><div class="divider"></div><span class="acao-t apagada"><i data-lucide="user-round-pen"></i>Substituir</span></div><div class="card col g8"><div class="row"><span class="avatar">J</span><div class="grow"><p class="b1m">João Tavares</p><p class="cap muted">Confirmado</p></div><i data-lucide="chevron-right" class="ic muted"></i></div><p class="b2m verde">Pago pelo app</p><div class="divider"></div><span class="acao-t apagada"><i data-lucide="user-round-pen"></i>Substituir</span></div></div>
+      </div></div>
+    </div>
+</div></section>
+
+<section class="trilho-fluxo web" data-plataforma="navegador">
+  <div class="passos">
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Folha da equipe</b><span>No computador, a folha abre no meio da tela, com as mesmas ações.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser longo">
+        <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>desafiae.com/arena-tournament-category/…</div></div>
+        <div class="browser-body">
+          <div class="shell" data-area="competicoes" data-item="Torneios"><div class="shell-conteudo">
+            <div class="painel-cab"><div class="textos"><p class="t1">Masculino B</p><p class="b2 muted">Copa Maré Alta de Futevôlei · 12 equipes</p></div></div>
+            <div class="card" style="height:560px"></div>
+          </div></div>
+          <div class="modal-veu"></div><div class="modal-card"><div class="sheet-cab"><div class="grow"><p class="t3">Júlio e João</p><p class="b2 muted">Masculino B</p></div><i data-lucide="x"></i></div><div class="row sb"><span class="tag sem-ponto ok">Confirmada</span><span class="b2 muted">0 vagas</span></div><div class="card col g8">
+            <div class="row"><span class="avatar">J</span><div class="grow"><p class="b1m">Júlio Prado</p><p class="cap muted">Capitão · Confirmado</p></div><i data-lucide="chevron-right" class="ic muted"></i></div>
+            <div class="row sb"><p class="b2m verde">Pago pelo app</p><span class="acao-t laranja"><i data-lucide="file-text"></i>Recibo</span></div>
+            <div class="row" style="gap:8px"><i data-lucide="shirt" class="ic16 muted"></i><span class="b2 grow">Camiseta · M</span><span class="b2m laranja">Trocar</span></div>
+            <div class="divider"></div><div class="row sb"><span class="acao-t laranja"><i data-lucide="arrow-left-right"></i>Mover</span><span class="acao-t laranja novo"><i data-lucide="user-round-pen"></i>Substituir</span><span class="acao-t vermelho"><i data-lucide="trash-2"></i>Remover</span></div>
+          </div><div class="card col g8">
+            <div class="row"><span class="avatar">J</span><div class="grow"><p class="b1m">João Tavares</p><p class="cap muted">Confirmado</p></div><i data-lucide="chevron-right" class="ic muted"></i></div>
+            <div class="row sb"><p class="b2m verde">Pago pelo app</p><span class="acao-t laranja"><i data-lucide="file-text"></i>Recibo</span></div>
+            <div class="row" style="gap:8px"><i data-lucide="shirt" class="ic16 muted"></i><span class="b2 grow">Camiseta · G</span><span class="b2m laranja">Trocar</span></div>
+            <div class="divider"></div><div class="row sb"><span class="acao-t laranja"><i data-lucide="arrow-left-right"></i>Mover</span><span class="acao-t laranja"><i data-lucide="user-round-pen"></i>Substituir</span><span class="acao-t vermelho"><i data-lucide="trash-2"></i>Remover</span></div>
+          </div><p class="cap muted">Inscrição aprovada. Mover ou remover alguém volta a pedir aprovação.</p><button class="btn dng">Remover equipe</button></div>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Confirme</b><span>O mesmo conteúdo do celular.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser longo">
+        <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>desafiae.com/arena-tournament-category/…</div></div>
+        <div class="browser-body">
+          <div class="shell" data-area="competicoes" data-item="Torneios"><div class="shell-conteudo">
+            <div class="painel-cab"><div class="textos"><p class="t1">Masculino B</p><p class="b2 muted">Copa Maré Alta de Futevôlei · 12 equipes</p></div></div>
+            <div class="card" style="height:560px"></div>
+          </div></div>
+          <div class="modal-veu"></div><div class="modal-card"><div class="sheet-cab"><div class="grow"><p class="t3">Substituir atleta</p><p class="b2 muted">Júlio e João · Masculino B</p></div><i data-lucide="x"></i></div><div class="card troca-par">
+<div class="row"><span class="avatar">J</span><div class="grow"><p class="b1m">Júlio Prado</p><p class="cap vermelho">Sai da equipe</p></div></div>
+<i data-lucide="arrow-down" class="desce"></i>
+<div class="row"><span class="avatar">R</span><div class="grow"><p class="b1m">Rafael Moura</p><p class="cap verde">Entra já confirmado</p></div></div></div>
+<div class="card col g12"><p class="b1m">Fica na vaga</p>
+<div class="fica"><i data-lucide="circle-check"></i><span class="b2 grow">Inscrição paga pelo app</span><span class="b2m">R$ 155,00</span></div>
+<div class="fica"><i data-lucide="shirt"></i><span class="b2 grow">Camiseta · M</span><span class="b2m laranja">Trocar</span></div>
+<div class="fica"><i data-lucide="shield-check"></i><span class="b2 grow">Inscrição aprovada</span></div></div>
+<div class="alerta"><i data-lucide="triangle-alert"></i><p class="b2">O Júlio não recebe estorno: o pagamento dele passa a valer pro Rafael. O acerto é entre eles.</p></div>
+<button class="btn">Substituir</button><button class="btn out">Voltar</button></div>
+        </div>
+      </div></div>
+    </div>
+</div></section>
+
+<section class="duvidas">
+  <h2>Dúvidas comuns</h2>
+  <div class="lista">
+    <details><summary>Qual a diferença entre Substituir e Remover?</summary><p>Substituir troca a pessoa e mantém a vaga paga. Remover tira o atleta e devolve o dinheiro de quem pagou pelo app.</p></details>
+    <details><summary>A chave já saiu. Muda alguma coisa?</summary><p>Não. A equipe fica na mesma posição, e o jogo marcado passa para quem entra.</p></details>
+    <details><summary>Quem entra não tem conta no app. Consigo?</summary><p>Consegue. Cadastre a pessoa ali mesmo; a conta só nasce quando você confirma a troca.</p></details>
+    <details><summary>O atleta consegue trocar sozinho?</summary><p>Não. Quem troca é a organização. Peça ao atleta para falar com você.</p></details>
+    <details><summary>Quem é avisado?</summary><p>Quem sai, quem entra e o resto da equipe. Cada um recebe um aviso só.</p></details>
+  </div>
+</section>
+
+<script src="../kit.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prova de corrida · Manual do Desafiaê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.28.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+<header id="proto" data-lado="arena" data-fluxo="prova"></header>
+
+<section class="intro">
+  <div class="lado"></div>
+  <h1>Prova de corrida</h1>
+  <p>Uma prova de corrida ou caminhada é um torneio com categorias no formato "Prova": cada categoria é uma distância, individual ou revezamento em dupla. Você cria a prova como um torneio comum, com lote, uniforme, limite de vagas e pagamento por Pix ou cartão. O corredor recebe o número de peito quando o pagamento cai, retira o kit mostrando o QR do ingresso, e você exporta a lista pra cronometragem no navegador.</p>
+  <ul class="regras">
+    <li>Qualquer arena com corrida ou caminhada cria prova, a assessoria inclusive. Corrida e caminhada só entram no torneio no formato "Prova", e a prova só aceita essas duas.</li>
+    <li>Prova não tem chaveamento, jogos, placar nem quadra, e fica fora do ranking.</li>
+    <li>Individual: cada inscrição é um corredor, com o nome dele. Nome repetido na categoria vira "Nome (2)", "Nome (3)".</li>
+    <li>Revezamento: dupla fixa, cada um corre uma perna (a metade da distância) e o tempo é da dupla. O capitão corre a 1ª perna.</li>
+    <li>O valor é por atleta. No revezamento, um pode pagar pelos dois.</li>
+    <li>Completa e paga, a inscrição já vale, sem esperar a aprovação da arena.</li>
+    <li>O número de peito sai quando o pagamento confirma, em sequência a partir do número que você escolhe na categoria. Número já usado em outra categoria da prova é pulado. A dupla divide o número.</li>
+    <li>Número de quem sai fica vago e não volta pra ninguém: a lista da cronometragem não troca de pessoa.</li>
+    <li>No dia, a retirada do kit é o check-in: pelo QR do ingresso ou pelo número na lista. Na prova, a retirada de kit vale sempre.</li>
+    <li>O torneio guarda o percurso (uma imagem, opcional) e os itens do kit (até 10), que aparecem na página da prova e na inscrição pelo navegador.</li>
+    <li>"Exportar pra cronometragem", no painel do navegador, baixa a lista com número, nome, nascimento, gênero, categoria, perna e camiseta. Só quem gerencia o torneio exporta.</li>
+  </ul>
+  <div class="plataforma"></div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Categoria da prova</b><span>Crie o torneio com a modalidade Corrida ou Caminhada. Na categoria, a seção "Prova" pede o tipo: "Individual" (cada inscrição é um corredor) ou "Revezamento" (dupla, uma perna cada, um tempo só). Depois, a "Distância (km)" e "Números de peito a partir do". No revezamento, o app mostra quanto cada um da dupla corre. Lote, uniforme e limite de inscrições funcionam como em qualquer torneio.</span></div>
+      </div>
+      <div class="phone print"><div class="screen" data-sem-status><img src="../img/prints/prova/01-categoria-prova.jpg" alt="Seção Prova com Revezamento marcado, distância de 6 km e números de peito a partir do 500"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Categoria sem chave</b><span>Em "Como funciona", a categoria mostra "Prova (sem chave)", a distância, de onde começa o número de peito e "Paga, a inscrição já vale". Não tem botão de chaveamento nem de placar.</span></div>
+      </div>
+      <div class="phone print"><div class="screen" data-sem-status><img src="../img/prints/prova/02-categoria-geral.jpg" alt="Categoria Corrida 6 km com Formato Prova sem chave, Individual 6 km e Nº de peito a partir do 1"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2b</div>
+        <div class="passo-txt"><span class="ramo">Alternativa</span><b>Revezamento</b><span>No revezamento, aparece "Revezamento · 6 km · 3 km cada" e cada inscrição é uma dupla. A dupla só fica confirmada com os dois pagos.</span></div>
+      </div>
+      <div class="phone print"><div class="screen" data-sem-status><img src="../img/prints/prova/03-revezamento.jpg" alt="Categoria Revezamento 6 km com 3 km cada e a dupla Jogador 06 e Jogador 07 confirmada"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>O ingresso do corredor</b><span>Pago, o corredor recebe o ingresso com o "Nº de peito" (aqui, 500), a categoria, a perna e a distância dele, o uniforme escolhido e o QR "Retirada do kit". Antes do pagamento, o número aparece como "Sai quando o pagamento confirmar".</span></div>
+      </div>
+      <div class="phone print"><div class="screen" data-sem-status><img src="../img/prints/prova/04-ingresso-numero.jpg" alt="Ingresso de inscrição com Nº de peito 500, Revezamento 6 km, Perna 1 e o QR da retirada do kit"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Retirada de kit</b><span>No dia, abra a categoria e toque em "Retirada de kit".</span></div>
+      </div>
+      <div class="phone print"><div class="screen" data-sem-status><img src="../img/prints/prova/05-botao-retirada.jpg" alt="Categoria da prova com o botão Retirada de kit"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><b>Entregar o kit</b><span>Em "Câmera", leia o QR do ingresso. Em "Lista", busque pelo número ou pelo nome e toque em "Entregar kit": aparece "Chegada confirmada!" e a linha vira "Entregue". O topo conta quantos kits já saíram. Quem ainda não pagou aparece com "Pagamento pendente" e sem número.</span></div>
+      </div>
+      <div class="phone print"><div class="screen" data-sem-status><img src="../img/prints/prova/06-retirada-lista.jpg" alt="Lista Retirada de kit com números, camiseta, Entregue e Entregar kit"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">6</div>
+        <div class="passo-txt"><b>Página da prova</b><span>Quem abre o link da prova vê as modalidades, a data, o local, o "Percurso" e "O kit", com o botão "Quero me inscrever". O percurso e os itens do kit você cadastra em Editar torneio (veja a aba Navegador).</span></div>
+      </div>
+      <div class="phone print"><div class="screen" data-sem-status><img src="../img/prints/prova/07-pagina-percurso-kit.jpg" alt="Página de inscrição da prova com o percurso e os itens do kit"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="trilho-fluxo web" data-plataforma="navegador">
+  <div class="passos">
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Percurso e kit</b><span>Em Editar torneio, "Percurso" recebe uma imagem do trajeto (opcional), e em "O que vem no kit" você escreve cada item e toca no "+" (até 10; toque num item pra tirar). Os dois aparecem na página da prova e na inscrição pelo navegador.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/prova/w01-percurso-kit.jpg" alt="Editar torneio com a imagem do percurso e os itens Camiseta, Sacola, Medalha e Número de peito"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Categoria da prova</b><span>Na categoria, escolha a modalidade, o ingresso e o valor por atleta. Na seção "Prova", o tipo (Individual ou Revezamento), a distância e o primeiro número de peito.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/prova/w02-categoria-nova.jpg" alt="Formulário da categoria Corrida 10 km com a seção Prova e Individual marcado"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>Inscritos da categoria</b><span>A categoria lista os corredores com o status: "Confirmada" assim que pagam, sem aprovação. Ao lado, "Retirada de kit" e as vagas.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/prova/w03-categoria-sem-chave.jpg" alt="Categoria Corrida 6 km com os corredores confirmados e o botão Retirada de kit"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Retirada de kit</b><span>A tabela mostra o número, o atleta e a camiseta de cada um, com "Entregar kit" ou "Entregue". No revezamento, cada um da dupla aparece com a perna dele.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/prova/w04-retirada-de-kit.jpg" alt="Tabela Retirada de kit com número, atleta, camiseta e os botões Entregar kit"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><b>Buscar pelo número</b><span>Digite o número de peito ou o nome em "Número ou nome" pra achar o corredor na hora. O topo conta os kits entregues.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/prova/w05-kit-entregue.jpg" alt="Retirada de kit filtrada pelo número 4, com o kit entregue"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">6</div>
+        <div class="passo-txt"><b>Exportar pra cronometragem</b><span>Na página do torneio, "Exportar pra cronometragem" baixa a lista de todas as categorias com número, nome, nascimento, gênero, categoria, perna e camiseta, pronta pra equipe que cronometra. Só no navegador.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/prova/w06-exportar.jpg" alt="Página do torneio Cerrado Raiz Running com o botão Exportar pra cronometragem"></div></div>
+    </div>
+
+    <div class="seta"></div>
+
+    <div class="passo">
+      <div class="passo-cab"><div class="passo-num">7</div>
+        <div class="passo-txt"><b>Página da prova</b><span>"Ver como atleta" mostra a página que o corredor vê, com o percurso, o kit e "Quero me inscrever".</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser print"><img src="../img/prints/prova/w07-pagina-da-prova.jpg" alt="Página da prova Cerrado Raiz Running com o percurso e o botão Quero me inscrever"></div></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="duvidas">
+  <h2>Dúvidas comuns</h2>
+  <div class="lista">
+    <details><summary>Preciso aprovar cada corredor?</summary><p>Não. Na prova, a inscrição completa e paga já vale. A aprovação existe pra controlar quem entra no chaveamento, e a prova não tem chave.</p></details>
+    <details><summary>Quando o corredor recebe o número de peito?</summary><p>Quando o pagamento confirma, pela ordem de pagamento, a partir do número que você escolheu na categoria. Número já usado em outra categoria da prova é pulado.</p></details>
+    <details><summary>Se alguém desiste, o número dele vai pra outra pessoa?</summary><p>Não. O número fica vago e nunca é reaproveitado, pra planilha da cronometragem não trocar de pessoa.</p></details>
+    <details><summary>No revezamento, cada um tem um número?</summary><p>Não. A dupla divide o número de peito, e o tempo é da dupla. O capitão corre a 1ª perna.</p></details>
+    <details><summary>Dois corredores com o mesmo nome na categoria dá problema?</summary><p>Não. O segundo vira "Nome (2)", o terceiro "Nome (3)", e assim por diante.</p></details>
+    <details><summary>A prova entra no ranking?</summary><p>Não. Prova não tem jogos nem placar e fica fora do ranking.</p></details>
+    <details><summary>Dá pra exportar a lista pelo celular?</summary><p>Não. "Exportar pra cronometragem" fica no painel do navegador.</p></details>
+  </div>
+</section>
+
+<script src="../kit.js"></script>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escala da equipe · Manual do Desafiaê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.28.0/dist/umd/lucide.min.js"></script>
+<style>
+  /* CSS só desta página, sempre com as variáveis do kit (peças de arena/equipe-pagamento.html) */
+  .topo, .intro, .trilho-fluxo, .bloco-dec { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  .sh { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; flex: none; }
+  .sh .t { font: 600 18px/26px var(--font); text-align: center; flex: 1; }
+  .sh svg { width: 24px; height: 24px; }
+  .corpo12 { gap: 12px; }
+  .tag.sem-ponto::before { display: none; }
+  .rot-sec { font: 500 12px/16px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+  .rodape { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 34px; display: flex; flex-direction: column; gap: 8px; background: var(--background); border-top: 1px solid var(--border); z-index: 3; }
+  .com-rodape { padding-bottom: 120px; }
+  /* Ajustes */
+  .aj-ln { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .aj-ln:last-child { border-bottom: 0; }
+  .aj-ln > svg:first-child { width: 20px; height: 20px; flex: none; color: var(--text-muted); }
+  .aj-ln .rot { flex: 1; font: 400 16px/24px var(--font); }
+  .aj-ln .chev { width: 20px; height: 20px; color: var(--text-muted); }
+  .aj-ln.novo { background: var(--primary-wash); }
+  .aj-ln.novo > svg:first-child { color: var(--primary); }
+  /* listas */
+  .grupo { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-card); }
+  .prof { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .prof:last-child { border-bottom: 0; }
+  .prof .txt { flex: 1; min-width: 0; display: grid; gap: 4px; }
+  .prof .txt p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .prof > svg { width: 20px; height: 20px; color: var(--text-muted); flex: none; }
+  .prof .acoes { display: flex; gap: 8px; }
+  .funcs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .alerta { display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--warning-soft); border: 1px solid #fbdcbc; align-items: flex-start; }
+  .alerta > svg { width: 20px; height: 20px; color: var(--warning); flex: none; }
+  .alerta.erro { background: var(--danger-soft); border-color: #f6cfcc; }
+  .alerta.erro > svg { color: var(--danger); }
+  .info-box { display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--info-soft); border: 1px solid #cfe0f1; align-items: flex-start; }
+  .info-box > svg { width: 20px; height: 20px; color: var(--info); flex: none; }
+  .sheet-cab { display: flex; align-items: center; justify-content: space-between; }
+  .sheet-cab svg { width: 24px; height: 24px; }
+  /* papel */
+  .papel { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  .papel.on { border-color: var(--primary); background: var(--primary-wash); }
+  .papel .txt { flex: 1; display: grid; gap: 2px; }
+  /* matriz de permissões */
+  .matriz { width: 100%; border-collapse: collapse; font: 400 12px/16px var(--font); }
+  .matriz th { font: 500 11px/14px var(--font); color: var(--text-muted); text-align: center; padding: 6px 2px; }
+  .matriz th:first-child, .matriz td:first-child { text-align: left; }
+  .matriz td { padding: 8px 2px; border-top: 1px solid var(--border); text-align: center; }
+  .matriz td svg { width: 16px; height: 16px; }
+  .matriz .s { color: var(--success); } .matriz .n { color: #cfcfcf; } .matriz .p { color: var(--warning); }
+  .matriz tr.novo td { background: var(--primary-wash); }
+  /* semana */
+  .semana { display: flex; align-items: center; justify-content: space-between; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; }
+  .semana svg { width: 20px; height: 20px; color: var(--text-muted); }
+  .semana .m { font: 500 16px/24px var(--font); }
+  .dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .dia { display: grid; justify-items: center; gap: 2px; padding: 6px 0; border-radius: 10px; font: 500 11px/14px var(--font); color: var(--text-muted); position: relative; }
+  .dia b { font: 600 15px/20px var(--font); color: var(--text); }
+  .dia.on { background: var(--secondary); color: var(--text-inverse-muted); }
+  .dia.on b { color: var(--text-inverse); }
+  .dia .bur { position: absolute; top: 4px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--danger); }
+  /* faixa de cobertura (07h–23h = 16h) */
+  .cob { display: grid; gap: 6px; }
+  .cob .cab { display: flex; justify-content: space-between; align-items: baseline; }
+  .trilho { position: relative; height: 28px; border-radius: 8px; background: var(--surface-alt); overflow: hidden; }
+  .trilho .seg-t { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding: 0 8px; font: 500 11px/14px var(--font); color: #fff; white-space: nowrap; overflow: hidden; border-right: 2px solid var(--surface); }
+  .trilho .bur-t { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, var(--danger-soft) 0 6px, #f9d9d6 6px 12px); border: 1.5px dashed var(--danger); border-radius: 6px; display: flex; align-items: center; justify-content: center; font: 600 11px/14px var(--font); color: var(--danger); }
+  .horas { display: flex; justify-content: space-between; font: 400 10px/12px var(--font); color: var(--text-muted); }
+  .f-rec { background: var(--primary); } .f-prof { background: var(--secondary); } .f-man { background: var(--info); } .f-bar { background: var(--accent); color: var(--text) !important; } .f-lim { background: var(--success); }
+  /* turno */
+  .turno { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .turno:last-child { border-bottom: 0; }
+  .turno .hr { width: 74px; font: 500 13px/18px var(--font); font-variant-numeric: tabular-nums; }
+  .turno .barra { width: 4px; align-self: stretch; border-radius: 2px; }
+  .turno .txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .toast2 { position: absolute; left: 12px; right: 12px; top: 54px; background: var(--surface); border-radius: 16px; box-shadow: 0 10px 24px rgba(31,31,31,.18); padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; z-index: 9; }
+  .toast2 img { width: 32px; height: 32px; border-radius: 8px; }
+  .toast2 .txt { display: grid; gap: 2px; flex: 1; }
+  .sub-cand { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  .sub-cand.on { border-color: var(--primary); background: var(--primary-wash); }
+  .sub-cand.off { background: var(--surface-alt); }
+  .sub-cand.off .b1m { color: var(--text-muted); }
+  .sub-cand .txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .proximo { background: var(--secondary); color: var(--text-inverse); border-radius: 12px; padding: 14px 16px; display: grid; gap: 4px; }
+  .proximo .v { font: 600 20px/26px var(--font); }
+  .proximo .cap { color: var(--text-inverse-muted); }
+  .passos-troca { display: grid; gap: 0; }
+  .pt { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; }
+  .pt .bol { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--surface-alt); color: var(--text-muted); font: 600 11px/1 var(--font); }
+  .pt .bol.ok { background: var(--success); color: #fff; }
+  .pt .bol.ok svg { width: 14px; height: 14px; }
+  .pt .bol.vez { background: var(--primary); color: #fff; }
+
+  /* ---- navegador ---- */
+  .wph { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .wph .textos { display: grid; gap: 4px; }
+  .wph .ac { display: flex; align-items: center; gap: 12px; }
+  .wph .btn { width: auto; }
+  .w-cols { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+  .grade { width: 100%; border-collapse: separate; border-spacing: 0; font: 400 12px/16px var(--font); }
+  .grade th { font: 500 12px/16px var(--font); color: var(--text-muted); text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+  .grade th.hoje { color: var(--primary); }
+  .grade td { padding: 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .grade td:first-child { padding: 10px 12px; white-space: nowrap; }
+  .grade tr.fn td { background: var(--surface-alt); font: 500 11px/14px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); padding: 6px 12px; }
+  .grade tr.cobre td { background: var(--surface); }
+  .pill { display: block; border-radius: 6px; padding: 4px 6px; font: 500 11px/14px var(--font); font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+  .pill.rec { background: var(--primary-soft); color: var(--primary-dark); }
+  .pill.prof { background: var(--secondary-soft); color: var(--text); border: 1px solid var(--border); }
+  .pill.man { background: var(--info-soft); color: var(--info); }
+  .pill.bar { background: var(--accent-soft); color: #9a6a00; }
+  .pill.folga { background: transparent; color: var(--text-muted); border: 1px dashed var(--border); }
+  .pill.bur { background: var(--danger-soft); color: var(--danger); border: 1px dashed var(--danger); }
+  .pill.ok { background: var(--success-soft); color: var(--success); }
+  .pill.troca { background: var(--primary-wash); color: var(--primary-dark); border: 1px dashed var(--primary); }
+  .pn { display: flex; align-items: center; gap: 10px; }
+  .bloco-dec { max-width: 1180px; margin: 0 auto 64px; }
+  .bloco-dec .card { display: grid; gap: 12px; }
+  .bloco-dec ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 21px; }
+  .bloco-dec em { font-style: normal; color: #777; }
+</style>
+
+</head>
+<body>
+<header id="proto" data-lado="arena" data-fluxo="escala"></header>
+<section class="intro">
+  <div class="lado"></div>
+  <h1>Escala da equipe</h1>
+  <p>Monte a escala da semana: quem está na recepção, na manutenção, no bar e na limpeza, e em que horário. O app mostra onde falta gente, cuida da troca de turno e da folga e ajuda a achar substituto quando um professor não pode dar a aula. Fica em Ajustes, em "Escala da equipe"; no navegador, no menu Pessoas.</p>
+  <ul class="regras">
+    <li>O papel decide o que a pessoa vê; a função, o que ela faz no turno. O papel Equipe é para quem só trabalha no turno: vê a própria escala e nada da gestão.</li>
+    <li>As funções são recepção, professor, manutenção, limpeza e bar, e você cria outras com o nome que quiser. Uma pessoa pode ter mais de uma.</li>
+    <li>A escala é uma semana-modelo que se repete. Folga, troca e turno avulso mudam só aquela data. Editar a semana-modelo vale de hoje em diante.</li>
+    <li>O professor aparece pelas aulas das turmas dele. Só precisa de turno para plantão fora da aula.</li>
+    <li>Cobertura mínima por função: quantas pessoas ao mesmo tempo, no funcionamento inteiro ou numa faixa. A recepção já vem com 1. Faltou gente, a faixa fica vermelha, e toda quinta às 9h a gestão é avisada se a semana seguinte tiver buraco.</li>
+    <li>Troca de turno: a pessoa pede, um colega da mesma função aceita e a gestão aprova. Folga vai direto para a gestão. Ninguém fica com dois turnos, ou turno e aula, no mesmo horário.</li>
+    <li>Professor que não pode dar a aula: a gestão convida quem dá a modalidade e entra o primeiro que aceitar. Os alunos são avisados, e quem deu a aula recebe pelos valores dele.</li>
+    <li>A gestão (dono, administrador e gerente) monta a escala e aprova; a recepção só vê. Papel, funções e vínculo, só o dono e o administrador mudam. Vale em qualquer plano ativo, na arena e na assessoria.</li>
+  </ul>
+  <div class="plataforma"></div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="passos">
+<div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">1</div>
+        <div class="passo-txt"><b>Papel e funções na lista</b><span>Em Equipe interna, cada pessoa mostra o papel e, embaixo, as funções. O papel Equipe aparece no convite, ao lado dos outros.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body corpo12">
+          <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Equipe interna</span><i data-lucide="user-plus"></i></div>
+          <div class="grupo">
+            <div class="prof"><span class="avatar">AS</span><div class="txt"><p class="b1m">Ana Souza</p><div class="funcs"><span class="tag neutro sem-ponto">Gerente</span></div></div><i data-lucide="chevron-right"></i></div>
+            <div class="prof"><span class="avatar">CM</span><div class="txt"><p class="b1m">Carla Mendes</p><div class="funcs"><span class="tag neutro sem-ponto">Recepção</span><span class="cap muted">Recepção · Bar</span></div></div><i data-lucide="chevron-right"></i></div>
+            <div class="prof"><span class="avatar">LB</span><div class="txt"><p class="b1m">Lucas Brito</p><div class="funcs"><span class="tag neutro sem-ponto">Recepção</span><span class="cap muted">Recepção</span></div></div><i data-lucide="chevron-right"></i></div>
+            <div class="prof"><span class="avatar">RC</span><div class="txt"><p class="b1m">Rafa Costa</p><div class="funcs"><span class="tag neutro sem-ponto">Professor</span><span class="cap muted">Futevôlei · Beach tennis</span></div></div><i data-lucide="chevron-right"></i></div>
+            <div class="prof"><span class="avatar">DA</span><div class="txt"><p class="b1m">Diego Alves</p><div class="funcs"><span class="tag neutro sem-ponto">Professor</span><span class="cap muted">Futevôlei · Vôlei de praia</span></div></div><i data-lucide="chevron-right"></i></div>
+            <div class="prof"><span class="avatar">JS</span><div class="txt"><p class="b1m">João Santos</p><div class="funcs"><span class="tag marca sem-ponto">Equipe</span><span class="cap muted">Manutenção · Limpeza</span></div></div><i data-lucide="chevron-right"></i></div>
+            <div class="prof"><span class="avatar">PM</span><div class="txt"><p class="b1m">Paula Melo</p><div class="funcs"><span class="tag marca sem-ponto">Equipe</span><span class="cap muted">Bar</span></div></div><i data-lucide="chevron-right"></i></div>
+          </div>
+          <button class="btn texto"><i data-lucide="shield-check"></i>O que cada papel vê</button>
+          <div style="height:12px"></div>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">2</div>
+        <div class="passo-txt"><b>Papel e funções da pessoa</b><span>Toque na pessoa para escolher o papel, as funções e o vínculo (CLT, PJ ou autônomo). Cada papel diz o que a pessoa vê. "Outra" cria uma função com nome livre, que fica para toda a arena.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body"><div class="sh"><i data-lucide="arrow-left"></i><span class="t">Equipe interna</span><i data-lucide="user-plus"></i></div></div>
+        <div class="sheet-veu"></div>
+        <div class="sheet" style="gap:12px">
+          <div class="sheet-cab"><div class="row" style="gap:10px"><span class="avatar">JS</span><p class="t3">João Santos</p></div><i data-lucide="x"></i></div>
+          <p class="rot-sec">Papel</p>
+          <div class="papel"><span class="radio"></span><div class="txt"><p class="b2m">Gerente</p><p class="cap muted">Tudo da arena, inclusive dinheiro e plano</p></div></div>
+          <div class="papel"><span class="radio"></span><div class="txt"><p class="b2m">Recepção</p><p class="cap muted">Agenda, reservas, aulas, check-in e fila. Não vê dinheiro</p></div></div>
+          <div class="papel on"><span class="radio on"></span><div class="txt"><p class="b2m">Equipe</p><p class="cap muted">Só a própria escala, na conta dele</p></div></div>
+          <p class="rot-sec" style="margin-top:4px">Funções na escala</p>
+          <div class="chips"><span class="chip">Recepção</span><span class="chip on">Manutenção</span><span class="chip on">Limpeza</span><span class="chip">Bar</span><span class="chip"><i data-lucide="plus"></i>Outra</span></div>
+          <p class="nota"><i data-lucide="info"></i>Ele entra na escala só das funções marcadas.</p>
+          <p class="rot-sec" style="margin-top:4px">Vínculo</p>
+          <div class="seg"><span>CLT</span><span class="on">PJ</span><span>Autônomo</span></div>
+          
+          <button class="btn">Salvar</button>
+          <button class="btn texto perigo" style="color:var(--danger)">Tirar da equipe</button>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">3</div>
+        <div class="passo-txt"><b>O que cada papel vê</b><span>Uma tabela só para consulta, aberta a toda a equipe, para ninguém ter dúvida de quem vê o quê.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body corpo12">
+          <div class="sh"><i data-lucide="arrow-left"></i><span class="t">O que cada papel vê</span><span style="width:24px"></span></div>
+          <div class="card" style="padding:8px 12px">
+            <table class="matriz">
+              <thead><tr><th></th><th>Gestão</th><th>Recep.</th><th>Prof.</th><th>Equipe</th></tr></thead>
+              <tbody>
+                <tr><td>Agenda e reservas</td><td><i data-lucide="check" class="s"></i></td><td><i data-lucide="check" class="s"></i></td><td><i data-lucide="minus" class="n"></i></td><td><i data-lucide="minus" class="n"></i></td></tr>
+                <tr><td>Aulas e check-in</td><td><i data-lucide="check" class="s"></i></td><td><i data-lucide="check" class="s"></i></td><td><i data-lucide="circle-dot" class="p"></i></td><td><i data-lucide="minus" class="n"></i></td></tr>
+                <tr><td>Fila da quadra</td><td><i data-lucide="check" class="s"></i></td><td><i data-lucide="check" class="s"></i></td><td><i data-lucide="check" class="s"></i></td><td><i data-lucide="minus" class="n"></i></td></tr>
+                <tr><td>Torneios</td><td><i data-lucide="check" class="s"></i></td><td><i data-lucide="circle-dot" class="p"></i></td><td><i data-lucide="minus" class="n"></i></td><td><i data-lucide="minus" class="n"></i></td></tr>
+                <tr><td>Escala da equipe</td><td><i data-lucide="check" class="s"></i></td><td><i data-lucide="eye" class="p"></i></td><td><i data-lucide="circle-dot" class="p"></i></td><td><i data-lucide="circle-dot" class="p"></i></td></tr>
+                <tr><td>Financeiro e pagamento</td><td><i data-lucide="check" class="s"></i></td><td><i data-lucide="minus" class="n"></i></td><td><i data-lucide="circle-dot" class="p"></i></td><td><i data-lucide="minus" class="n"></i></td></tr>
+                <tr><td>Plano e dados da arena</td><td><i data-lucide="check" class="s"></i></td><td><i data-lucide="minus" class="n"></i></td><td><i data-lucide="minus" class="n"></i></td><td><i data-lucide="minus" class="n"></i></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="leg row wrap" style="gap:12px"><span class="cap muted row" style="gap:4px"><i data-lucide="check" style="width:14px;height:14px;color:var(--success)"></i>tudo</span><span class="cap muted row" style="gap:4px"><i data-lucide="circle-dot" style="width:14px;height:14px;color:var(--warning)"></i>só o que é dele</span><span class="cap muted row" style="gap:4px"><i data-lucide="eye" style="width:14px;height:14px;color:var(--warning)"></i>só olha</span></div>
+          <p class="cap muted">Gestão é dono, administrador e gerente. Só dono e gerente trocam o plano da arena.</p>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">4</div>
+        <div class="passo-txt"><b>A escala do dia</b><span>Em cima, a semana, com um ponto vermelho no dia que tem buraco. Cada função tem uma faixa do horário de funcionamento: cada pedaço é uma pessoa, e o tracejado vermelho é o horário sem ninguém. A faixa dos professores sai das aulas do dia.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body corpo12">
+          <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Escala da equipe</span><i data-lucide="inbox"></i></div>
+          <div class="semana"><i data-lucide="chevron-left"></i><span class="m">7 a 13 de dezembro</span><i data-lucide="chevron-right"></i></div>
+          <div class="dias">
+            <div class="dia">seg<b>7</b></div><div class="dia">ter<b>8</b></div><div class="dia"><i class="bur"></i>qua<b>9</b></div><div class="dia">qui<b>10</b></div><div class="dia on"><i class="bur"></i>sex<b>11</b></div><div class="dia">sáb<b>12</b></div><div class="dia">dom<b>13</b></div>
+          </div>
+          <div class="alerta erro"><i data-lucide="triangle-alert"></i><div class="col" style="gap:2px"><p class="b2m">Recepção vazia das 18h às 20h</p><p class="cap muted">Sexta, 11. Pode ser na quarta também, das 7h às 8h.</p></div></div>
+          <div class="card" style="display:grid;gap:14px">
+            <div class="cob"><div class="cab"><span class="b2m">Recepção</span><span class="cap muted">mínimo 1</span></div>
+              <div class="trilho"><span class="seg-t f-rec" style="left:0;width:50%">Carla</span><span class="seg-t f-rec" style="left:50%;width:18.75%">Lucas</span><span class="bur-t" style="left:68.75%;width:12.5%">18–20h</span><span class="seg-t f-rec" style="left:81.25%;width:18.75%">Lucas</span></div></div>
+            <div class="cob"><div class="cab"><span class="b2m">Professores</span><span class="cap muted">pelas aulas</span></div>
+              <div class="trilho"><span class="seg-t f-prof" style="left:0;width:12.5%">Rafa</span><span class="seg-t f-prof" style="left:62.5%;width:6.25%">Diego</span><span class="seg-t f-prof" style="left:68.75%;width:12.5%">Juliana</span></div></div>
+            <div class="cob"><div class="cab"><span class="b2m">Manutenção</span><span class="cap muted">sem mínimo</span></div>
+              <div class="trilho"><span class="seg-t f-man" style="left:0;width:37.5%">João</span></div></div>
+            <div class="cob"><div class="cab"><span class="b2m">Bar</span><span class="cap muted">sem mínimo</span></div>
+              <div class="trilho"><span class="seg-t f-bar" style="left:62.5%;width:37.5%">Paula</span></div></div>
+            <div class="horas"><span>7h</span><span>11h</span><span>15h</span><span>19h</span><span>23h</span></div>
+          </div>
+          <p class="rot-sec" style="margin-top:4px">Turnos de sexta</p>
+          <div class="card" style="padding:4px 16px">
+            <div class="turno"><span class="hr">07–15h</span><i class="barra f-rec"></i><div class="txt"><p class="b2m">Carla Mendes</p><p class="cap muted">Recepção · toda semana</p></div></div>
+            <div class="turno"><span class="hr">07–13h</span><i class="barra f-man"></i><div class="txt"><p class="b2m">João Santos</p><p class="cap muted">Manutenção · seg a sex</p></div></div>
+            <div class="turno"><span class="hr">15–18h</span><i class="barra f-rec"></i><div class="txt"><p class="b2m">Lucas Brito</p><p class="cap muted">Recepção · só nesta sexta</p></div><span class="tag aviso sem-ponto">Troca</span></div>
+            <div class="turno"><span class="hr">17–23h</span><i class="barra f-bar"></i><div class="txt"><p class="b2m">Paula Melo</p><p class="cap muted">Bar · qui a sáb</p></div></div>
+            <div class="turno"><span class="hr">20–23h</span><i class="barra f-rec"></i><div class="txt"><p class="b2m">Lucas Brito</p><p class="cap muted">Recepção · toda semana</p></div></div>
+            <div class="turno"><span class="hr">18–20h</span><i class="barra" style="background:var(--danger)"></i><div class="txt"><p class="b2m" style="color:var(--danger)">Ninguém na recepção</p><p class="cap muted">Bruno de folga (aprovada)</p></div><button class="btn sm contorno-laranja" style="width:auto">Cobrir</button></div>
+          </div>
+          <div style="height:80px"></div>
+        </div>
+        <div class="rodape"><button class="btn"><i data-lucide="plus"></i>Novo turno</button></div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">5</div>
+        <div class="passo-txt"><b>Novo turno (ou Cobrir)</b><span>Escolha a pessoa, a função, o horário e se repete toda semana ou só nesta data. A lista mostra só quem tem a função; quem já está ocupado fica embaixo, desligado. "Cobrir", no buraco, abre a folha já preenchida.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body"><div class="sh"><i data-lucide="arrow-left"></i><span class="t">Escala da equipe</span><i data-lucide="inbox"></i></div></div>
+        <div class="sheet-veu"></div>
+        <div class="sheet" style="gap:12px">
+          <div class="sheet-cab"><p class="t3">Cobrir a recepção</p><i data-lucide="x"></i></div>
+          <div class="field"><span class="rot">Função</span><div class="chips"><span class="chip on">Recepção</span><span class="chip">Manutenção</span><span class="chip">Limpeza</span><span class="chip">Bar</span></div></div>
+          <div class="row" style="gap:8px"><div class="field grow"><span class="rot">Começa</span><div class="input">18:00</div></div><div class="field grow"><span class="rot">Termina</span><div class="input">20:00</div></div></div>
+          <div class="seg"><span class="on">Só sexta, 11/12</span><span>Toda semana</span></div>
+          <p class="rot-sec">Quem</p>
+          <div class="sub-cand on"><span class="avatar sm">CM</span><div class="txt"><p class="b1m">Carla Mendes</p><p class="cap muted">Livre · já faz 07–15h nesse dia</p></div><span class="radio on"></span></div>
+          <div class="sub-cand"><span class="avatar sm">AS</span><div class="txt"><p class="b1m">Ana Souza</p><p class="cap muted">Livre</p></div><span class="radio"></span></div>
+          <div class="sub-cand off"><span class="avatar sm">LB</span><div class="txt"><p class="b1m">Lucas Brito</p><p class="cap muted">Ocupado: 15–18h e 20–23h</p></div></div>
+          <p class="nota"><i data-lucide="bell"></i>A Carla recebe o aviso do turno novo.</p>
+          <button class="btn">Salvar turno</button>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">6</div>
+        <div class="passo-txt"><b>Pedidos para aprovar</b><span>A caixa no topo da escala junta trocas e folgas. A troca só chega aqui depois que o colega aceitou. Aprovou, a escala muda só naquela data, e os dois são avisados.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="screen-body corpo12">
+          <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Pedidos</span><span style="width:24px"></span></div>
+          <div class="grupo">
+            <div class="prof" style="align-items:flex-start"><span class="avatar">CM</span><div class="txt"><p class="b1m">Troca: Carla ↔ Lucas</p><p class="cap muted">Sáb, 12/12 · Recepção 07–15h</p><p class="cap muted">Lucas aceitou · "consulta médica"</p><div class="acoes" style="margin-top:6px"><button class="btn sm" style="width:auto">Aprovar</button><button class="btn sm contorno" style="width:auto">Recusar</button></div></div></div>
+            <div class="prof" style="align-items:flex-start"><span class="avatar">PM</span><div class="txt"><p class="b1m">Folga: Paula Melo</p><p class="cap muted">Qui, 10/12 · Bar 17–23h</p><p class="cap" style="color:var(--warning)">Bar sem mínimo, fica sem ninguém</p><div class="acoes" style="margin-top:6px"><button class="btn sm" style="width:auto">Aprovar</button><button class="btn sm contorno" style="width:auto">Recusar</button></div></div></div>
+          </div>
+          <p class="cap muted">Pedido sem resposta até o início do turno expira e o turno fica como estava.</p>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">7</div>
+        <div class="passo-txt"><b>Professor não vai dar a aula</b><span>O professor avisa em "Não vou poder dar", ou a gestão marca. O app sugere quem dá aula da modalidade na arena, com quem já deu a turma em cima. Quem está ocupado aparece embaixo, desligado. Convide mais de um: entra o primeiro que aceitar.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body"><div class="sh"><i data-lucide="arrow-left"></i><span class="t">Futevôlei iniciante</span><i data-lucide="ellipsis"></i></div></div>
+        <div class="sheet-veu"></div>
+        <div class="sheet" style="gap:12px">
+          <div class="sheet-cab"><p class="t3">Substituto para o Diego</p><i data-lucide="x"></i></div>
+          <div class="info-box"><i data-lucide="calendar-clock"></i><div class="col" style="gap:2px"><p class="b2m">Sexta, 11/12 · 17h às 18h</p><p class="cap muted">Futevôlei iniciante · Quadra 2 · 8 alunos inscritos</p></div></div>
+          <p class="rot-sec">Dão futevôlei e estão livres</p>
+          <div class="sub-cand on"><span class="avatar sm">RC</span><div class="txt"><p class="b1m">Rafa Costa</p><p class="cap muted">Já deu esta turma 3 vezes</p></div><span class="check on"><i data-lucide="check"></i></span></div>
+          <div class="sub-cand"><span class="avatar sm">ML</span><div class="txt"><p class="b1m">Marina Lopes</p><p class="cap muted">Dá futevôlei avançado</p></div><span class="check"></span></div>
+          <p class="rot-sec">Ocupados no horário</p>
+          <div class="sub-cand off"><span class="avatar sm">JP</span><div class="txt"><p class="b1m">Juliana Prado</p><p class="cap muted">Aula de beach tennis 17h</p></div></div>
+          <button class="btn">Convidar Rafa</button>
+          <button class="btn texto" style="color:var(--danger)">Cancelar a aula</button>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">8</div>
+        <div class="passo-txt"><b>O substituto aceita</b><span>Ele aceita pelo aviso, e a aula passa a ser dele só naquela data. A turma continua com o professor de sempre, e cada aluno inscrito recebe o aviso da troca.</span></div>
+      </div>
+      <div class="phone"><div class="screen">
+        <div class="toast2"><img src="../img/logo-simbolo-laranja.png" alt=""><div class="txt"><p class="b2m">Professor trocado na sua aula</p><p class="cap muted">Futevôlei iniciante hoje às 17h vai ser com Rafa Costa, no lugar do Diego Alves.</p></div></div>
+        <div class="screen-body corpo12" style="padding-top:120px">
+          <div class="card" style="display:grid;gap:8px">
+            <div class="row sb"><p class="b1m">Futevôlei iniciante</p><span class="tag info sem-ponto">Substituição</span></div>
+            <p class="cap muted">Sexta, 11/12 · 17h às 18h · Quadra 2</p>
+            <div class="row" style="gap:10px"><span class="avatar sm">RC</span><div class="col" style="gap:0"><p class="b2m">Rafa Costa</p><p class="cap muted">no lugar de Diego Alves</p></div></div>
+          </div>
+          <p class="cap muted">É assim que o aluno vê a aula em Minhas aulas. A tela da aula da arena mostra o mesmo selo.</p>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">9</div>
+        <div class="passo-txt"><span class="ramo">Equipe</span><b>Minha escala</b><span>Quem tem turno vê a própria escala em Configurações, em "Minha escala", e na Início no dia do turno. Cada turno tem "Pedir troca" e "Pedir folga".</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body corpo12">
+          <div class="sh"><i data-lucide="arrow-left"></i><span class="t">Minha escala</span><span style="width:24px"></span></div>
+          <div class="proximo"><span class="cap">Próximo turno · Arena Maré Alta</span><span class="v">Sex, 11/12 · 07h às 15h</span><span class="cap">Recepção · com João na manutenção</span></div>
+          <div class="semana"><i data-lucide="chevron-left"></i><span class="m">7 a 13 de dezembro</span><i data-lucide="chevron-right"></i></div>
+          <div class="card" style="padding:4px 16px">
+            <div class="turno"><span class="hr">seg 7</span><i class="barra f-rec"></i><div class="txt"><p class="b2m">07–15h · Recepção</p></div></div>
+            <div class="turno"><span class="hr">ter 8</span><i class="barra f-rec"></i><div class="txt"><p class="b2m">07–15h · Recepção</p></div></div>
+            <div class="turno"><span class="hr">qua 9</span><i class="barra" style="background:var(--border)"></i><div class="txt"><p class="b2m muted">Folga</p></div></div>
+            <div class="turno"><span class="hr">sex 11</span><i class="barra f-rec"></i><div class="txt"><p class="b2m">07–15h · Recepção</p></div><i data-lucide="ellipsis" style="width:20px;height:20px;color:var(--text-muted)"></i></div>
+            <div class="turno"><span class="hr">sáb 12</span><i class="barra f-rec"></i><div class="txt"><p class="b2m">07–15h · Recepção</p><p class="cap" style="color:var(--warning)">Troca com Lucas esperando a gestão</p></div></div>
+            <div class="turno"><span class="hr">sáb 12</span><i class="barra f-bar"></i><div class="txt"><p class="b2m">18–23h · Bar</p></div></div>
+          </div>
+          <p class="cap muted">Toque num turno para pedir troca ou folga.</p>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab">
+        <div class="passo-num">10</div>
+        <div class="passo-txt"><span class="ramo">Equipe</span><b>Pedir troca</b><span>Aparecem só os colegas da mesma função que estão livres no horário. O motivo é opcional. O colega aceita, a gestão aprova e a escala muda.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body"><div class="sh"><i data-lucide="arrow-left"></i><span class="t">Minha escala</span><span style="width:24px"></span></div></div>
+        <div class="sheet-veu"></div>
+        <div class="sheet" style="gap:12px">
+          <div class="sheet-cab"><p class="t3">Trocar sábado, 12/12</p><i data-lucide="x"></i></div>
+          <p class="b2 muted">Recepção, das 07h às 15h</p>
+          <p class="rot-sec">Com quem</p>
+          <div class="sub-cand on"><span class="avatar sm">LB</span><div class="txt"><p class="b1m">Lucas Brito</p><p class="cap muted">Livre no horário</p></div><span class="radio on"></span></div>
+          <div class="sub-cand off"><span class="avatar sm">BR</span><div class="txt"><p class="b1m">Bruno Reis</p><p class="cap muted">Já está na recepção nesse dia</p></div></div>
+          <div class="field"><span class="rot">Motivo (opcional)</span><div class="input area">Consulta médica</div></div>
+          <div class="passos-troca">
+            <div class="pt"><span class="bol ok"><i data-lucide="check"></i></span><div class="col" style="gap:0"><p class="b2m">Você pede</p></div></div>
+            <div class="pt"><span class="bol vez">2</span><div class="col" style="gap:0"><p class="b2m">Lucas aceita</p><p class="cap muted">Ele recebe o aviso agora</p></div></div>
+            <div class="pt"><span class="bol">3</span><div class="col" style="gap:0"><p class="b2m">A gestão aprova</p></div></div>
+          </div>
+          <button class="btn">Pedir troca</button>
+        </div>
+      </div></div>
+    </div>
+</div></section>
+
+<section class="trilho-fluxo web" data-plataforma="navegador">
+  <div class="passos">
+<div class="passo web">
+      <div class="passo-cab"><div class="passo-num">1</div><div class="passo-txt"><b>Escala da semana no painel</b><span>No menu Pessoas, em "Escala da equipe". Uma linha por pessoa, agrupada por função, e uma coluna por dia. A primeira linha de cada função mostra a cobertura: verde quando está coberta, vermelho no buraco. Ao lado ficam os pedidos para aprovar. Clique num dia vazio para abrir o "Novo turno".</span></div></div>
+      <div class="browser-wrap"><div class="browser">
+        <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>desafiae.com/arena-staff-schedule</div></div>
+        <div class="browser-body">
+          <div class="shell" data-area="pessoas" data-item="Escala da equipe">
+            <div class="shell-conteudo">
+              <div class="wph"><div class="textos"><p class="t1">Escala da equipe</p><p class="b2 muted">Arena Maré Alta · 7 a 13 de dezembro</p></div><div class="ac"><div class="chips"><span class="chip">Semana passada</span><span class="chip on">7 a 13/12</span><span class="chip">14 a 20/12</span></div><button class="btn inline"><i data-lucide="plus"></i>Novo turno</button></div></div>
+              <div class="w-cols">
+                <div class="card sem-pad" style="overflow:hidden">
+                  <table class="grade">
+                    <thead><tr><th></th><th>Seg 7</th><th>Ter 8</th><th>Qua 9</th><th>Qui 10</th><th class="hoje">Sex 11</th><th>Sáb 12</th><th>Dom 13</th></tr></thead>
+                    <tbody>
+                      <tr class="fn"><td colspan="8">Recepção · mínimo 1, 7h às 23h</td></tr>
+                      <tr class="cobre"><td class="cap muted">Cobertura</td><td><span class="pill ok">coberta</span></td><td><span class="pill ok">coberta</span></td><td><span class="pill bur">07–08h vazio</span></td><td><span class="pill ok">coberta</span></td><td><span class="pill bur">18–20h vazio</span></td><td><span class="pill ok">coberta</span></td><td><span class="pill ok">coberta</span></td></tr>
+                      <tr><td><div class="pn"><span class="avatar sm">CM</span><span class="b2m">Carla Mendes</span></div></td><td><span class="pill rec">07–15h</span></td><td><span class="pill rec">07–15h</span></td><td><span class="pill folga">folga</span></td><td><span class="pill rec">07–15h</span></td><td><span class="pill rec">07–15h</span></td><td><span class="pill troca">07–15h · troca</span></td><td></td></tr>
+                      <tr><td><div class="pn"><span class="avatar sm">LB</span><span class="b2m">Lucas Brito</span></div></td><td><span class="pill rec">15–23h</span></td><td><span class="pill rec">15–23h</span></td><td><span class="pill rec">15–23h</span></td><td><span class="pill rec">15–23h</span></td><td><span class="pill rec">15–18h</span><span class="pill rec">20–23h</span></td><td><span class="pill rec">15–23h</span></td><td><span class="pill rec">07–15h</span></td></tr>
+                      <tr><td><div class="pn"><span class="avatar sm">BR</span><span class="b2m">Bruno Reis</span></div></td><td></td><td></td><td><span class="pill rec">08–15h</span></td><td></td><td><span class="pill folga">folga</span></td><td><span class="pill rec">07–15h</span></td><td><span class="pill rec">15–23h</span></td></tr>
+                      <tr class="fn"><td colspan="8">Professores · pelas aulas</td></tr>
+                      <tr><td><div class="pn"><span class="avatar sm">RC</span><span class="b2m">Rafa Costa</span></div></td><td><span class="pill prof">3 aulas</span></td><td><span class="pill prof">2 aulas</span></td><td><span class="pill prof">3 aulas</span></td><td><span class="pill prof">2 aulas</span></td><td><span class="pill prof">3 aulas</span></td><td><span class="pill prof">4 aulas</span></td><td></td></tr>
+                      <tr><td><div class="pn"><span class="avatar sm">DA</span><span class="b2m">Diego Alves</span></div></td><td><span class="pill prof">2 aulas</span></td><td></td><td><span class="pill prof">2 aulas</span></td><td></td><td><span class="pill troca">17h · substituto?</span></td><td><span class="pill prof">2 aulas</span></td><td></td></tr>
+                      <tr class="fn"><td colspan="8">Manutenção e limpeza</td></tr>
+                      <tr><td><div class="pn"><span class="avatar sm">JS</span><span class="b2m">João Santos</span></div></td><td><span class="pill man">07–13h</span></td><td><span class="pill man">07–13h</span></td><td><span class="pill man">07–13h</span></td><td><span class="pill man">07–13h</span></td><td><span class="pill man">07–13h</span></td><td></td><td></td></tr>
+                      <tr class="fn"><td colspan="8">Bar</td></tr>
+                      <tr><td><div class="pn"><span class="avatar sm">PM</span><span class="b2m">Paula Melo</span></div></td><td></td><td></td><td></td><td><span class="pill bar">17–23h</span></td><td><span class="pill bar">17–23h</span></td><td><span class="pill bar">17–23h</span></td><td></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="col g16">
+                  <div class="card" style="display:grid;gap:10px">
+                    <p class="t3">Pedidos</p>
+                    <div class="col g4"><p class="b2m">Troca: Carla ↔ Lucas</p><p class="cap muted">Sáb 12/12 · Recepção 07–15h · Lucas aceitou</p><div class="row" style="gap:8px;margin-top:4px"><button class="btn sm inline">Aprovar</button><button class="btn sm inline contorno">Recusar</button></div></div>
+                    <div class="divider"></div>
+                    <div class="col g4"><p class="b2m">Folga: Paula Melo</p><p class="cap muted">Qui 10/12 · Bar 17–23h</p><div class="row" style="gap:8px;margin-top:4px"><button class="btn sm inline">Aprovar</button><button class="btn sm inline contorno">Recusar</button></div></div>
+                  </div>
+                  <div class="card" style="display:grid;gap:8px">
+                    <p class="t3">Sem substituto</p>
+                    <p class="b2">Diego não dá a aula de sexta, 17h (Futevôlei iniciante). Rafa foi convidado e ainda não respondeu.</p>
+                    <button class="btn sm contorno">Ver a aula</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo web">
+      <div class="passo-cab"><div class="passo-num">2</div><div class="passo-txt"><b>Papel, funções e cobertura</b><span>Em Equipe interna, a tabela mostra as funções de cada pessoa. Ao lado ficam o que cada papel vê e a cobertura mínima por função.</span></div></div>
+      <div class="browser-wrap"><div class="browser">
+        <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>desafiae.com/arena-members</div></div>
+        <div class="browser-body">
+          <div class="shell" data-area="pessoas" data-item="Equipe interna">
+            <div class="shell-conteudo">
+              <div class="wph"><div class="textos"><p class="t1">Equipe interna</p><p class="b2 muted">7 pessoas na equipe da Arena Maré Alta</p></div><div class="ac"><button class="btn inline"><i data-lucide="user-plus"></i>Convidar</button></div></div>
+              <div class="w-cols">
+                <div class="card sem-pad">
+                  <table class="tabela">
+                    <thead><tr><th>Pessoa</th><th>Papel</th><th>Funções</th><th>Vínculo</th><th>Na equipe desde</th><th></th></tr></thead>
+                    <tbody>
+                      <tr><td><div class="pn"><span class="avatar md">AS</span><span class="b2m">Ana Souza</span></div></td><td>Gerente</td><td class="muted">—</td><td>CLT</td><td>03/2025</td><td><i data-lucide="ellipsis"></i></td></tr>
+                      <tr><td><div class="pn"><span class="avatar md">CM</span><span class="b2m">Carla Mendes</span></div></td><td>Recepção</td><td>Recepção, Bar</td><td>CLT</td><td>05/2025</td><td><i data-lucide="ellipsis"></i></td></tr>
+                      <tr><td><div class="pn"><span class="avatar md">LB</span><span class="b2m">Lucas Brito</span></div></td><td>Recepção</td><td>Recepção</td><td>CLT</td><td>08/2025</td><td><i data-lucide="ellipsis"></i></td></tr>
+                      <tr><td><div class="pn"><span class="avatar md">RC</span><span class="b2m">Rafa Costa</span></div></td><td>Professor</td><td>Professor</td><td>PJ</td><td>02/2025</td><td><i data-lucide="ellipsis"></i></td></tr>
+                      <tr><td><div class="pn"><span class="avatar md">DA</span><span class="b2m">Diego Alves</span></div></td><td>Professor</td><td>Professor</td><td>PJ</td><td>08/2026</td><td><i data-lucide="ellipsis"></i></td></tr>
+                      <tr><td><div class="pn"><span class="avatar md">JS</span><span class="b2m">João Santos</span></div></td><td><span class="tag marca sem-ponto">Equipe</span></td><td>Manutenção, Limpeza</td><td>PJ</td><td>11/2026</td><td><i data-lucide="ellipsis"></i></td></tr>
+                      <tr><td><div class="pn"><span class="avatar md">PM</span><span class="b2m">Paula Melo</span></div></td><td><span class="tag marca sem-ponto">Equipe</span></td><td>Bar</td><td>Autônomo</td><td>11/2026</td><td><i data-lucide="ellipsis"></i></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="col g16">
+                  <div class="card" style="display:grid;gap:10px">
+                    <p class="t3">Cobertura mínima</p>
+                    <div class="row sb"><div class="col g4"><p class="b2m">Recepção</p><p class="cap muted">1 pessoa · todo o funcionamento</p></div><span class="toggle on"></span></div>
+                    <div class="divider"></div>
+                    <div class="row sb"><div class="col g4"><p class="b2m">Bar</p><p class="cap muted">1 pessoa · 17h às 23h</p></div><span class="toggle on"></span></div>
+                    <div class="divider"></div>
+                    <div class="row sb"><div class="col g4"><p class="b2m">Manutenção</p><p class="cap muted">sem mínimo</p></div><span class="toggle"></span></div>
+                  </div>
+                  <button class="btn contorno"><i data-lucide="shield-check"></i>O que cada papel vê</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+</div></section>
+
+<section class="duvidas">
+  <h2>Dúvidas comuns</h2>
+  <div class="lista">
+    <details><summary>Quem só faz limpeza precisa ver o painel da arena?</summary><p>Não. Dê a essa pessoa o papel Equipe: ela vê só a própria escala, em "Minha escala", na conta de atleta dela.</p></details>
+    <details><summary>A folga aprovada deixa um buraco. O app avisa?</summary><p>Avisa antes de você aprovar, e o horário fica vermelho na escala até alguém cobrir.</p></details>
+    <details><summary>Ninguém respondeu ao pedido de troca. Quem trabalha?</summary><p>Quem pediu. O pedido vence no começo do turno, e o turno continua com a mesma pessoa.</p></details>
+    <details><summary>Nenhum professor aceitou substituir. E agora?</summary><p>A 2h da aula, sem ninguém, a gestão é avisada. Dá para cancelar a aula pelo caminho de sempre, que avisa os alunos e devolve a avulsa.</p></details>
+    <details><summary>A escala calcula o pagamento?</summary><p>Não. Salário, diária e vale-transporte ficam na Folha; o pagamento por aula dos professores, em Equipe interna, na aba Pagamento.</p></details>
+  </div>
+</section>
+
+<script src="../kit.js"></script>
+</body>
+</html>

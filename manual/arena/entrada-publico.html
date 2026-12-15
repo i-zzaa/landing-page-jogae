@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entrada do público · Manual do Desafiaê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.28.0/dist/umd/lucide.min.js"></script>
+<style>
+/* peças da inscrição web (jogador/inscricao-web.html) */
+
+  /* Inscrição de torneio pelo navegador (0360): página web do app, sem o app instalado. */
+  .btn { font-weight: 500; }
+  .btn.sec { background: var(--surface); color: var(--primary); border: 1px solid var(--primary); }
+  .centro { text-align: center; }
+  /* navegador do celular */
+  .browser-wrap.cel { zoom: 1; }
+  .browser.cel { width: 390px; height: 844px; }
+  .browser.cel.longo { height: auto; min-height: 844px; }
+  .browser.cel .browser-bar .url { margin: 0; max-width: none; }
+  /* página web de inscrição */
+  .pg { flex: 1; display: flex; flex-direction: column; background: var(--background); position: relative; overflow: hidden; }
+  .pg-topo { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; background: var(--surface); border-bottom: 1px solid var(--border); flex: none; }
+  .pg-topo img { height: 26px; width: auto; }
+  .pg-topo .abrir { display: inline-flex; align-items: center; gap: 4px; font: 500 14px/20px var(--font); color: var(--primary); }
+  .pg-topo .abrir svg { width: 16px; height: 16px; }
+  .pg-corpo { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px 20px 24px; }
+  .pg-corpo.com-rodape { padding-bottom: 110px; }
+  .pg-corpo.com-rodape2 { padding-bottom: 170px; }
+  .rodape { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 24px; background: var(--background); display: flex; flex-direction: column; gap: 8px; z-index: 3; }
+  .voltar { display: flex; align-items: center; gap: 4px; color: var(--text-muted); font: 500 14px/20px var(--font); }
+  .voltar svg { width: 18px; height: 18px; }
+  .etapas { display: flex; align-items: center; gap: 8px; }
+  .etapas .trilha { flex: 1; display: flex; gap: 4px; }
+  .etapas .trilha i { flex: 1; height: 4px; border-radius: 2px; background: var(--border); }
+  .etapas .trilha i.on { background: var(--primary); }
+  .resumo { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: var(--primary-wash); border: 1px solid var(--primary-tint); }
+  .resumo .ib { width: 36px; height: 36px; border-radius: 8px; background: var(--surface); color: var(--primary); display: flex; align-items: center; justify-content: center; flex: none; }
+  .resumo .ib svg { width: 18px; height: 18px; }
+  /* do protótipo de torneio do jogador */
+  .hero { padding: 16px; border-radius: 14px; display: flex; flex-direction: column; gap: 4px; min-height: 160px; justify-content: flex-end; background: linear-gradient(0deg, var(--overlay-strong), var(--overlay-strong)), linear-gradient(160deg, var(--accent) 0%, var(--primary) 60%, var(--primary-dark) 100%); color: var(--text-inverse); }
+  .pill-esporte { align-self: flex-start; margin-top: 4px; padding: 4px 12px; border-radius: 999px; background: var(--surface); color: var(--primary); font: 500 12px/16px var(--font); }
+  .tag-s { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 999px; border: 1px solid; font: 500 12px/16px var(--font); align-self: flex-start; white-space: nowrap; }
+  .tag-s.verde { color: var(--success); background: var(--success-soft); border-color: #d9e8db; }
+  .tag-s.azul { color: var(--info); background: var(--info-soft); border-color: #dbe6f5; }
+  .tag-s.amarelo { color: var(--warning); background: var(--warning-soft); border-color: #fbe6cf; }
+  .sec-t { font: 600 18px/26px var(--font); margin: 8px 0 0; }
+  .cat-card .row { gap: 8px; }
+  .cat-card.trava { background: var(--surface-alt); box-shadow: none; }
+  .preco { display: flex; flex-direction: column; align-items: flex-end; }
+  .chev { width: 16px; height: 16px; color: var(--text-muted); flex: none; }
+  .folha { position: absolute; left: 0; right: 0; bottom: 0; background: var(--background); border-radius: 20px 20px 0 0; padding: 20px 20px 32px; z-index: 8; display: flex; flex-direction: column; gap: 12px; }
+  .folha-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .folha-cab svg { width: 24px; height: 24px; }
+  .opcao { display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
+  .opcao.trava { background: var(--surface-alt); }
+  .segc { display: flex; background: var(--surface-alt); border-radius: 8px; padding: 4px; gap: 4px; }
+  .segc > span { flex: 1; text-align: center; padding: 8px 0; border-radius: 6px; font: 500 14px/20px var(--font); color: var(--text-muted); }
+  .segc > span.on { background: var(--primary); color: var(--text-inverse); }
+  .qr-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-card); padding: 16px; align-self: center; }
+  .qr-card .qr { width: 200px; height: 200px; border-width: 0; outline: 0; }
+  .codigo { font: 400 11px/16px var(--mono); word-break: break-all; }
+  .lote { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--warning-soft); border: 1px solid #fbe6cf; }
+  .lote svg { width: 16px; height: 16px; color: var(--warning); flex: none; }
+  .campo { display: flex; flex-direction: column; gap: 6px; }
+  .input .val { color: var(--text); flex: 1; }
+  .input .ph { flex: 1; }
+  .input.erro { border-color: var(--danger); }
+  .hex { width: 22px; height: 24px; object-fit: contain; flex: none; }
+  .aviso-erro { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 12px; background: var(--danger-soft); border: 1px solid #f5cfcc; }
+  .aviso-erro svg { width: 18px; height: 18px; color: var(--danger); flex: none; margin-top: 1px; }
+  /* uniforme */
+  .modelos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .modelo { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+  .modelo.on { border: 2px solid var(--primary); }
+  .modelo .foto-m { height: 96px; display: flex; align-items: center; justify-content: center; }
+  .modelo .foto-m svg { width: 44px; height: 44px; }
+  .modelo .txt { padding: 8px 10px; }
+  .tamanhos { display: flex; gap: 6px; }
+  .tamanhos span { flex: 1; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; justify-content: center; font: 500 14px/20px var(--font); }
+  .tamanhos span.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+  /* ingresso (tournament-ticket) */
+  .ingresso { background: var(--primary-wash); border: 1px solid var(--primary-tint); border-radius: 20px; padding: 12px; box-shadow: var(--shadow-card); position: relative; overflow: hidden; }
+  .ingresso .marca { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ingresso .logo { width: 88px; height: 27px; object-fit: contain; }
+  .badge-lj { border: 1px solid var(--primary); border-radius: 999px; padding: 3px 8px; color: var(--primary); font: 500 11px/16px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .campos { display: flex; gap: 8px; margin-top: 4px; }
+  .campos .cp { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .campos .cp .cap { text-transform: uppercase; color: var(--text-muted); }
+  .perfura { display: flex; align-items: center; margin: 8px -13px 0; }
+  .perfura .meia { width: 16px; height: 32px; flex: none; background: var(--background); border: 1.5px solid var(--primary-tint); border-left: 0; border-radius: 0 16px 16px 0; }
+  .perfura .meia.dir { border: 1.5px solid var(--primary-tint); border-right: 0; border-radius: 16px 0 0 16px; }
+  .perfura .tracos { flex: 1; border-top: 2px dashed var(--primary-tint); }
+  .pago { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 12px; border: 1px solid var(--primary-tint); background: var(--surface); margin-top: 8px; }
+  .pago .bola { width: 24px; height: 24px; border-radius: 12px; background: var(--primary); color: var(--text-inverse); display: flex; align-items: center; justify-content: center; flex: none; }
+  .pago .bola svg { width: 16px; height: 16px; }
+  .qr-sec { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+  .qr-box { background: var(--surface); padding: 6px; border-radius: 12px; }
+  .qr-box .qr { width: 72px; height: 72px; border: 0; outline: 0; }
+  /* convite do parceiro */
+  .convite { display: flex; flex-direction: column; gap: 8px; }
+  .compart { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .app-cta { display: flex; gap: 12px; align-items: center; overflow: hidden; }
+  .app-cta img { width: 84px; height: 84px; object-fit: contain; margin: -8px -8px -16px 0; flex: none; }
+  /* e-mail */
+  .mail-cab { padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--surface); display: flex; flex-direction: column; gap: 4px; }
+  .mail-de { display: flex; align-items: center; gap: 10px; }
+  .mail-corpo { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: var(--surface-alt); }
+  .mail-card { background: var(--surface); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .mail-card .qr { width: 132px; height: 132px; border-width: 6px; }
+  .mail-lista { display: flex; flex-direction: column; gap: 6px; }
+  .mail-lista div { display: flex; gap: 8px; align-items: center; }
+  .mail-lista svg { width: 16px; height: 16px; color: var(--primary); flex: none; }
+  /* computador */
+  .web-pg { flex: 1; display: flex; flex-direction: column; background: var(--background); }
+  .web-pg .pg-topo { padding: 16px 40px; }
+  .web-col { width: 100%; max-width: 1080px; margin: 0 auto; padding: 32px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: start; }
+  .web-col .hero { min-height: 240px; padding: 24px; }
+  .web-lado { display: flex; flex-direction: column; gap: 12px; }
+  /* 0380: e-mail com Apple/Google antes, conta que já existe entra do jeito dela */
+  .soc { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font: 500 16px/24px var(--font); }
+  .ou { display: flex; align-items: center; gap: 12px; color: var(--text-muted); font: 400 14px/20px var(--font); }
+  .ou::before, .ou::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .conta { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: var(--surface-alt); }
+  .conta .ini { width: 32px; height: 32px; border-radius: 16px; background: var(--primary-tint); color: var(--primary-dark); display: flex; align-items: center; justify-content: center; font: 500 14px/20px var(--font); flex: none; }
+  .conta .em { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* ChoiceCards da forma de pagamento (0376) */
+  .opc-pag { display: flex; gap: 8px; }
+  .opc-pag > div { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
+  .opc-pag > div.on { border-color: var(--primary); background: var(--primary-wash); }
+  .opc-pag .topo-o { display: flex; align-items: center; gap: 6px; }
+  .opc-pag .topo-o svg { width: 16px; height: 16px; color: var(--primary); }
+  .radio { width: 20px; height: 20px; border-radius: 10px; border: 2px solid var(--text-muted); flex: none; box-sizing: border-box; }
+  .radio.on { border-color: var(--primary); background: radial-gradient(circle, var(--primary) 0 4px, transparent 5px); }
+  /* TeamPayChoice: quem você paga */
+  .paga { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .paga.on { border-color: var(--primary); background: var(--primary-wash); }
+  .paga .caixa { width: 22px; height: 22px; flex: none; border-radius: 8px; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-inverse); box-sizing: border-box; }
+  .paga.on .caixa { background: var(--primary); border-color: var(--primary); }
+  .paga .caixa svg { width: 16px; height: 16px; }
+  .paga .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .paga-tot { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .paga-tot .l { display: flex; justify-content: space-between; gap: 8px; }
+  .paga-tot .l.total { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 4px; }
+  .intro.proposta { padding-top: 8px; border-top: 1px solid #dcdad6; margin-top: 8px; }
+  .intro.proposta h2 { margin: 0; font: 600 24px/32px var(--font); text-wrap: balance; }
+  .intro.proposta .ramo { margin-bottom: -4px; }
+  .pessoa-w { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+  .veu { position: absolute; inset: 0; background: var(--overlay-strong); z-index: 7; }
+  /* nível como no app: linhas do onboarding (SelectableRow) e chips do parceiro sem conta */
+  .nivel-l { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .nivel-l.on { border-color: var(--primary); background: var(--primary-wash); }
+  .hex-g { width: 37px; height: 40px; object-fit: contain; flex: none; }
+  .chip-n { display: inline-flex; align-items: center; justify-content: center; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
+  .chip-n.on { border-color: var(--primary); background: var(--primary-wash); }
+  .chip-n img { width: 20px; height: 22px; object-fit: contain; }
+  .chip-u { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font: 500 14px/20px var(--font); }
+  .chip-u.on { border-color: var(--primary); background: var(--primary-wash); color: var(--primary-dark); }
+  .chip-u svg { width: 16px; height: 16px; }
+
+/* peças da fidelidade (arena/fidelidade.html) */
+
+  .sh { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; flex: none; }
+  .sh .t { font: 600 18px/26px var(--font); text-align: center; flex: 1; } .sh svg { width: 24px; height: 24px; }
+  .corpo12 { gap: 12px; }
+  .rot-sec { font: 500 12px/16px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); margin: 4px 0 0; }
+  .lg, .grupo { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-card); overflow: hidden; flex: none; }
+  .lr { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 12px 16px; font: 400 16px/24px var(--font); border-bottom: 1px solid var(--border); }
+  .lr:last-child { border-bottom: 0; } .lr > svg { width: 20px; height: 20px; color: var(--text-muted); flex: none; } .lr .rot { flex: 1; } .lr .val { font: 500 14px/20px var(--font); color: var(--primary); }
+  .lr.novo { background: var(--primary-wash); } .lr.novo > svg:first-child { color: var(--primary); }
+  .prof { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); } .prof:last-child { border-bottom: 0; }
+  .prof .txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .sheet-cab { display: flex; align-items: center; justify-content: space-between; } .sheet-cab svg { width: 24px; height: 24px; }
+  .tiles { display: flex; gap: 8px; flex: none; } .tile { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-card); padding: 12px; display: flex; flex-direction: column; gap: 4px; } .tile .v { font: 600 20px/28px var(--font); } .tile .v.hl { color: var(--primary); }
+  .icb { width: 40px; height: 40px; border-radius: 12px; background: var(--primary-wash); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; flex: none; } .icb svg { width: 20px; height: 20px; } .icb.g { width: 64px; height: 64px; border-radius: 20px; } .icb.g svg { width: 28px; height: 28px; }
+  .cf { display: grid; gap: 12px; flex: none; } .cf-num { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; font: 400 12px/16px var(--font); color: var(--text-muted); white-space: nowrap; } .cf-num b { color: var(--text); font-weight: 600; }
+  .stepper { display: flex; align-items: center; gap: 12px; } .stepper b { min-width: 44px; text-align: center; font: 600 18px/26px var(--font); }
+  .custo { display: flex; align-items: center; gap: 14px; background: var(--primary-wash); border: 1px solid var(--primary-tint); border-radius: 12px; padding: 12px 14px; } .custo .v { font: 600 22px/28px var(--font); color: var(--primary-dark); white-space: nowrap; }
+  .info-box { display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--info-soft); border: 1px solid #cfe0f1; } .info-box > svg { width: 20px; height: 20px; color: var(--info); flex: none; }
+  .ln { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); } .ln:last-child { border-bottom: 0; } .ln .txt { flex: 1; } .ln .n { font: 600 16px/24px var(--font); }
+  .selos { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 8px; justify-items: center; }
+  .selos span { width: 42px; height: 42px; border-radius: 50%; border: 1.5px dashed var(--primary-tint); display: grid; place-items: center; color: var(--primary); } .selos span.on { background: var(--primary); border: 0; color: #fff; } .selos svg { width: 20px; height: 20px; } .selos img { height: 24px; width: auto; filter: brightness(0) invert(1); }
+  .selos.mini span { width: 26px; height: 26px; } .selos.mini svg { width: 14px; height: 14px; } .selos.mini img { height: 15px; }
+  .fid { display: grid; gap: 12px; flex: none; }
+  /* cupom = ticket de app/(app)/tickets/index.tsx + TicketOutline (recorte de 18, raio 14, padding 12) */
+  .tkt { position: relative; width: 330px; height: 84px; padding: 12px; display: flex; align-items: center; flex: none; filter: drop-shadow(0 2px 4px rgba(31,31,31,.06)); }
+  .tkt > svg.fundo { position: absolute; inset: 0; }
+  .tkt > div { position: relative; } .tkt .ic-caixa { width: 26px; height: 26px; border-radius: 8px; background: var(--surface); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; flex: none; } .tkt .ic-caixa svg { width: 16px; height: 16px; }
+  .tkt .corpo-t { flex: 1; min-width: 0; display: grid; gap: 2px; } .tkt .lin { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; }
+  .tkt .canhoto { width: 78px; margin-left: 42px; display: grid; gap: 1px; justify-items: end; text-align: right; } .tkt .canhoto svg { width: 18px; height: 18px; margin-top: 4px; }
+  .segura { display: flex; gap: 8px; align-items: center; color: var(--warning); justify-content: center; } .segura svg { width: 16px; height: 16px; }
+  .ap-abas { padding: 8px 20px; } .ap-seg { display: flex; gap: 4px; padding: 4px; border-radius: 8px; background: var(--surface-alt); } .ap-seg span { flex: 1; text-align: center; padding: 8px 0; border-radius: 6px; font: 500 14px/20px var(--font); color: var(--text-muted); } .ap-seg span.on { background: var(--primary); color: #fff; }
+  .camera { position: absolute; inset: 0; background: linear-gradient(160deg, #4a4a4a, #161616); } .mira { position: absolute; left: 75px; top: 190px; width: 220px; height: 220px; border: 3px solid #fff; border-radius: 20px; } .mira.erro { border-color: var(--danger); }
+  .vazio { margin: auto; display: grid; gap: 12px; justify-items: center; text-align: center; padding: 120px 12px; }
+  .wph { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; } .wph .textos { display: grid; gap: 4px; } .wph .ac { display: flex; gap: 12px; }
+  .w-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; } .stat .v.hl { color: var(--primary); }
+  .fw { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+  .w-veu { position: absolute; inset: 0; background: var(--overlay); display: grid; place-items: center; z-index: 7; } .w-card { width: 440px; display: grid; gap: 16px; padding: 24px; }
+  .bloco-dec { max-width: 1180px; margin: 0 auto 64px; } .bloco-dec .card { display: grid; gap: 12px; } .bloco-dec ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 21px; } .bloco-dec em { font-style: normal; color: #777; }
+  /* foto do brinde (0489) = components/loyalty/LoyaltyGiftPhoto.tsx: 56 (120 na folha do QR), raio 12 */
+  .foto-brinde { width: 56px; height: 56px; border-radius: 12px; flex: none; display: grid; place-items: center; color: #fff; background: radial-gradient(circle at 30% 25%, #ffb37a, var(--primary) 60%, var(--primary-dark)); } .foto-brinde svg { width: 30px; height: 30px; stroke-width: 1.6; }
+  .foto-brinde.g { width: 120px; height: 120px; align-self: center; } .foto-brinde.g svg { width: 62px; height: 62px; }
+  .foto-linha { display: flex; align-items: center; gap: 12px; } .foto-linha .txt { flex: 1; min-width: 0; display: grid; gap: 2px; } .foto-acoes { display: flex; gap: 16px; margin-top: 4px; font: 500 12px/16px var(--font); color: var(--primary-dark); } .foto-acoes .m { color: var(--text-muted); }
+
+/* só desta página */
+
+  .topo, .intro, .trilho-fluxo, .bloco-dec { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  /* folha de ações do torneio = components/TournamentActionsSheet.tsx */
+  .acao { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); } .acao:last-child { border-bottom: 0; }
+  .acao .txt { flex: 1; min-width: 0; display: grid; gap: 2px; } .acao.novo { background: var(--primary-wash); margin: 0 -20px; padding: 12px 20px; }
+  /* tipo de entrada */
+  .tipo { display: grid; gap: 10px; } .tipo .row { gap: 12px; }
+  .tipo .vend { display: flex; justify-content: space-between; font: 400 12px/16px var(--font); color: var(--text-muted); }
+  .dia { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--surface-alt); font: 500 12px/16px var(--font); color: var(--text); }
+  .link-venda { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px dashed var(--primary-tint); }
+  .link-venda .url-t { flex: 1; min-width: 0; font: 400 13px/18px var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .link-venda svg { width: 18px; height: 18px; color: var(--primary); flex: none; }
+  /* compra: tipo com quantidade */
+  .qtd { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .qtd.on { border-color: var(--primary); background: var(--primary-wash); }
+  .qtd .txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .qtd .stepper b { min-width: 24px; font-size: 16px; } .qtd .icon-btn { width: 32px; height: 32px; } .qtd .icon-btn svg { width: 16px; height: 16px; }
+  .qtd.esgotado { background: var(--surface-alt); box-shadow: none; }
+  .nome-ent { display: grid; gap: 6px; }
+  .nome-ent .input { height: 44px; font-size: 14px; }
+  /* entrada (ticket) — mesmo ingresso da inscrição web, sem atleta */
+  .ingresso.pub .badge-lj { border-color: var(--secondary); color: var(--secondary); }
+  .tkts-dots { display: flex; gap: 6px; justify-content: center; } .tkts-dots i { width: 8px; height: 8px; border-radius: 4px; background: var(--border); } .tkts-dots i.on { width: 24px; background: var(--primary); }
+  .qr-grande { background: var(--surface); padding: 10px; border-radius: 12px; align-self: center; } .qr-grande .qr { width: 168px; height: 168px; border: 0; outline: 0; }
+  .pix-box { display: grid; gap: 10px; justify-items: center; padding: 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+  /* portaria */
+  .res { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 14px; }
+  .res.ok { background: var(--success-soft); border: 1px solid #cfe8d4; } .res.erro { background: var(--danger-soft); border: 1px solid #f5cfcc; }
+  .res .bola { width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; color: #fff; flex: none; }
+  .res.ok .bola { background: var(--success); } .res.erro .bola { background: var(--danger); } .res .bola svg { width: 24px; height: 24px; }
+  .mira.ok { border-color: var(--success); }
+  .contador { position: absolute; top: 64px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: center; color: #fff; z-index: 4; }
+  .contador .pill { background: rgba(0,0,0,.45); border-radius: 999px; padding: 6px 12px; font: 500 13px/18px var(--font); display: inline-flex; gap: 6px; align-items: center; } .contador svg { width: 16px; height: 16px; }
+  /* web */
+  .w2 .tabela td { white-space: nowrap; padding: 12px 10px; }
+  .w2 { display: grid; grid-template-columns: 330px 1fr; gap: 20px; align-items: start; }
+  .tile .v { white-space: nowrap; font-size: 18px; }
+  .pub-web { display: grid; grid-template-columns: 1fr 380px; gap: 32px; padding: 28px 48px; align-items: start; }
+
+</style>
+
+</head>
+<body>
+<header id="proto" data-lado="arena" data-fluxo="entrada-publico"></header>
+<section class="intro">
+  <div class="lado"></div>
+  <h1>Entrada do público no torneio</h1>
+  <p>Venda entrada para quem vem assistir ao torneio. Quem compra não precisa jogar nem ter o app: abre o link, paga por Pix ou cartão e recebe um QR por pessoa. Na porta, a sua equipe lê o QR. Fica em "Gerenciar torneio", em "Entrada do público".</p>
+  <ul class="regras">
+    <li>Vale em qualquer plano ativo, só em torneio público. Atleta inscrito, organização, moderador e juiz entram sem entrada.</li>
+    <li>Você cria os tipos: nome, preço, quantidade, dias em que vale e até quando vende. Preço zero é entrada grátis, só para contar quem entra. Tipo pago pede a conta que recebe conectada.</li>
+    <li>Depois da primeira venda, preço, dias e meia-entrada não mudam mais. A quantidade só sobe, e você pode fechar e reabrir a venda quando quiser.</li>
+    <li>São até 10 entradas por compra, com um QR para cada uma. Abrir o Pix ou o cartão guarda as entradas por 30 minutos, com o preço travado, e a venda nunca passa da quantidade.</li>
+    <li>Meia-entrada é um tipo marcado como meia: o app mostra "documento na entrada", e quem confere é a sua equipe.</li>
+    <li>Na portaria, cada entrada vale uma vez por dia em que ela vale. Arena, organizador do torneio e moderador leem o QR ou buscam pelo nome.</li>
+    <li>Torneio cancelado devolve tudo sozinho. Fora isso, só a arena ou o organizador estorna, por entrada; entrada já usada não volta.</li>
+    <li>As vendas somam no Recebido, no resultado do torneio e no Financeiro, em "Entrada do público".</li>
+  </ul>
+  <div class="plataforma"></div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular"><div class="passos">
+<div class="passo"><div class="passo-cab"><div class="passo-num">1</div><div class="passo-txt"><b>Gerenciar torneio</b><span>Em "Gerenciar torneio", toque em "Entrada do público". Só a gestão da arena e o organizador do torneio abrem.</span></div></div><div class="phone longo"><div class="screen"><div class="screen-body"><div class="hero" style="min-height:120px"><p class="t3">Copa Maré Alta de Futevôlei</p><p class="cap">19/12 – 20/12 · 4 categorias</p></div></div><div class="sheet-veu"></div><div class="sheet" style="gap:4px"><div class="sheet-cab"><p class="t3">Gerenciar torneio</p><i data-lucide="x"></i></div><div class="acao"><span class="icb"><i data-lucide="network"></i></span><div class="txt"><p class="b2m">Ver chaveamento</p><p class="cap muted">4 categorias</p></div><i data-lucide="chevron-right" class="chev"></i></div><div class="acao"><span class="icb"><i data-lucide="layout-grid"></i></span><div class="txt"><p class="b2m">Jogos por quadra</p><p class="cap muted">O jogo em cada quadra e os próximos da fila</p></div><i data-lucide="chevron-right" class="chev"></i></div><div class="acao"><span class="icb"><i data-lucide="shirt"></i></span><div class="txt"><p class="b2m">Uniformes</p><p class="cap muted">38 de 44 escolheram</p></div><i data-lucide="chevron-right" class="chev"></i></div><div class="acao novo"><span class="icb"><i data-lucide="ticket"></i></span><div class="txt"><p class="b2m">Entrada do público</p><p class="cap muted">Venda entrada pra quem vem assistir</p></div><i data-lucide="chevron-right" class="chev"></i></div><div class="acao"><span class="icb"><i data-lucide="receipt"></i></span><div class="txt"><p class="b2m">Patrocínios e despesas</p><p class="cap muted">Lance o patrocínio e o que você gastou</p></div><i data-lucide="chevron-right" class="chev"></i></div><div class="acao"><span class="icb"><i data-lucide="users-round"></i></span><div class="txt"><p class="b2m">Equipe do torneio</p><p class="cap muted">Organizadores e moderadores</p></div><i data-lucide="chevron-right" class="chev"></i></div><div class="acao"><span class="icb" style="background:var(--danger-soft);color:var(--danger)"><i data-lucide="circle-x"></i></span><div class="txt"><p class="b2m vermelho">Cancelar torneio</p><p class="cap muted">Estorna inscrições e entradas</p></div></div></div></div></div></div>
+<div class="seta"></div>
+<div class="passo"><div class="passo-cab"><div class="passo-num">2</div><div class="passo-txt"><span class="ramo">Arena</span><b>Ainda sem entrada</b><span>Nada é vendido até a arena criar o primeiro tipo. Atleta inscrito, organização, moderador e juiz não precisam de entrada.</span></div></div><div class="phone longo"><div class="screen"><div class="screen-body corpo12"><div class="sh"><i data-lucide="arrow-left"></i><span class="t">Entrada do público</span><i data-lucide="x"></i></div><img class="mascote" src="../img/mascote-arena.png" alt="" style="height:140px"><p class="t3" style="text-align:center">Venda a entrada de quem vem assistir</p><p class="b2 muted" style="text-align:center">Quem compra não precisa jogar: entra com o e-mail, paga por Pix ou cartão e recebe um QR por pessoa. Na porta, você lê o QR.</p><div class="info-box"><i data-lucide="info"></i><p class="cap">Atletas inscritos, organização, moderadores e juízes entram sem entrada.</p></div><div class="lg"><div class="lr"><i data-lucide="circle-help"></i><span class="rot">Como funciona</span><i data-lucide="chevron-down" class="chev"></i></div></div></div><div class="rodape"><button class="btn"><i data-lucide="plus"></i>Criar tipo de entrada</button></div></div></div></div>
+<div class="seta"></div>
+<div class="passo"><div class="passo-cab"><div class="passo-num">3</div><div class="passo-txt"><b>Novo tipo de entrada</b><span>Nome, preço, quantidade, em que dias vale e até quando vende. Preço zero vira entrada grátis, só para controlar quantos entram. "Você recebe" já mostra o valor depois da taxa.</span></div></div><div class="phone longo"><div class="screen"><div class="screen-body"><div class="sh"><i data-lucide="arrow-left"></i><span class="t">Entrada do público</span><i data-lucide="x"></i></div></div><div class="sheet-veu"></div><div class="sheet" style="gap:14px"><div class="sheet-cab"><p class="t3">Novo tipo de entrada</p><i data-lucide="x"></i></div><div class="field"><span class="rot">Nome</span><div class="input foco"><span class="val">Inteira</span></div></div><div class="grid2"><div class="field"><span class="rot">Preço</span><div class="input"><span class="val num">R$ 30,00</span></div></div><div class="field"><span class="rot">Quantidade</span><div class="input"><span class="val num">200</span></div></div></div><div class="field"><span class="rot">Vale nos dias</span><div class="chips nowrap"><span class="chip on"><i data-lucide="check"></i>Sáb 19/12</span><span class="chip">Dom 20/12</span></div><p class="cap muted">Marcando os dois, a mesma entrada vale nos dois dias (uma leitura por dia).</p></div><div class="field"><span class="rot">Vende até</span><div class="input"><i data-lucide="calendar" style="color:var(--primary)"></i><span class="val">19/12 às 18:00</span></div></div><div class="row sb"><div class="col g4 grow"><p class="b2m">É meia-entrada</p><p class="cap muted">Aparece "documento na entrada". Quem confere é a arena.</p></div><span class="toggle"></span></div><div class="paga-tot"><div class="l"><p class="b2 muted">Quem compra paga</p><p class="b2">R$ 31,50</p></div><div class="l total"><p class="b2m">Você recebe</p><p class="b2m">R$ 30,00</p></div></div><button class="btn">Criar e abrir a venda</button></div></div></div></div>
+<div class="seta"></div>
+<div class="passo"><div class="passo-cab"><div class="passo-num">4</div><div class="passo-txt"><b>Venda aberta</b><span>Cada tipo mostra quanto vendeu. Mande o link no grupo ou ponha na bio do Instagram. "Portaria" abre o leitor de QR.</span></div></div><div class="phone longo"><div class="screen"><div class="screen-body corpo12"><div class="sh"><i data-lucide="arrow-left"></i><span class="t">Entrada do público</span><i data-lucide="scan-line"></i></div><div class="tiles"><div class="tile"><span class="cap muted">Vendidas</span><span class="v">124</span></div><div class="tile"><span class="cap muted">Entraram</span><span class="v">0</span></div><div class="tile"><span class="cap muted">Recebido</span><span class="v hl">R$ 3.750</span></div></div><div class="link-venda"><i data-lucide="link"></i><span class="url-t">desafiae.com/entrada/copa-mare-alta</span><i data-lucide="copy"></i><i data-lucide="share-2"></i></div><div class="seg"><span class="on">Tipos · 3</span><span>Compradores · 71</span></div><div class="card tipo"><div class="row"><span class="icb"><i data-lucide="ticket"></i></span><div class="grow col g4"><p class="b1m">Inteira</p><p class="cap muted">R$ 30,00</p></div><i data-lucide="chevron-right" class="chev"></i></div><div class="row" style="gap:6px"><span class="dia">Sáb 19/12</span><span class="dia">Dom 20/12</span></div><div class="progress"><i style="width:42%"></i></div><div class="vend"><span><b style="color:var(--text)">84</b> vendidas</span><span>de 200</span></div></div><div class="card tipo"><div class="row"><span class="icb"><i data-lucide="ticket"></i></span><div class="grow col g4"><p class="b1m">Meia-entrada</p><p class="cap muted">R$ 15,00 · documento na entrada</p></div><i data-lucide="chevron-right" class="chev"></i></div><div class="row" style="gap:6px"><span class="dia">Sáb 19/12</span><span class="dia">Dom 20/12</span></div><div class="progress"><i style="width:37%"></i></div><div class="vend"><span><b style="color:var(--text)">22</b> vendidas</span><span>de 60</span></div></div><div class="card tipo"><div class="row"><span class="icb"><i data-lucide="ticket"></i></span><div class="grow col g4"><p class="b1m">Passaporte 2 dias</p><p class="cap muted">R$ 50,00</p></div><i data-lucide="chevron-right" class="chev"></i></div><div class="row" style="gap:6px"><span class="dia">Sáb e Dom</span></div><div class="progress"><i style="width:36%"></i></div><div class="vend"><span><b style="color:var(--text)">18</b> vendidas</span><span>de 50</span></div></div></div><div class="rodape"><div class="row" style="gap:8px"><button class="btn sec"><i data-lucide="plus"></i>Novo tipo</button><button class="btn"><i data-lucide="scan-line"></i>Portaria</button></div></div></div></div></div>
+<div class="seta"></div>
+<div class="passo"><div class="passo-cab"><div class="passo-num">5</div><div class="passo-txt"><b>Compradores</b><span>Cada compra é um pedido, com as entradas dentro. Toque para ver as entradas, quem já entrou e o estorno.</span></div></div><div class="phone longo"><div class="screen"><div class="screen-body corpo12"><div class="sh"><i data-lucide="arrow-left"></i><span class="t">Entrada do público</span><i data-lucide="scan-line"></i></div><div class="input"><i data-lucide="search"></i><span class="ph">Buscar pelo nome</span></div><div class="seg"><span>Tipos · 3</span><span class="on">Compradores · 71</span></div><div class="grupo"><div class="prof"><span class="avatar md">MC</span><div class="txt"><p class="b2m">Marina Costa</p><p class="cap muted">2 Inteira · 18/12 às 21:04</p></div><span class="tag ok">Pago</span></div><div class="prof"><span class="avatar md">JA</span><div class="txt"><p class="b2m">Júlio Alves</p><p class="cap muted">1 Passaporte · 1 Meia · 18/12</p></div><span class="tag ok">Pago</span></div><div class="prof"><span class="avatar md">LS</span><div class="txt"><p class="b2m">Luana Silva</p><p class="cap muted">4 Inteira · 17/12</p></div><span class="tag ok">Pago</span></div><div class="prof"><span class="avatar md">PR</span><div class="txt"><p class="b2m">Paulo Rocha</p><p class="cap muted">1 Inteira · Pix aberto, guarda até 14:32</p></div><span class="tag aviso">Pagando</span></div><div class="prof"><span class="avatar md">TV</span><div class="txt"><p class="b2m">Tati Vidal</p><p class="cap muted">2 Meia · estornado em 16/12</p></div><span class="tag neutro">Estornado</span></div></div></div></div></div></div>
+<div class="seta"></div>
+<div class="passo"><div class="passo-cab"><div class="passo-num">6</div><div class="passo-txt"><span class="ramo">Alternativa</span><b>Pedido e estorno</b><span>O pedido mostra cada entrada e se já foi usada. Estorne uma entrada ou o pedido todo; entrada usada não estorna. A vaga volta para a venda.</span></div></div><div class="phone longo"><div class="screen"><div class="screen-body"><div class="sh"><i data-lucide="arrow-left"></i><span class="t">Entrada do público</span><i data-lucide="scan-line"></i></div></div><div class="sheet-veu"></div><div class="sheet" style="gap:12px"><div class="sheet-cab"><p class="t3">Pedido de Marina Costa</p><i data-lucide="x"></i></div><p class="cap muted">Pix · 18/12 às 21:04 · R$ 63,00</p><div class="paga" style="background:var(--surface-alt)"><span class="caixa"></span><div class="txt"><p class="b2m muted">Inteira · Marina Costa</p><p class="cap muted">Entrou sáb às 09:12 · usada não estorna</p></div><span class="tag ok">Usada</span></div><div class="paga on"><span class="caixa"><i data-lucide="check"></i></span><div class="txt"><p class="b2m">Inteira · Bruno Costa</p><p class="cap muted">Ainda não entrou</p></div><span class="tag marca">Livre</span></div><div class="paga-tot"><div class="l"><p class="b2 muted">Estornar 1 entrada</p><p class="b2">R$ 31,50</p></div><div class="l"><p class="cap muted">A taxa de serviço volta pra quem comprou.</p></div></div><button class="btn perigo">Estornar 1 entrada</button><button class="btn texto">Voltar</button></div></div></div></div>
+<div class="seta"></div>
+<div class="passo"><div class="passo-cab"><div class="passo-num">7</div><div class="passo-txt"><b>Portaria: liberado</b><span>Você, o organizador e os moderadores leem o QR. Verde mostra o tipo, o nome e quantos do pedido já entraram.</span></div></div><div class="phone longo"><div class="screen"><div class="camera"><div class="mira ok"></div></div><div class="contador"><span class="pill"><i data-lucide="arrow-left"></i>Portaria</span><span class="pill"><i data-lucide="users"></i>48 entraram hoje</span></div><div class="sheet" style="gap:14px"><div class="res ok"><span class="bola"><i data-lucide="check"></i></span><div class="grow col g4"><p class="t3">Liberado</p><p class="b2">Inteira · Marina Costa</p></div></div><div class="row sb"><p class="cap muted">Pedido de Marina Costa</p><p class="capm">1 de 2 entraram</p></div><button class="btn">Ler o próximo</button></div></div></div></div>
+<div class="seta"></div>
+<div class="passo"><div class="passo-cab"><div class="passo-num">8</div><div class="passo-txt"><span class="ramo">Alternativa</span><b>Portaria: recusado</b><span>Vermelho diz o motivo: já usada hoje (com a hora e quem leu), não vale neste dia, estornada ou de outro torneio. A meia-entrada pede para conferir o documento antes de liberar.</span></div></div><div class="phone longo"><div class="screen"><div class="camera"><div class="mira erro"></div></div><div class="contador"><span class="pill"><i data-lucide="arrow-left"></i>Portaria</span><span class="pill"><i data-lucide="users"></i>48 entraram hoje</span></div><div class="sheet" style="gap:14px"><div class="res erro"><span class="bola"><i data-lucide="x"></i></span><div class="grow col g4"><p class="t3">Já entrou</p><p class="b2">Hoje às 09:12, lida por Rafa Lima</p></div></div><p class="b2 muted">Inteira · Marina Costa · EN-MARE-7K2Q</p><button class="btn">Ler o próximo</button></div></div></div></div>
+<div class="seta"></div>
+<div class="passo"><div class="passo-cab"><div class="passo-num">9</div><div class="passo-txt"><span class="ramo">Alternativa</span><b>Portaria sem QR</b><span>Celular sem bateria? Busque pelo nome de quem comprou ou de quem está na entrada e toque em "Dar entrada".</span></div></div><div class="phone longo"><div class="screen"><div class="screen-body corpo12"><div class="sh"><i data-lucide="arrow-left"></i><span class="t">Portaria</span><i data-lucide="scan-line"></i></div><div class="input foco"><i data-lucide="search"></i><span class="val">bruno</span></div><div class="grupo"><div class="prof"><span class="avatar md">BC</span><div class="txt"><p class="b2m">Bruno Costa</p><p class="cap muted">Inteira · pedido de Marina Costa</p></div><button class="btn sm inline">Dar entrada</button></div><div class="prof"><span class="avatar md">BM</span><div class="txt"><p class="b2m">Bruna Melo</p><p class="cap muted">Meia · entrou às 10:40</p></div><span class="tag ok">Entrou</span></div></div></div></div></div></div>
+</div></section>
+
+<section class="trilho-fluxo web" data-plataforma="navegador"><div class="passos">
+<div class="passo web"><div class="passo-cab"><div class="passo-num">1</div><div class="passo-txt"><b>Entrada do público no painel</b><span>No torneio, abra "Entrada do público". Os tipos ficam à esquerda e os compradores à direita; o link e a Portaria, no topo.</span></div></div><div class="browser-wrap"><div class="browser longo"><div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>desafiae.com/arena-tournament-entries/copa-mare-alta</div></div><div class="browser-body"><div class="shell" data-area="competicoes" data-item="Torneios"><div class="shell-conteudo"><div class="wph"><div class="textos"><p class="t1">Entrada do público</p><p class="b2 muted">Copa Maré Alta de Futevôlei · 19/12 – 20/12</p></div><div class="ac"><button class="btn inline contorno"><i data-lucide="link"></i>Copiar link da venda</button><button class="btn inline contorno"><i data-lucide="plus"></i>Novo tipo</button><button class="btn inline"><i data-lucide="scan-line"></i>Portaria</button></div></div><div class="w-stats"><div class="stat"><span class="cap muted">Vendidas</span><span class="v">124</span></div><div class="stat"><span class="cap muted">Compradores</span><span class="v">71</span></div><div class="stat"><span class="cap muted">Entraram hoje</span><span class="v">0</span></div><div class="stat"><span class="cap muted">Recebido</span><span class="v hl">R$ 3.750,00</span></div></div><div class="w2"><div class="col"><div class="card tipo"><div class="row"><span class="icb"><i data-lucide="ticket"></i></span><div class="grow col g4"><p class="b1m">Inteira</p><p class="cap muted">R$ 30,00</p></div><i data-lucide="chevron-right" class="chev"></i></div><div class="row" style="gap:6px"><span class="dia">Sáb 19/12</span><span class="dia">Dom 20/12</span></div><div class="progress"><i style="width:42%"></i></div><div class="vend"><span><b style="color:var(--text)">84</b> vendidas</span><span>de 200</span></div></div><div class="card tipo"><div class="row"><span class="icb"><i data-lucide="ticket"></i></span><div class="grow col g4"><p class="b1m">Meia-entrada</p><p class="cap muted">R$ 15,00 · documento na entrada</p></div><i data-lucide="chevron-right" class="chev"></i></div><div class="row" style="gap:6px"><span class="dia">Sáb 19/12</span><span class="dia">Dom 20/12</span></div><div class="progress"><i style="width:37%"></i></div><div class="vend"><span><b style="color:var(--text)">22</b> vendidas</span><span>de 60</span></div></div><div class="card tipo"><div class="row"><span class="icb"><i data-lucide="ticket"></i></span><div class="grow col g4"><p class="b1m">Passaporte 2 dias</p><p class="cap muted">R$ 50,00</p></div><i data-lucide="chevron-right" class="chev"></i></div><div class="row" style="gap:6px"><span class="dia">Sáb e Dom</span></div><div class="progress"><i style="width:36%"></i></div><div class="vend"><span><b style="color:var(--text)">18</b> vendidas</span><span>de 50</span></div></div></div><div class="card sem-pad"><table class="tabela"><thead><tr><th>Comprador</th><th>Entradas</th><th>Pagamento</th><th class="num">Valor</th><th>Situação</th></tr></thead><tbody><tr><td>Marina Costa</td><td>2 Inteira</td><td>Pix · 18/12 21:04</td><td class="num">R$ 60,00</td><td><span class="tag ok">Pago</span></td></tr><tr><td>Júlio Alves</td><td>1 Passaporte · 1 Meia</td><td>Cartão · 18/12 19:40</td><td class="num">R$ 65,00</td><td><span class="tag ok">Pago</span></td></tr><tr><td>Luana Silva</td><td>4 Inteira</td><td>Pix · 17/12 08:15</td><td class="num">R$ 120,00</td><td><span class="tag ok">Pago</span></td></tr><tr><td>Paulo Rocha</td><td>1 Inteira</td><td>Pix aberto até 14:32</td><td class="num">R$ 30,00</td><td><span class="tag aviso">Pagando</span></td></tr><tr><td>Tati Vidal</td><td>2 Meia</td><td>Pix · estornado 16/12</td><td class="num muted">R$ 30,00</td><td><span class="tag neutro">Estornado</span></td></tr></tbody></table></div></div></div></div></div></div></div></div>
+</div></section>
+
+<section class="duvidas">
+  <h2>Dúvidas comuns</h2>
+  <div class="lista">
+    <details><summary>Quem compra precisa baixar o app?</summary><p>Não. O link abre no navegador. A pessoa entra com Apple, Google ou e-mail, paga e recebe as entradas na tela e por e-mail.</p></details>
+    <details><summary>O atleta inscrito precisa comprar entrada?</summary><p>Não. Atleta inscrito, organização, moderador e juiz entram sem entrada. O acompanhante dele, sim.</p></details>
+    <details><summary>A pessoa pediu o dinheiro de volta. Como faço?</summary><p>Abra o pedido em "Compradores" e estorne a entrada ou o pedido todo. Quem comprou não estorna pelo app. A vaga volta para a venda.</p></details>
+    <details><summary>O celular da pessoa descarregou. Ela entra?</summary><p>Entra. Na portaria, busque pelo nome de quem comprou ou de quem está na entrada e toque em "Dar entrada".</p></details>
+    <details><summary>Posso vender entrada num desafio entre arenas?</summary><p>Não. Ele é privado, e a entrada do público só existe em torneio público.</p></details>
+  </div>
+</section>
+
+<script src="../kit.js"></script>
+</body>
+</html>

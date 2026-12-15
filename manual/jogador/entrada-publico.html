@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comprar entrada para assistir · Manual do Desafiaê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.28.0/dist/umd/lucide.min.js"></script>
+<style>
+/* peças da inscrição web (jogador/inscricao-web.html) */
+
+  /* Inscrição de torneio pelo navegador (0360): página web do app, sem o app instalado. */
+  .btn { font-weight: 500; }
+  .btn.sec { background: var(--surface); color: var(--primary); border: 1px solid var(--primary); }
+  .centro { text-align: center; }
+  /* navegador do celular */
+  .browser-wrap.cel { zoom: 1; }
+  .browser.cel { width: 390px; height: 844px; }
+  .browser.cel.longo { height: auto; min-height: 844px; }
+  .browser.cel .browser-bar .url { margin: 0; max-width: none; }
+  /* página web de inscrição */
+  .pg { flex: 1; display: flex; flex-direction: column; background: var(--background); position: relative; overflow: hidden; }
+  .pg-topo { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; background: var(--surface); border-bottom: 1px solid var(--border); flex: none; }
+  .pg-topo img { height: 26px; width: auto; }
+  .pg-topo .abrir { display: inline-flex; align-items: center; gap: 4px; font: 500 14px/20px var(--font); color: var(--primary); }
+  .pg-topo .abrir svg { width: 16px; height: 16px; }
+  .pg-corpo { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px 20px 24px; }
+  .pg-corpo.com-rodape { padding-bottom: 110px; }
+  .pg-corpo.com-rodape2 { padding-bottom: 170px; }
+  .rodape { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 24px; background: var(--background); display: flex; flex-direction: column; gap: 8px; z-index: 3; }
+  .voltar { display: flex; align-items: center; gap: 4px; color: var(--text-muted); font: 500 14px/20px var(--font); }
+  .voltar svg { width: 18px; height: 18px; }
+  .etapas { display: flex; align-items: center; gap: 8px; }
+  .etapas .trilha { flex: 1; display: flex; gap: 4px; }
+  .etapas .trilha i { flex: 1; height: 4px; border-radius: 2px; background: var(--border); }
+  .etapas .trilha i.on { background: var(--primary); }
+  .resumo { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: var(--primary-wash); border: 1px solid var(--primary-tint); }
+  .resumo .ib { width: 36px; height: 36px; border-radius: 8px; background: var(--surface); color: var(--primary); display: flex; align-items: center; justify-content: center; flex: none; }
+  .resumo .ib svg { width: 18px; height: 18px; }
+  /* do protótipo de torneio do jogador */
+  .hero { padding: 16px; border-radius: 14px; display: flex; flex-direction: column; gap: 4px; min-height: 160px; justify-content: flex-end; background: linear-gradient(0deg, var(--overlay-strong), var(--overlay-strong)), linear-gradient(160deg, var(--accent) 0%, var(--primary) 60%, var(--primary-dark) 100%); color: var(--text-inverse); }
+  .pill-esporte { align-self: flex-start; margin-top: 4px; padding: 4px 12px; border-radius: 999px; background: var(--surface); color: var(--primary); font: 500 12px/16px var(--font); }
+  .tag-s { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 999px; border: 1px solid; font: 500 12px/16px var(--font); align-self: flex-start; white-space: nowrap; }
+  .tag-s.verde { color: var(--success); background: var(--success-soft); border-color: #d9e8db; }
+  .tag-s.azul { color: var(--info); background: var(--info-soft); border-color: #dbe6f5; }
+  .tag-s.amarelo { color: var(--warning); background: var(--warning-soft); border-color: #fbe6cf; }
+  .sec-t { font: 600 18px/26px var(--font); margin: 8px 0 0; }
+  .cat-card .row { gap: 8px; }
+  .cat-card.trava { background: var(--surface-alt); box-shadow: none; }
+  .preco { display: flex; flex-direction: column; align-items: flex-end; }
+  .chev { width: 16px; height: 16px; color: var(--text-muted); flex: none; }
+  .folha { position: absolute; left: 0; right: 0; bottom: 0; background: var(--background); border-radius: 20px 20px 0 0; padding: 20px 20px 32px; z-index: 8; display: flex; flex-direction: column; gap: 12px; }
+  .folha-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .folha-cab svg { width: 24px; height: 24px; }
+  .opcao { display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
+  .opcao.trava { background: var(--surface-alt); }
+  .segc { display: flex; background: var(--surface-alt); border-radius: 8px; padding: 4px; gap: 4px; }
+  .segc > span { flex: 1; text-align: center; padding: 8px 0; border-radius: 6px; font: 500 14px/20px var(--font); color: var(--text-muted); }
+  .segc > span.on { background: var(--primary); color: var(--text-inverse); }
+  .qr-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-card); padding: 16px; align-self: center; }
+  .qr-card .qr { width: 200px; height: 200px; border-width: 0; outline: 0; }
+  .codigo { font: 400 11px/16px var(--mono); word-break: break-all; }
+  .lote { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--warning-soft); border: 1px solid #fbe6cf; }
+  .lote svg { width: 16px; height: 16px; color: var(--warning); flex: none; }
+  .campo { display: flex; flex-direction: column; gap: 6px; }
+  .input .val { color: var(--text); flex: 1; }
+  .input .ph { flex: 1; }
+  .input.erro { border-color: var(--danger); }
+  .hex { width: 22px; height: 24px; object-fit: contain; flex: none; }
+  .aviso-erro { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 12px; background: var(--danger-soft); border: 1px solid #f5cfcc; }
+  .aviso-erro svg { width: 18px; height: 18px; color: var(--danger); flex: none; margin-top: 1px; }
+  /* uniforme */
+  .modelos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .modelo { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+  .modelo.on { border: 2px solid var(--primary); }
+  .modelo .foto-m { height: 96px; display: flex; align-items: center; justify-content: center; }
+  .modelo .foto-m svg { width: 44px; height: 44px; }
+  .modelo .txt { padding: 8px 10px; }
+  .tamanhos { display: flex; gap: 6px; }
+  .tamanhos span { flex: 1; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; justify-content: center; font: 500 14px/20px var(--font); }
+  .tamanhos span.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+  /* ingresso (tournament-ticket) */
+  .ingresso { background: var(--primary-wash); border: 1px solid var(--primary-tint); border-radius: 20px; padding: 12px; box-shadow: var(--shadow-card); position: relative; overflow: hidden; }
+  .ingresso .marca { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ingresso .logo { width: 88px; height: 27px; object-fit: contain; }
+  .badge-lj { border: 1px solid var(--primary); border-radius: 999px; padding: 3px 8px; color: var(--primary); font: 500 11px/16px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .campos { display: flex; gap: 8px; margin-top: 4px; }
+  .campos .cp { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .campos .cp .cap { text-transform: uppercase; color: var(--text-muted); }
+  .perfura { display: flex; align-items: center; margin: 8px -13px 0; }
+  .perfura .meia { width: 16px; height: 32px; flex: none; background: var(--background); border: 1.5px solid var(--primary-tint); border-left: 0; border-radius: 0 16px 16px 0; }
+  .perfura .meia.dir { border: 1.5px solid var(--primary-tint); border-right: 0; border-radius: 16px 0 0 16px; }
+  .perfura .tracos { flex: 1; border-top: 2px dashed var(--primary-tint); }
+  .pago { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 12px; border: 1px solid var(--primary-tint); background: var(--surface); margin-top: 8px; }
+  .pago .bola { width: 24px; height: 24px; border-radius: 12px; background: var(--primary); color: var(--text-inverse); display: flex; align-items: center; justify-content: center; flex: none; }
+  .pago .bola svg { width: 16px; height: 16px; }
+  .qr-sec { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+  .qr-box { background: var(--surface); padding: 6px; border-radius: 12px; }
+  .qr-box .qr { width: 72px; height: 72px; border: 0; outline: 0; }
+  /* convite do parceiro */
+  .convite { display: flex; flex-direction: column; gap: 8px; }
+  .compart { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .app-cta { display: flex; gap: 12px; align-items: center; overflow: hidden; }
+  .app-cta img { width: 84px; height: 84px; object-fit: contain; margin: -8px -8px -16px 0; flex: none; }
+  /* e-mail */
+  .mail-cab { padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--surface); display: flex; flex-direction: column; gap: 4px; }
+  .mail-de { display: flex; align-items: center; gap: 10px; }
+  .mail-corpo { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: var(--surface-alt); }
+  .mail-card { background: var(--surface); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .mail-card .qr { width: 132px; height: 132px; border-width: 6px; }
+  .mail-lista { display: flex; flex-direction: column; gap: 6px; }
+  .mail-lista div { display: flex; gap: 8px; align-items: center; }
+  .mail-lista svg { width: 16px; height: 16px; color: var(--primary); flex: none; }
+  /* computador */
+  .web-pg { flex: 1; display: flex; flex-direction: column; background: var(--background); }
+  .web-pg .pg-topo { padding: 16px 40px; }
+  .web-col { width: 100%; max-width: 1080px; margin: 0 auto; padding: 32px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: start; }
+  .web-col .hero { min-height: 240px; padding: 24px; }
+  .web-lado { display: flex; flex-direction: column; gap: 12px; }
+  /* 0380: e-mail com Apple/Google antes, conta que já existe entra do jeito dela */
+  .soc { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font: 500 16px/24px var(--font); }
+  .ou { display: flex; align-items: center; gap: 12px; color: var(--text-muted); font: 400 14px/20px var(--font); }
+  .ou::before, .ou::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .conta { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: var(--surface-alt); }
+  .conta .ini { width: 32px; height: 32px; border-radius: 16px; background: var(--primary-tint); color: var(--primary-dark); display: flex; align-items: center; justify-content: center; font: 500 14px/20px var(--font); flex: none; }
+  .conta .em { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* ChoiceCards da forma de pagamento (0376) */
+  .opc-pag { display: flex; gap: 8px; }
+  .opc-pag > div { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
+  .opc-pag > div.on { border-color: var(--primary); background: var(--primary-wash); }
+  .opc-pag .topo-o { display: flex; align-items: center; gap: 6px; }
+  .opc-pag .topo-o svg { width: 16px; height: 16px; color: var(--primary); }
+  .radio { width: 20px; height: 20px; border-radius: 10px; border: 2px solid var(--text-muted); flex: none; box-sizing: border-box; }
+  .radio.on { border-color: var(--primary); background: radial-gradient(circle, var(--primary) 0 4px, transparent 5px); }
+  /* TeamPayChoice: quem você paga */
+  .paga { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .paga.on { border-color: var(--primary); background: var(--primary-wash); }
+  .paga .caixa { width: 22px; height: 22px; flex: none; border-radius: 8px; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-inverse); box-sizing: border-box; }
+  .paga.on .caixa { background: var(--primary); border-color: var(--primary); }
+  .paga .caixa svg { width: 16px; height: 16px; }
+  .paga .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .paga-tot { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .paga-tot .l { display: flex; justify-content: space-between; gap: 8px; }
+  .paga-tot .l.total { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 4px; }
+  .intro.proposta { padding-top: 8px; border-top: 1px solid #dcdad6; margin-top: 8px; }
+  .intro.proposta h2 { margin: 0; font: 600 24px/32px var(--font); text-wrap: balance; }
+  .intro.proposta .ramo { margin-bottom: -4px; }
+  .pessoa-w { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+  .veu { position: absolute; inset: 0; background: var(--overlay-strong); z-index: 7; }
+  /* nível como no app: linhas do onboarding (SelectableRow) e chips do parceiro sem conta */
+  .nivel-l { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .nivel-l.on { border-color: var(--primary); background: var(--primary-wash); }
+  .hex-g { width: 37px; height: 40px; object-fit: contain; flex: none; }
+  .chip-n { display: inline-flex; align-items: center; justify-content: center; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
+  .chip-n.on { border-color: var(--primary); background: var(--primary-wash); }
+  .chip-n img { width: 20px; height: 22px; object-fit: contain; }
+  .chip-u { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font: 500 14px/20px var(--font); }
+  .chip-u.on { border-color: var(--primary); background: var(--primary-wash); color: var(--primary-dark); }
+  .chip-u svg { width: 16px; height: 16px; }
+
+/* peças da fidelidade (arena/fidelidade.html) */
+
+  .sh { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; flex: none; }
+  .sh .t { font: 600 18px/26px var(--font); text-align: center; flex: 1; } .sh svg { width: 24px; height: 24px; }
+  .corpo12 { gap: 12px; }
+  .rot-sec { font: 500 12px/16px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); margin: 4px 0 0; }
+  .lg, .grupo { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-card); overflow: hidden; flex: none; }
+  .lr { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 12px 16px; font: 400 16px/24px var(--font); border-bottom: 1px solid var(--border); }
+  .lr:last-child { border-bottom: 0; } .lr > svg { width: 20px; height: 20px; color: var(--text-muted); flex: none; } .lr .rot { flex: 1; } .lr .val { font: 500 14px/20px var(--font); color: var(--primary); }
+  .lr.novo { background: var(--primary-wash); } .lr.novo > svg:first-child { color: var(--primary); }
+  .prof { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); } .prof:last-child { border-bottom: 0; }
+  .prof .txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .sheet-cab { display: flex; align-items: center; justify-content: space-between; } .sheet-cab svg { width: 24px; height: 24px; }
+  .tiles { display: flex; gap: 8px; flex: none; } .tile { flex: 1; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-card); padding: 12px; display: flex; flex-direction: column; gap: 4px; } .tile .v { font: 600 20px/28px var(--font); } .tile .v.hl { color: var(--primary); }
+  .icb { width: 40px; height: 40px; border-radius: 12px; background: var(--primary-wash); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; flex: none; } .icb svg { width: 20px; height: 20px; } .icb.g { width: 64px; height: 64px; border-radius: 20px; } .icb.g svg { width: 28px; height: 28px; }
+  .cf { display: grid; gap: 12px; flex: none; } .cf-num { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; font: 400 12px/16px var(--font); color: var(--text-muted); white-space: nowrap; } .cf-num b { color: var(--text); font-weight: 600; }
+  .stepper { display: flex; align-items: center; gap: 12px; } .stepper b { min-width: 44px; text-align: center; font: 600 18px/26px var(--font); }
+  .custo { display: flex; align-items: center; gap: 14px; background: var(--primary-wash); border: 1px solid var(--primary-tint); border-radius: 12px; padding: 12px 14px; } .custo .v { font: 600 22px/28px var(--font); color: var(--primary-dark); white-space: nowrap; }
+  .info-box { display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--info-soft); border: 1px solid #cfe0f1; } .info-box > svg { width: 20px; height: 20px; color: var(--info); flex: none; }
+  .ln { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); } .ln:last-child { border-bottom: 0; } .ln .txt { flex: 1; } .ln .n { font: 600 16px/24px var(--font); }
+  .selos { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 8px; justify-items: center; }
+  .selos span { width: 42px; height: 42px; border-radius: 50%; border: 1.5px dashed var(--primary-tint); display: grid; place-items: center; color: var(--primary); } .selos span.on { background: var(--primary); border: 0; color: #fff; } .selos svg { width: 20px; height: 20px; } .selos img { height: 24px; width: auto; filter: brightness(0) invert(1); }
+  .selos.mini span { width: 26px; height: 26px; } .selos.mini svg { width: 14px; height: 14px; } .selos.mini img { height: 15px; }
+  .fid { display: grid; gap: 12px; flex: none; }
+  /* cupom = ticket de app/(app)/tickets/index.tsx + TicketOutline (recorte de 18, raio 14, padding 12) */
+  .tkt { position: relative; width: 330px; height: 84px; padding: 12px; display: flex; align-items: center; flex: none; filter: drop-shadow(0 2px 4px rgba(31,31,31,.06)); }
+  .tkt > svg.fundo { position: absolute; inset: 0; }
+  .tkt > div { position: relative; } .tkt .ic-caixa { width: 26px; height: 26px; border-radius: 8px; background: var(--surface); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; flex: none; } .tkt .ic-caixa svg { width: 16px; height: 16px; }
+  .tkt .corpo-t { flex: 1; min-width: 0; display: grid; gap: 2px; } .tkt .lin { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; }
+  .tkt .canhoto { width: 78px; margin-left: 42px; display: grid; gap: 1px; justify-items: end; text-align: right; } .tkt .canhoto svg { width: 18px; height: 18px; margin-top: 4px; }
+  .segura { display: flex; gap: 8px; align-items: center; color: var(--warning); justify-content: center; } .segura svg { width: 16px; height: 16px; }
+  .ap-abas { padding: 8px 20px; } .ap-seg { display: flex; gap: 4px; padding: 4px; border-radius: 8px; background: var(--surface-alt); } .ap-seg span { flex: 1; text-align: center; padding: 8px 0; border-radius: 6px; font: 500 14px/20px var(--font); color: var(--text-muted); } .ap-seg span.on { background: var(--primary); color: #fff; }
+  .camera { position: absolute; inset: 0; background: linear-gradient(160deg, #4a4a4a, #161616); } .mira { position: absolute; left: 75px; top: 190px; width: 220px; height: 220px; border: 3px solid #fff; border-radius: 20px; } .mira.erro { border-color: var(--danger); }
+  .vazio { margin: auto; display: grid; gap: 12px; justify-items: center; text-align: center; padding: 120px 12px; }
+  .wph { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; } .wph .textos { display: grid; gap: 4px; } .wph .ac { display: flex; gap: 12px; }
+  .w-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; } .stat .v.hl { color: var(--primary); }
+  .fw { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+  .w-veu { position: absolute; inset: 0; background: var(--overlay); display: grid; place-items: center; z-index: 7; } .w-card { width: 440px; display: grid; gap: 16px; padding: 24px; }
+  .bloco-dec { max-width: 1180px; margin: 0 auto 64px; } .bloco-dec .card { display: grid; gap: 12px; } .bloco-dec ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 21px; } .bloco-dec em { font-style: normal; color: #777; }
+  /* foto do brinde (0489) = components/loyalty/LoyaltyGiftPhoto.tsx: 56 (120 na folha do QR), raio 12 */
+  .foto-brinde { width: 56px; height: 56px; border-radius: 12px; flex: none; display: grid; place-items: center; color: #fff; background: radial-gradient(circle at 30% 25%, #ffb37a, var(--primary) 60%, var(--primary-dark)); } .foto-brinde svg { width: 30px; height: 30px; stroke-width: 1.6; }
+  .foto-brinde.g { width: 120px; height: 120px; align-self: center; } .foto-brinde.g svg { width: 62px; height: 62px; }
+  .foto-linha { display: flex; align-items: center; gap: 12px; } .foto-linha .txt { flex: 1; min-width: 0; display: grid; gap: 2px; } .foto-acoes { display: flex; gap: 16px; margin-top: 4px; font: 500 12px/16px var(--font); color: var(--primary-dark); } .foto-acoes .m { color: var(--text-muted); }
+
+/* só desta página */
+
+  .topo, .intro, .trilho-fluxo, .bloco-dec { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  /* folha de ações do torneio = components/TournamentActionsSheet.tsx */
+  .acao { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); } .acao:last-child { border-bottom: 0; }
+  .acao .txt { flex: 1; min-width: 0; display: grid; gap: 2px; } .acao.novo { background: var(--primary-wash); margin: 0 -20px; padding: 12px 20px; }
+  /* tipo de entrada */
+  .tipo { display: grid; gap: 10px; } .tipo .row { gap: 12px; }
+  .tipo .vend { display: flex; justify-content: space-between; font: 400 12px/16px var(--font); color: var(--text-muted); }
+  .dia { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--surface-alt); font: 500 12px/16px var(--font); color: var(--text); }
+  .link-venda { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px dashed var(--primary-tint); }
+  .link-venda .url-t { flex: 1; min-width: 0; font: 400 13px/18px var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .link-venda svg { width: 18px; height: 18px; color: var(--primary); flex: none; }
+  /* compra: tipo com quantidade */
+  .qtd { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .qtd.on { border-color: var(--primary); background: var(--primary-wash); }
+  .qtd .txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .qtd .stepper b { min-width: 24px; font-size: 16px; } .qtd .icon-btn { width: 32px; height: 32px; } .qtd .icon-btn svg { width: 16px; height: 16px; }
+  .qtd.esgotado { background: var(--surface-alt); box-shadow: none; }
+  .nome-ent { display: grid; gap: 6px; }
+  .nome-ent .input { height: 44px; font-size: 14px; }
+  /* entrada (ticket) — mesmo ingresso da inscrição web, sem atleta */
+  .ingresso.pub .badge-lj { border-color: var(--secondary); color: var(--secondary); }
+  .tkts-dots { display: flex; gap: 6px; justify-content: center; } .tkts-dots i { width: 8px; height: 8px; border-radius: 4px; background: var(--border); } .tkts-dots i.on { width: 24px; background: var(--primary); }
+  .qr-grande { background: var(--surface); padding: 10px; border-radius: 12px; align-self: center; } .qr-grande .qr { width: 168px; height: 168px; border: 0; outline: 0; }
+  .pix-box { display: grid; gap: 10px; justify-items: center; padding: 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+  /* portaria */
+  .res { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 14px; }
+  .res.ok { background: var(--success-soft); border: 1px solid #cfe8d4; } .res.erro { background: var(--danger-soft); border: 1px solid #f5cfcc; }
+  .res .bola { width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; color: #fff; flex: none; }
+  .res.ok .bola { background: var(--success); } .res.erro .bola { background: var(--danger); } .res .bola svg { width: 24px; height: 24px; }
+  .mira.ok { border-color: var(--success); }
+  .contador { position: absolute; top: 64px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: center; color: #fff; z-index: 4; }
+  .contador .pill { background: rgba(0,0,0,.45); border-radius: 999px; padding: 6px 12px; font: 500 13px/18px var(--font); display: inline-flex; gap: 6px; align-items: center; } .contador svg { width: 16px; height: 16px; }
+  /* web */
+  .w2 .tabela td { white-space: nowrap; padding: 12px 10px; }
+  .w2 { display: grid; grid-template-columns: 330px 1fr; gap: 20px; align-items: start; }
+  .tile .v { white-space: nowrap; font-size: 18px; }
+  .pub-web { display: grid; grid-template-columns: 1fr 380px; gap: 32px; padding: 28px 48px; align-items: start; }
+
+</style>
+
+</head>
+<body>
+<header id="proto" data-lado="jogador" data-fluxo="entrada-publico"></header>
+<section class="intro">
+  <div class="lado"></div>
+  <h1>Comprar entrada para assistir a um torneio</h1>
+  <p>Vai torcer? Quando a arena vende entrada para o público, você compra pelo link ou pelo app, por Pix ou cartão, e recebe um QR por pessoa. Não precisa jogar nem ter o app.</p>
+  <ul class="regras">
+    <li>Até 10 entradas por compra, um QR para cada uma. O nome em cada entrada é opcional e ajuda na portaria.</li>
+    <li>Abrir o Pix ou o cartão guarda as entradas por 30 minutos, com o preço travado.</li>
+    <li>A meia-entrada pede o documento na porta.</li>
+    <li>Cada entrada vale uma vez por dia em que ela vale. Se o torneio for cancelado, o dinheiro volta sozinho. Fora isso, o estorno é com a organização.</li>
+    <li>Se você está inscrito para jogar, não precisa de entrada. Conta de arena não compra.</li>
+  </ul>
+  <div class="plataforma"></div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular"><div class="passos">
+<div class="passo"><div class="passo-cab"><div class="passo-num">1</div><div class="passo-txt"><b>Abra o link</b><span>O link abre direto na compra. Escolha quantas de cada tipo, até 10. Tipo esgotado fica cinza. Quem vai jogar tem o atalho para a inscrição.</span></div></div><div class="browser-wrap cel"><div class="browser cel longo"><div class="browser-bar"><div class="url"><i data-lucide="lock"></i>desafiae.com/entrada/copa-mare-alta</div></div><div class="browser-body"><div class="pg"><div class="pg-topo"><img src="../img/logo-completa.png" alt="Desafiaê"><span class="abrir"><i data-lucide="smartphone"></i>Abrir no app</span></div><div class="pg-corpo com-rodape2"><div class="hero"><p class="t3">Copa Maré Alta de Futevôlei</p><p class="cap">19/12 – 20/12 · Arena Maré Alta · Florianópolis</p><span class="pill-esporte">Futevôlei</span></div><p class="sec-t">Entrada do público</p><div class="qtd on"><div class="txt"><p class="b1m">Inteira</p><p class="cap muted">Sáb 19/12 e Dom 20/12</p><p class="b2m laranja">R$ 31,50</p></div><div class="stepper"><span class="icon-btn"><i data-lucide="minus"></i></span><b>2</b><span class="icon-btn"><i data-lucide="plus"></i></span></div></div><div class="qtd"><div class="txt"><p class="b1m">Meia-entrada</p><p class="cap muted">Leve o documento que dá direito à meia</p><p class="b2m laranja">R$ 15,75</p></div><div class="stepper"><span class="icon-btn"><i data-lucide="minus"></i></span><b>0</b><span class="icon-btn"><i data-lucide="plus"></i></span></div></div><div class="qtd esgotado"><div class="txt"><p class="b1m muted">Passaporte 2 dias</p><p class="cap muted">Sáb 19/12 e Dom 20/12</p></div><span class="tag neutro">Esgotado</span></div><p class="cap muted">Preços com a taxa de serviço. Atletas inscritos não precisam de entrada.</p><p class="b2m laranja" style="text-align:center">Vai jogar? Inscreva-se</p></div><div class="rodape"><div class="row sb"><p class="b2 muted">2 entradas</p><p class="b1m">R$ 63,00</p></div><button class="btn">Comprar</button></div></div></div></div></div></div>
+<div class="seta"></div>
+<div class="passo"><div class="passo-cab"><div class="passo-num">2</div><div class="passo-txt"><b>Entre ou crie a conta</b><span>Quem ainda não tem conta recebe um código de 6 dígitos no e-mail e diz só o nome. Também dá para entrar com Apple ou Google.</span></div></div><div class="browser-wrap cel"><div class="browser cel longo"><div class="browser-bar"><div class="url"><i data-lucide="lock"></i>desafiae.com/entrada/copa-mare-alta</div></div><div class="browser-body"><div class="pg"><div class="pg-topo"><img src="../img/logo-completa.png" alt="Desafiaê"><span class="abrir"><i data-lucide="smartphone"></i>Abrir no app</span></div><div class="pg-corpo com-rodape"><div class="etapas"><span class="voltar"><i data-lucide="arrow-left"></i></span><div class="trilha"><i class="on"></i><i></i></div><span class="cap muted">1 de 2</span></div><div class="resumo"><span class="ib"><i data-lucide="ticket"></i></span><div class="grow"><p class="b2m">2 Inteira · Copa Maré Alta</p><p class="cap muted">R$ 63,00</p></div></div><div class="col g4" style="padding:8px 0"><p class="t1">Entre pra <span class="laranja">receber</span> suas entradas</p><p class="b2 muted">É pra onde mandamos os QRs. Não precisa jogar nem baixar o app.</p></div><div class="soc"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#000" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>Continuar com Apple</div><div class="soc"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.2-4.8 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Continuar com Google</div><div class="ou">ou com e-mail</div><div class="conta"><span class="ini">M</span><span class="b2 em">marina.costa@email.com</span><span class="b2m laranja">Trocar</span></div><div class="input foco"><i data-lucide="key-round"></i><span class="val num">482913</span></div><div class="field"><span class="rot">Seu nome</span><div class="input"><span class="val">Marina Costa</span></div></div></div><div class="rodape"><button class="btn">Confirmar</button></div></div></div></div></div></div>
+<div class="seta"></div>
+<div class="passo"><div class="passo-cab"><div class="passo-num">3</div><div class="passo-txt"><span class="ramo">Alternativa</span><b>Já tem conta</b><span>Entre com a senha, o Google ou a Apple que você já usa. O código só vai se você pedir "Esqueci a senha".</span></div></div><div class="browser-wrap cel"><div class="browser cel longo"><div class="browser-bar"><div class="url"><i data-lucide="lock"></i>desafiae.com/entrada/copa-mare-alta</div></div><div class="browser-body"><div class="pg"><div class="pg-topo"><img src="../img/logo-completa.png" alt="Desafiaê"><span class="abrir"><i data-lucide="smartphone"></i>Abrir no app</span></div><div class="pg-corpo com-rodape"><div class="etapas"><span class="voltar"><i data-lucide="arrow-left"></i></span><div class="trilha"><i class="on"></i><i></i></div><span class="cap muted">1 de 2</span></div><div class="resumo"><span class="ib"><i data-lucide="ticket"></i></span><div class="grow"><p class="b2m">2 Inteira · Copa Maré Alta</p><p class="cap muted">R$ 63,00</p></div></div><div class="col g4" style="padding:8px 0"><p class="t1">Que bom te <span class="laranja">ver de novo</span></p><p class="b2 muted">Entre com a senha desta conta.</p></div><div class="conta"><span class="ini">J</span><span class="b2 em">julio.alves@email.com</span><span class="b2m laranja">Trocar</span></div><div class="input foco"><i data-lucide="lock"></i><span class="val">••••••••</span></div><p class="b2m laranja centro">Esqueci a senha</p><div class="ou">ou</div><div class="soc"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#000" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>Continuar com Apple</div><div class="soc"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.2-4.8 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Continuar com Google</div></div><div class="rodape"><button class="btn">Entrar</button></div></div></div></div></div></div>
+<div class="seta"></div>
+<div class="passo"><div class="passo-cab"><div class="passo-num">4</div><div class="passo-txt"><b>Pagar</b><span>Ponha o nome de cada pessoa, se quiser, e escolha Pix ou cartão. As entradas ficam guardadas por 30 minutos.</span></div></div><div class="browser-wrap cel"><div class="browser cel longo"><div class="browser-bar"><div class="url"><i data-lucide="lock"></i>desafiae.com/entrada/copa-mare-alta</div></div><div class="browser-body"><div class="pg"><div class="pg-topo"><img src="../img/logo-completa.png" alt="Desafiaê"><span class="abrir"><i data-lucide="smartphone"></i>Abrir no app</span></div><div class="pg-corpo com-rodape"><div class="etapas"><span class="voltar"><i data-lucide="arrow-left"></i></span><div class="trilha"><i class="on"></i><i class="on"></i></div><span class="cap muted">2 de 2</span></div><div class="resumo"><span class="ib"><i data-lucide="ticket"></i></span><div class="grow"><p class="b2m">2 Inteira · Copa Maré Alta</p><p class="cap muted">Sáb 19/12 e Dom 20/12</p></div></div><p class="b2m">Quem vai usar?</p><div class="nome-ent"><span class="cap muted">Entrada 1</span><div class="input"><span class="val">Marina Costa</span></div></div><div class="nome-ent"><span class="cap muted">Entrada 2</span><div class="input"><span class="ph">Nome (opcional)</span></div></div><div class="paga-tot"><div class="l"><p class="b2 muted">2 × Inteira</p><p class="b2">R$ 60,00</p></div><div class="l"><p class="b2 muted">Taxa de serviço (5%)</p><p class="b2">R$ 3,00</p></div><div class="l total"><p class="b2m">Total</p><p class="b2m">R$ 63,00</p></div></div><p class="b2m">Forma de pagamento</p><div class="opc-pag"><div class="on"><div class="topo-o"><i data-lucide="qr-code"></i><p class="b2m grow">Pix</p><span class="radio on"></span></div><p class="cap muted">Paga na hora pelo app do banco.</p></div><div><div class="topo-o"><i data-lucide="credit-card"></i><p class="b2m grow">Cartão</p><span class="radio"></span></div><p class="cap muted">Crédito, na página do Mercado Pago.</p></div></div></div><div class="rodape"><button class="btn"><i data-lucide="refresh-cw"></i>Gerar QR do Pix</button></div></div></div></div></div></div>
+<div class="seta"></div>
+<div class="passo"><div class="passo-cab"><div class="passo-num">5</div><div class="passo-txt"><b>Pix</b><span>Pague com o QR ou o copia e cola. A página troca sozinha quando o pagamento cai.</span></div></div><div class="browser-wrap cel"><div class="browser cel longo"><div class="browser-bar"><div class="url"><i data-lucide="lock"></i>desafiae.com/entrada/copa-mare-alta</div></div><div class="browser-body"><div class="pg"><div class="pg-topo"><img src="../img/logo-completa.png" alt="Desafiaê"><span class="abrir"><i data-lucide="smartphone"></i>Abrir no app</span></div><div class="pg-corpo "><div class="resumo"><span class="ib"><i data-lucide="ticket"></i></span><div class="grow"><p class="b2m">2 Inteira · Copa Maré Alta</p><p class="cap muted">R$ 63,00</p></div></div><div class="pix-box"><div class="qr"></div><p class="codigo muted">00020126580014br.gov.bcb.pix0136a1f4…5204000053039865406 63.00</p><button class="btn sec sm"><i data-lucide="copy"></i>Copiar código</button></div><div class="segura"><i data-lucide="clock"></i><span class="b2m">Guardamos suas entradas até 14:32</span></div><p class="cap muted" style="text-align:center">Assim que o banco confirmar, suas entradas aparecem aqui e no seu e-mail.</p></div></div></div></div></div></div>
+<div class="seta"></div>
+<div class="passo"><div class="passo-cab"><div class="passo-num">6</div><div class="passo-txt"><b>Suas entradas</b><span>Um QR por entrada. O e-mail leva o código de cada uma e o botão para abrir os QRs. "Enviar" manda a entrada para outra pessoa por WhatsApp ou e-mail.</span></div></div><div class="browser-wrap cel"><div class="browser cel longo"><div class="browser-bar"><div class="url"><i data-lucide="lock"></i>desafiae.com/entrada/copa-mare-alta</div></div><div class="browser-body"><div class="pg"><div class="pg-topo"><img src="../img/logo-completa.png" alt="Desafiaê"><span class="abrir"><i data-lucide="smartphone"></i>Abrir no app</span></div><div class="pg-corpo "><div class="col g4"><p class="t2">Entradas <span class="laranja">garantidas!</span></p><p class="b2 muted">Mandamos as 2 pra marina.costa@email.com.</p></div><div class="ingresso pub"><div class="marca"><img class="logo" src="../img/logo-completa.png" alt="Desafiaê"><span class="badge-lj">ENTRADA DO PÚBLICO</span></div><p class="b1m" style="margin-top:8px">Copa Maré Alta de Futevôlei</p><div class="campos"><div class="cp"><span class="cap">Entrada</span><span class="b2m">Inteira</span></div><div class="cp"><span class="cap">Vale</span><span class="b2m">Sáb e Dom</span></div></div><div class="perfura"><span class="meia"></span><span class="tracos"></span><span class="meia dir"></span></div><div class="campos"><div class="cp"><span class="cap">Nome</span><span class="b2m">Marina Costa</span></div><div class="cp"><span class="cap">Local</span><span class="b2m">Arena Maré Alta</span></div></div><div class="pago"><span class="bola"><i data-lucide="check"></i></span><span class="cap grow"><b class="b2m laranja">PAGO</b><span class="muted">&nbsp;&nbsp;|&nbsp;&nbsp;Entrada paga.</span></span></div><div class="qr-grande" style="margin-top:10px"><div class="qr"></div></div><p class="capm muted" style="text-align:center;letter-spacing:1px">EN-MARE-7K2Q</p></div><div class="row" style="gap:8px"><button class="btn sec sm"><i data-lucide="share-2"></i>Enviar</button><button class="btn sec sm"><i data-lucide="download"></i>Salvar</button></div><div class="tkts-dots"><i class="on"></i><i></i></div><div class="card escuro app-cta"><div class="grow col g8"><p class="b1m">Acompanhe pelo app</p><p class="cap" style="color:var(--text-inverse-muted)">Chaveamento, jogos por quadra, placar ao vivo e o bolão.</p><button class="btn sm inline" style="align-self:flex-start">Baixar o Desafiaê</button></div><img src="../img/mascote-desafio.png" alt=""></div></div></div></div></div></div></div>
+<div class="seta"></div>
+<div class="passo"><div class="passo-cab"><div class="passo-num">7</div><div class="passo-txt"><b>Pelo app</b><span>No torneio, o card da entrada aparece acima das categorias, e a compra abre numa folha. Quem já comprou vê "Suas entradas".</span></div></div><div class="phone longo"><div class="screen"><div class="screen-body com-abas"><div class="sh"><i data-lucide="arrow-left"></i><span class="t">Torneio</span><i data-lucide="share-2"></i></div><div class="hero" style="min-height:140px"><p class="t3">Copa Maré Alta de Futevôlei</p><p class="cap">19/12 – 20/12 · Arena Maré Alta · Florianópolis</p><span class="pill-esporte">Futevôlei</span></div><div class="card row" style="gap:12px"><span class="icb"><i data-lucide="ticket"></i></span><div class="grow col g4"><p class="b1m">Vai assistir?</p><p class="cap muted">Entrada a partir de R$ 15,75</p></div><button class="btn sm inline">Comprar</button></div><p class="sec-t">Categorias</p><div class="card cat-card"><div class="row"><div class="grow col g4"><p class="b1m">Dupla Open</p><p class="cap muted">Todos os níveis · 2º lote</p></div><div class="preco"><p class="b2m laranja">R$ 63,00</p></div><i data-lucide="chevron-right" class="chev"></i></div></div><div class="card cat-card"><div class="row"><div class="grow col g4"><p class="b1m">Dupla Mista</p><p class="cap muted">Níveis C e B</p></div><div class="preco"><p class="b2m laranja">R$ 63,00</p></div><i data-lucide="chevron-right" class="chev"></i></div></div><div class="tabbar" data-abas="jogador" data-ativa="esportes"></div></div></div></div></div>
+<div class="seta"></div>
+<div class="passo"><div class="passo-cab"><div class="passo-num">8</div><div class="passo-txt"><b>Entrada no app</b><span>Toque em "Suas entradas" para abrir o QR em tela cheia. Funciona sem internet.</span></div></div><div class="phone longo"><div class="screen"><div class="screen-body corpo12"><div class="sh"><i data-lucide="arrow-left"></i><span class="t">Suas entradas</span><i data-lucide="share-2"></i></div><div class="ingresso pub"><div class="marca"><img class="logo" src="../img/logo-completa.png" alt="Desafiaê"><span class="badge-lj">ENTRADA DO PÚBLICO</span></div><p class="b1m" style="margin-top:8px">Copa Maré Alta de Futevôlei</p><div class="campos"><div class="cp"><span class="cap">Entrada</span><span class="b2m">Inteira</span></div><div class="cp"><span class="cap">Vale</span><span class="b2m">Sáb e Dom</span></div></div><div class="perfura"><span class="meia"></span><span class="tracos"></span><span class="meia dir"></span></div><div class="campos"><div class="cp"><span class="cap">Nome</span><span class="b2m">Marina Costa</span></div><div class="cp"><span class="cap">Local</span><span class="b2m">Arena Maré Alta</span></div></div><div class="pago"><span class="bola"><i data-lucide="check"></i></span><span class="cap grow"><b class="b2m laranja">PAGO</b><span class="muted">&nbsp;&nbsp;|&nbsp;&nbsp;Entrada paga.</span></span></div><div class="qr-grande" style="margin-top:10px"><div class="qr"></div></div><p class="capm muted" style="text-align:center;letter-spacing:1px">EN-MARE-7K2Q</p></div><div class="tkts-dots"><i class="on"></i><i></i></div><p class="cap muted" style="text-align:center">Aumente o brilho da tela na portaria.</p></div></div></div></div>
+</div></section>
+
+<section class="trilho-fluxo web" data-plataforma="navegador"><div class="passos">
+<div class="passo web"><div class="passo-cab"><div class="passo-num">1</div><div class="passo-txt"><b>No computador</b><span>O torneio e os tipos ficam à esquerda; o resumo e o botão, sempre à vista, à direita.</span></div></div><div class="browser-wrap"><div class="browser longo"><div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>desafiae.com/entrada/copa-mare-alta</div></div><div class="browser-body coluna"><div class="pg"><div class="pg-topo"><img src="../img/logo-completa.png" alt="Desafiaê"><span class="abrir"><i data-lucide="smartphone"></i>Abrir no app</span></div><div class="pub-web"><div class="col g16"><div class="hero"><p class="t3">Copa Maré Alta de Futevôlei</p><p class="cap">19/12 – 20/12 · Arena Maré Alta · Florianópolis</p><span class="pill-esporte">Futevôlei</span></div><p class="b2 muted">Dois dias de futevôlei no Campeche. Jogos a partir das 8h, final no domingo às 16h.</p><p class="sec-t">Entrada do público</p><div class="qtd on"><div class="txt"><p class="b1m">Inteira</p><p class="cap muted">Sáb 19/12 e Dom 20/12</p><p class="b2m laranja">R$ 31,50</p></div><div class="stepper"><span class="icon-btn"><i data-lucide="minus"></i></span><b>2</b><span class="icon-btn"><i data-lucide="plus"></i></span></div></div><div class="qtd"><div class="txt"><p class="b1m">Meia-entrada</p><p class="cap muted">Leve o documento que dá direito à meia</p><p class="b2m laranja">R$ 15,75</p></div><div class="stepper"><span class="icon-btn"><i data-lucide="minus"></i></span><b>0</b><span class="icon-btn"><i data-lucide="plus"></i></span></div></div><div class="qtd esgotado"><div class="txt"><p class="b1m muted">Passaporte 2 dias</p><p class="cap muted">Sáb 19/12 e Dom 20/12</p></div><span class="tag neutro">Esgotado</span></div></div><div class="card col g16"><p class="t3">Resumo</p><div class="paga-tot"><div class="l"><p class="b2 muted">2 × Inteira</p><p class="b2">R$ 60,00</p></div><div class="l"><p class="b2 muted">Taxa de serviço (5%)</p><p class="b2">R$ 3,00</p></div><div class="l total"><p class="b2m">Total</p><p class="b2m">R$ 63,00</p></div></div><button class="btn">Comprar</button><p class="cap muted">Atletas inscritos não precisam de entrada.</p><p class="b2m laranja">Vai jogar? Inscreva-se</p></div></div></div></div></div></div></div>
+</div></section>
+
+<section class="duvidas">
+  <h2>Dúvidas comuns</h2>
+  <div class="lista">
+    <details><summary>Vou jogar o torneio. Preciso comprar?</summary><p>Não. Atleta inscrito entra com o próprio ingresso. Quem vai com você, sim, se a arena vende entrada.</p></details>
+    <details><summary>Comprei para os amigos. Como mando a entrada de cada um?</summary><p>Em "Suas entradas", toque em "Enviar" na entrada da pessoa e mande por WhatsApp ou e-mail, com o QR dela.</p></details>
+    <details><summary>Vou ficar sem internet na porta. O QR abre?</summary><p>No app, sim: a entrada fica guardada e abre sem internet. Pelo navegador, deixe a tela aberta ou tire um print antes.</p></details>
+    <details><summary>Desisti. Recebo de volta?</summary><p>Fale com a organização do torneio: só ela estorna, e só entrada que ainda não foi usada. Se o torneio for cancelado, a devolução é automática.</p></details>
+    <details><summary>Paguei o Pix depois dos 30 minutos. E agora?</summary><p>Se ainda tem entrada, a compra vale. Se esgotou, o dinheiro volta sozinho.</p></details>
+  </div>
+</section>
+
+<script src="../kit.js"></script>
+</body>
+</html>

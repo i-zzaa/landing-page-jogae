@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chat da equipe do torneio · Manual do Desafiaê</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../kit.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@1.28.0/dist/umd/lucide.min.js"></script>
+<style>
+  /* CSS só desta página, sempre com as variáveis do kit (peças de arena/torneio-organizador.html e arena/equipe-chat.html) */
+  .topo, .intro, .trilho-fluxo, .bloco-dec { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+  .screen-body.lista { padding: 0; gap: 0; }
+  .app-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 20px; min-height: 48px; }
+  .app-hdr .lado { min-width: 24px; display: flex; gap: 12px; align-items: center; justify-content: flex-end; }
+  .app-hdr .lado:first-child { justify-content: flex-start; }
+  .app-hdr .lado svg { width: 24px; height: 24px; }
+  .app-hdr .titulo { flex: 1; text-align: center; font: 600 18px/26px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app-hdr .titulo small { display: block; font: 400 12px/16px var(--font); color: var(--text-muted); }
+  .corpo { padding: 12px 20px 120px; display: flex; flex-direction: column; gap: 16px; }
+  .rodape { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 34px; display: flex; flex-direction: column; gap: 8px; background: var(--background); z-index: 3; }
+  .btn { font-weight: 500; }
+  .btn.sec { background: var(--surface); color: var(--primary); border: 1px solid var(--primary); }
+  .btn.mini { height: 36px; font-size: 14px; width: auto; padding: 0 14px; }
+  .btn.sec svg { width: 18px; height: 18px; }
+  .btn.novo { box-shadow: 0 0 0 3px var(--primary-tint); }
+  .sheet-veu { position: absolute; inset: 0; background: var(--overlay); z-index: 7; }
+  .folha-cal { position: absolute; left: 0; right: 0; bottom: 0; background: var(--background); border-radius: 20px 20px 0 0; padding: 20px 20px 40px; z-index: 8; display: flex; flex-direction: column; gap: 12px; }
+  .sheet-cab { display: flex; align-items: center; gap: 12px; }
+  .sheet-cab .grow { flex: 1; }
+  .sheet-cab > svg { width: 24px; height: 24px; }
+  .acao { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+  .sheet-cab + .acao { border-top: 0; }
+  .acao.novo { background: var(--primary-wash); margin: 0 -20px; padding: 12px 20px; }
+  .ac-ic { width: 40px; height: 40px; border-radius: 12px; background: var(--primary-wash); color: var(--primary); display: flex; align-items: center; justify-content: center; flex: none; }
+  .ac-ic svg { width: 20px; height: 20px; }
+  .tag.sem-ponto::before { display: none; }
+  .proposta { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--primary); color: #fff; font: 600 11px/16px var(--font); letter-spacing: .04em; text-transform: uppercase; margin-left: 6px; vertical-align: 2px; }
+  .bloco-dec { max-width: 1180px; margin: 0 auto 64px; }
+  .bloco-dec .card { display: grid; gap: 12px; } .bloco-dec ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 21px; } .bloco-dec em { font-style: normal; color: #777; }
+  @media (max-width: 600px) { .intro h1 { font-size: 26px; line-height: 34px; } }
+
+  /* equipe do torneio (de torneio-organizador) */
+  .papel-ic { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .papel-ic svg { width: 20px; height: 20px; }
+  .papel-ic.org { background: var(--secondary); color: var(--primary); }
+  .papel-ic.mod { background: var(--info-soft); color: var(--info); }
+  .secao-cab { display: flex; align-items: center; gap: 10px; }
+  .secao-cab .grow { display: flex; flex-direction: column; }
+  .pess { display: flex; align-items: center; gap: 10px; padding: 12px 0; }
+  .pess + .pess { border-top: 1px solid var(--border); }
+  .pess .nome { flex: 1; min-width: 0; }
+  .tag.org { color: #fff; background: var(--secondary); border-color: var(--secondary); }
+  .tag.mod { color: var(--info); background: var(--info-soft); border-color: #cfe0f1; }
+
+  /* conversas */
+  .filtros { display: flex; gap: 8px; overflow: hidden; padding: 0 20px 4px; }
+  .filtros .chip { flex: none; }
+  .conv { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--border); }
+  .conv .txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
+  .conv .txt p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .conv.novo { background: var(--primary-wash); }
+  .k-ic { width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; flex: none; }
+  .k-ic svg { width: 20px; height: 20px; }
+  .k-ic.staff { background: var(--secondary); color: var(--primary); }
+  .k-ic.cat { background: var(--accent-soft); color: var(--accent-dark, #9a6a00); }
+  .k-ic.match { background: var(--primary-soft); color: var(--primary); }
+  .nao-lida { min-width: 20px; height: 20px; border-radius: 10px; background: var(--primary); color: #fff; font: 600 11px/20px var(--font); text-align: center; padding: 0 6px; }
+
+  /* chat */
+  .msgs { display: grid; gap: 10px; padding: 0 16px; }
+  .msg { max-width: 80%; display: grid; gap: 2px; }
+  .msg .bal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px 16px 16px 4px; padding: 8px 12px; font: 400 14px/20px var(--font); }
+  .msg.eu { justify-self: end; } .msg.eu .bal { background: var(--primary); color: #fff; border-color: var(--primary); border-radius: 16px 16px 4px 16px; }
+  .msg .quem { font: 500 11px/14px var(--font); color: var(--text-muted); padding-left: 4px; display: flex; gap: 4px; align-items: center; }
+  .msg .quem svg { width: 12px; height: 12px; }
+  .msg .quem.org { color: var(--text); }
+  .sis { justify-self: center; font: 500 12px/16px var(--font); color: var(--text-muted); background: var(--surface-alt); border-radius: 999px; padding: 4px 12px; display: flex; gap: 6px; align-items: center; text-align: center; }
+  .sis svg { width: 14px; height: 14px; flex: none; }
+  .fixada { margin: 0 16px; border-radius: 14px; background: var(--secondary); color: #fff; padding: 12px 14px; display: grid; gap: 10px; }
+  .fixada .cab { display: flex; gap: 8px; align-items: center; font: 500 11px/14px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--text-inverse-muted); }
+  .fixada .cab svg { width: 14px; height: 14px; color: var(--primary); }
+  .fixada .t { font: 600 16px/22px var(--font); }
+  .fixada .d { font: 400 13px/18px var(--font); color: var(--text-inverse-muted); }
+  .fixada .vids { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .vid { border-radius: 10px; overflow: hidden; background: #2b2b2b; display: grid; }
+  .vid .cap-v { aspect-ratio: 9 / 10; background: linear-gradient(170deg, #f4b46b 0%, var(--primary) 55%, var(--primary-dark) 100%); display: grid; place-items: center; position: relative; }
+  .vid .cap-v.b { background: linear-gradient(170deg, #4b4b4b 0%, #1f1f1f 100%); }
+  .vid .play { width: 34px; height: 34px; border-radius: 17px; background: rgba(255,255,255,.92); display: grid; place-items: center; }
+  .vid .play svg { width: 16px; height: 16px; color: var(--primary); fill: var(--primary); }
+  .vid .dur { position: absolute; right: 6px; bottom: 6px; font: 500 10px/14px var(--font); background: rgba(0,0,0,.55); color: #fff; border-radius: 4px; padding: 0 4px; }
+  .vid .lg { padding: 6px 8px; font: 500 12px/16px var(--font); color: #fff; }
+  .fixada .lnk { display: flex; gap: 6px; align-items: center; font: 500 13px/18px var(--font); color: var(--primary); }
+  .fixada .lnk svg { width: 14px; height: 14px; }
+  .fixada.mini { grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 10px 12px; }
+  .fixada.mini > svg { width: 18px; height: 18px; color: var(--primary); }
+  .fixada.mini .chev { color: var(--text-inverse-muted); }
+  .campo-msg { display: flex; gap: 8px; align-items: center; padding: 10px 16px 30px; border-top: 1px solid var(--border); background: var(--surface); position: absolute; left: 0; right: 0; bottom: 0; }
+  .campo-msg .input { flex: 1; height: 40px; border-radius: 999px; }
+  .campo-msg .env { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); display: grid; place-items: center; color: #fff; }
+  .campo-msg .env svg { width: 18px; height: 18px; }
+  .fechado { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 20px 34px; border-top: 1px solid var(--border); background: var(--surface-alt); display: flex; gap: 10px; align-items: flex-start; }
+  .fechado svg { width: 18px; height: 18px; color: var(--text-muted); flex: none; margin-top: 1px; }
+
+  /* página pública de tutoriais (landing) */
+  .tut { padding: 20px; display: grid; gap: 16px; }
+  .tut .logo { height: 28px; }
+  .tut .vid-g { border-radius: 16px; overflow: hidden; background: #1f1f1f; display: grid; }
+  .tut .vid-g .cap-v { aspect-ratio: 9 / 12; }
+  .tut .vid-g .lg { padding: 10px 12px; display: grid; gap: 2px; color: #fff; }
+  .tut .vid-g .lg .cap { color: var(--text-inverse-muted); }
+  .url-cel { margin: 0 12px; height: 34px; border-radius: 10px; background: var(--surface-alt); display: flex; align-items: center; justify-content: center; gap: 6px; font: 400 12px/16px var(--font); color: var(--text-muted); }
+  .url-cel svg { width: 12px; height: 12px; }
+  .web-tut { padding: 40px 80px; display: grid; gap: 24px; width: 100%; overflow: hidden; }
+  .web-tut .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 900px; }
+  .web-tut .vid-g { border-radius: 16px; overflow: hidden; background: #1f1f1f; display: grid; grid-template-columns: 200px 1fr; }
+  .web-tut .vid-g .cap-v { aspect-ratio: 9 / 16; }
+  .web-tut .vid-g .lg { padding: 20px; display: grid; align-content: center; gap: 6px; color: #fff; }
+  .web-tut .vid-g .lg .b2 { color: var(--text-inverse-muted); }
+  .web-cols { display: grid; grid-template-columns: 1fr 380px; gap: 20px; align-items: start; }
+  .web .shell-conteudo .card { padding: 20px; }
+  .chat-web { background: var(--background); border: 1px solid var(--border); border-radius: 14px; display: grid; grid-template-rows: auto 1fr auto; height: 600px; overflow: hidden; }
+  .chat-web .cw-cab { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+  .chat-web .cw-corpo { padding: 12px 0; display: grid; gap: 12px; align-content: start; overflow: hidden; }
+  .chat-web .campo-msg { position: static; padding: 10px 12px; }
+</style>
+
+</head>
+<body>
+<header id="proto" data-lado="arena" data-fluxo="torneio-equipe-chat"></header>
+<section class="intro">
+  <div class="lado"></div>
+  <h1>Chat da equipe do torneio</h1>
+  <p>Cada torneio tem um chat só de quem trabalha nele: a gestão da arena, o organizador do torneio e os moderadores. A primeira mensagem, presa no topo, é o tutorial do árbitro, com os vídeos da mesa do placar e da tela de bloqueio.</p>
+  <ul class="regras">
+    <li>O chat nasce quando o primeiro organizador ou moderador aceita o convite. Quem sai da equipe perde o acesso na hora; quem entra depois vê o histórico.</li>
+    <li>O organizador do torneio escreve como "Organização", e a gestão, com o nome da arena.</li>
+    <li>O tutorial fica preso no topo e ninguém apaga. A seta recolhe numa linha só.</li>
+    <li>Tem tudo do chat da partida: enquete, reação, marcar com @, copiar e silenciar. A gestão e o organizador apagam mensagem e impedem alguém de escrever.</li>
+    <li>48h depois do fim do torneio, a escrita fecha e o chat é apagado.</li>
+    <li>Abre em Conversas, no filtro "Equipe", em "Equipe do torneio" e, no navegador, também na caixa de Mensagens. Vale em qualquer plano ativo.</li>
+  </ul>
+  <div class="plataforma"></div>
+</section>
+
+<section class="trilho-fluxo" data-plataforma="celular">
+  <div class="passos">
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Equipe do torneio</b><span>Assim que a primeira pessoa aceita o convite, aparece "Chat da equipe" embaixo da lista.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Equipe do torneio</span><span class="lado"></span></div>
+          <div class="corpo">
+            <div class="card col g8">
+              <div class="secao-cab"><span class="papel-ic org"><i data-lucide="briefcase"></i></span><div class="grow"><p class="b1m">Organizadores do torneio</p><p class="cap muted">Cuidam de tudo deste torneio, inclusive o dinheiro</p></div></div>
+              <div class="pess"><span class="avatar md">M</span><div class="nome"><p class="b1m">Marina Couto</p><p class="cap muted">Desde 12/11</p></div><i data-lucide="ellipsis" class="ic muted"></i></div>
+            </div>
+            <div class="card col g8">
+              <div class="secao-cab"><span class="papel-ic mod"><i data-lucide="shield-check"></i></span><div class="grow"><p class="b1m">Moderadores</p><p class="cap muted">Operam o jogo: placar, mesa e check-in</p></div></div>
+              <div class="pess"><span class="avatar md">P</span><div class="nome"><p class="b1m">Paula Siqueira</p><p class="cap muted">Desde 02/12</p></div><i data-lucide="ellipsis" class="ic muted"></i></div>
+              <div class="pess"><span class="avatar md">R</span><div class="nome"><p class="b1m">Rafael Lima</p><p class="cap muted">Desde 03/12</p></div><i data-lucide="ellipsis" class="ic muted"></i></div>
+              <div class="pess"><span class="avatar md">T</span><div class="nome"><p class="b1m">Tati Rocha</p><p class="cap" style="color:var(--warning)">Convite enviado · entra no chat ao aceitar</p></div><i data-lucide="ellipsis" class="ic muted"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="rodape">
+          <button class="btn sec novo"><i data-lucide="messages-square"></i>Chat da equipe</button>
+          <button class="btn"><i data-lucide="user-plus"></i>Adicionar pessoa</button>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>Conversas</b><span>Na lista de conversas, o filtro "Equipe" separa esses chats. Cada um tem o nome do torneio.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Conversas</span><span class="lado"></span></div>
+          <div class="filtros"><span class="chip">Todas</span><span class="chip on">Equipe</span><span class="chip">Partidas</span><span class="chip">Torneios</span><span class="chip">Desafios</span></div>
+          <div class="conv novo"><span class="k-ic staff"><i data-lucide="briefcase"></i></span><div class="txt"><p class="b1m">Equipe · Copa Desafiaê</p><p class="cap muted">Organização: Amanhã a Quadra 1 abre às 7h</p></div><div class="col g4" style="align-items:flex-end"><span class="cap muted">09:40</span><span class="nao-lida">3</span></div></div>
+          <div class="conv"><span class="k-ic staff"><i data-lucide="briefcase"></i></span><div class="txt"><p class="b1m">Equipe · Torneio de Verão</p><p class="cap muted">Tutorial do árbitro fixado</p></div><span class="cap muted">ontem</span></div>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">3</div>
+        <div class="passo-txt"><b>O chat, com o tutorial no topo</b><span>Toque num vídeo para abrir a página no navegador do celular. A seta recolhe o tutorial.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista" style="gap:12px;padding-bottom:90px">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Equipe · Copa Desafiaê<small>5 pessoas</small></span><span class="lado"><i data-lucide="ellipsis"></i></span></div>
+          <div class="fixada">
+            <div class="cab"><i data-lucide="pin"></i>Fixada · Desafiaê<i data-lucide="chevron-up" style="margin-left:auto;width:18px;height:18px;color:var(--text-inverse-muted)"></i></div>
+            <div><p class="t">Tutorial do árbitro</p><p class="d">Antes do primeiro jogo, assista como marcar o placar pela mesa e pela tela de bloqueio.</p></div>
+            <div class="vids">
+              <div class="vid"><div class="cap-v"><span class="play"><i data-lucide="play"></i></span><span class="dur">0:57</span></div><span class="lg">Mesa do placar</span></div>
+              <div class="vid"><div class="cap-v b"><span class="play"><i data-lucide="play"></i></span><span class="dur">0:38</span></div><span class="lg">Tela de bloqueio</span></div>
+            </div>
+            <span class="lnk"><i data-lucide="link"></i>desafiae.com/tutoriais/arbitro</span>
+          </div>
+          <div class="msgs">
+            <span class="sis"><i data-lucide="user-plus"></i>Paula Siqueira entrou na equipe</span>
+            <div class="msg"><span class="quem org"><i data-lucide="briefcase"></i>Organização</span><span class="bal">Amanhã a Quadra 1 abre às 7h. Quem pega a mesa dela?</span></div>
+            <div class="msg"><span class="quem">Paula Siqueira</span><span class="bal">Eu pego. Já vi o vídeo da tela de bloqueio.</span></div>
+            <span class="sis"><i data-lucide="git-fork"></i>Chaveamento publicado</span>
+            <div class="msg"><span class="quem">Arena Cerrado</span><span class="bal">As bolas ficam na recepção, peguem às 6h40.</span></div>
+          </div>
+        </div>
+        <div class="campo-msg"><i data-lucide="plus" style="width:22px;height:22px;color:var(--text-muted)"></i><div class="input"><span class="ph">Mensagem</span></div><span class="env"><i data-lucide="send"></i></span></div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">4</div>
+        <div class="passo-txt"><b>Chat encerrado</b><span>48h depois do fim do torneio, a escrita fecha e o chat é apagado.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista" style="gap:12px;padding-bottom:110px">
+          <div class="app-hdr"><span class="lado"><i data-lucide="arrow-left"></i></span><span class="titulo">Equipe · Copa Desafiaê<small>Encerrado</small></span><span class="lado"><i data-lucide="ellipsis"></i></span></div>
+          <div class="fixada mini"><i data-lucide="pin"></i><div><p class="b2m">Tutorial do árbitro</p><p class="cap" style="color:var(--text-inverse-muted)">Mesa do placar · Tela de bloqueio</p></div><i data-lucide="chevron-right" class="chev"></i></div>
+          <div class="msgs">
+            <div class="msg"><span class="quem">Rafael Lima</span><span class="bal">Final da Quadra 2 lançada, 18 x 15.</span></div>
+            <div class="msg"><span class="quem org"><i data-lucide="briefcase"></i>Organização</span><span class="bal">Valeu, pessoal! Fotos do pódio já estão no app.</span></div>
+            <span class="sis"><i data-lucide="flag"></i>Torneio encerrado</span>
+          </div>
+        </div>
+        <div class="fechado"><i data-lucide="lock"></i><p class="b2 muted">Chat encerrado. Ele fecha 48h depois do fim do torneio e é apagado em seguida.</p></div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">5</div>
+        <div class="passo-txt"><b>A página dos tutoriais</b><span>A página abre sem login, e os vídeos tocam ali mesmo. O mesmo link serve para todos os torneios.</span></div>
+      </div>
+      <div class="phone longo"><div class="screen">
+        <div class="screen-body lista">
+          <div class="url-cel"><i data-lucide="lock"></i>desafiae.com/tutoriais/arbitro</div>
+          <div class="tut">
+            <img class="logo" src="../img/logo-completa.png" alt="Desafiaê">
+            <div class="col g4"><p class="t2">Tutorial do árbitro</p><p class="b2 muted">Dois vídeos curtos pra marcar o placar do torneio sem erro.</p></div>
+            <div class="vid-g"><div class="cap-v vid" style="border-radius:0;aspect-ratio:9/6;display:grid;place-items:center;background:linear-gradient(170deg,#f4b46b 0%,var(--primary) 55%,var(--primary-dark) 100%)"><span class="play" style="width:48px;height:48px;border-radius:24px;background:rgba(255,255,255,.92);display:grid;place-items:center"><i data-lucide="play" style="width:22px;height:22px;color:var(--primary);fill:var(--primary)"></i></span></div><div class="lg"><p class="b1m">Mesa do placar</p><p class="cap">57 s · ponto, desfazer, fim de jogo e chave</p></div></div>
+            <div class="vid-g"><div class="cap-v vid" style="border-radius:0;aspect-ratio:9/6;display:grid;place-items:center;background:linear-gradient(170deg,#4b4b4b 0%,#1f1f1f 100%)"><span style="width:48px;height:48px;border-radius:24px;background:rgba(255,255,255,.92);display:grid;place-items:center"><i data-lucide="play" style="width:22px;height:22px;color:var(--primary);fill:var(--primary)"></i></span></div><div class="lg"><p class="b1m">Tela de bloqueio</p><p class="cap">38 s · marcar com o celular bloqueado</p></div></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+</div></section>
+
+<section class="trilho-fluxo web" data-plataforma="navegador">
+  <div class="passos">
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">1</div>
+        <div class="passo-txt"><b>Equipe do torneio com o chat ao lado</b><span>No computador, a página da equipe do torneio tem o chat à direita. Ele também aparece na caixa de Mensagens.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser">
+        <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>desafiae.com/arena-tournament-moderators/…</div></div>
+        <div class="browser-body">
+          <div class="shell" data-area="competicoes" data-item="Torneios"><div class="shell-conteudo">
+            <div class="painel-cab"><div class="textos"><p class="t1">Equipe do torneio</p><p class="b2 muted">Copa Desafiaê · 1 organizador · 3 moderadores</p></div><button class="btn mini" style="height:44px;padding:0 18px"><i data-lucide="user-plus"></i>Adicionar pessoa</button></div>
+            <div class="web-cols">
+              <div class="col g12">
+                <div class="card col g8">
+                  <div class="secao-cab"><span class="papel-ic org"><i data-lucide="briefcase"></i></span><div class="grow"><p class="b1m">Organizadores do torneio</p><p class="cap muted">Cuidam de tudo deste torneio, inclusive o dinheiro</p></div></div>
+                  <div class="pess"><span class="avatar md">M</span><div class="nome"><p class="b1m">Marina Couto</p><p class="cap muted">Desde 12/11</p></div></div>
+                </div>
+                <div class="card col g8">
+                  <div class="secao-cab"><span class="papel-ic mod"><i data-lucide="shield-check"></i></span><div class="grow"><p class="b1m">Moderadores</p><p class="cap muted">Operam o jogo: placar, mesa e check-in</p></div></div>
+                  <div class="pess"><span class="avatar md">P</span><div class="nome"><p class="b1m">Paula Siqueira</p><p class="cap muted">Desde 02/12</p></div></div>
+                  <div class="pess"><span class="avatar md">R</span><div class="nome"><p class="b1m">Rafael Lima</p><p class="cap muted">Desde 03/12</p></div></div>
+                  <div class="pess"><span class="avatar md">T</span><div class="nome"><p class="b1m">Tati Rocha</p><p class="cap" style="color:var(--warning)">Convite enviado</p></div></div>
+                </div>
+              </div>
+              <div class="chat-web">
+                <div class="cw-cab"><span class="k-ic staff" style="width:36px;height:36px"><i data-lucide="briefcase"></i></span><div class="grow"><p class="b1m">Chat da equipe</p><p class="cap muted">5 pessoas</p></div><i data-lucide="ellipsis" class="ic muted"></i></div>
+                <div class="cw-corpo">
+                  <div class="fixada">
+                    <div class="cab"><i data-lucide="pin"></i>Fixada · Desafiaê</div>
+                    <div><p class="t">Tutorial do árbitro</p><p class="d">Mesa do placar e tela de bloqueio.</p></div>
+                    <span class="lnk"><i data-lucide="external-link"></i>desafiae.com/tutoriais/arbitro</span>
+                  </div>
+                  <div class="msgs">
+                    <span class="sis"><i data-lucide="user-plus"></i>Paula Siqueira entrou na equipe</span>
+                    <div class="msg"><span class="quem org"><i data-lucide="briefcase"></i>Organização</span><span class="bal">Amanhã a Quadra 1 abre às 7h. Quem pega a mesa dela?</span></div>
+                    <div class="msg"><span class="quem">Paula Siqueira</span><span class="bal">Eu pego.</span></div>
+                    <div class="msg eu"><span class="bal">As bolas ficam na recepção, peguem às 6h40.</span></div>
+                  </div>
+                </div>
+                <div class="campo-msg"><div class="input"><span class="ph">Mensagem</span></div><span class="env"><i data-lucide="send"></i></span></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+<div class="seta"></div>
+<div class="passo">
+      <div class="passo-cab"><div class="passo-num">2</div>
+        <div class="passo-txt"><b>A página dos tutoriais no computador</b><span>Os vídeos ficam lado a lado, cada um com o que ensina.</span></div>
+      </div>
+      <div class="browser-wrap"><div class="browser">
+        <div class="browser-bar"><div class="luzes"><i></i><i></i><i></i></div><div class="url"><i data-lucide="lock"></i>desafiae.com/tutoriais/arbitro</div></div>
+        <div class="browser-body">
+          <div class="web-tut">
+            <img src="../img/logo-completa.png" alt="Desafiaê" style="height:34px">
+            <div class="col g4"><p class="t1">Tutorial do árbitro</p><p class="b1 muted">Dois vídeos curtos pra marcar o placar do torneio sem erro.</p></div>
+            <div class="cols">
+              <div class="vid-g"><div class="cap-v vid" style="border-radius:0;display:grid;place-items:center;background:linear-gradient(170deg,#f4b46b 0%,var(--primary) 55%,var(--primary-dark) 100%)"><span style="width:52px;height:52px;border-radius:26px;background:rgba(255,255,255,.92);display:grid;place-items:center"><i data-lucide="play" style="width:22px;height:22px;color:var(--primary);fill:var(--primary)"></i></span></div><div class="lg"><p class="t3">Mesa do placar</p><p class="b2">57 s · marcar ponto, desfazer, fechar o jogo e ver a chave andar.</p></div></div>
+              <div class="vid-g"><div class="cap-v vid" style="border-radius:0;display:grid;place-items:center;background:linear-gradient(170deg,#4b4b4b 0%,#1f1f1f 100%)"><span style="width:52px;height:52px;border-radius:26px;background:rgba(255,255,255,.92);display:grid;place-items:center"><i data-lucide="play" style="width:22px;height:22px;color:var(--primary);fill:var(--primary)"></i></span></div><div class="lg"><p class="t3">Tela de bloqueio</p><p class="b2">38 s · marcar o placar com o celular bloqueado, sem abrir o app.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+</div></section>
+
+<section class="duvidas">
+  <h2>Dúvidas comuns</h2>
+  <div class="lista">
+    <details><summary>Não vejo o chat no meu torneio. Por quê?</summary><p>Ele só nasce quando alguém da equipe do torneio aceita o convite. Sem organizador nem moderador, não há chat.</p></details>
+    <details><summary>Os atletas veem essa conversa?</summary><p>Não. É só de quem trabalha no torneio. Os atletas conversam no chat da categoria.</p></details>
+    <details><summary>Quero guardar o que foi combinado. Dá?</summary><p>Copie o que precisar antes: o chat é apagado 48h depois do fim do torneio.</p></details>
+    <details><summary>Preciso mandar os vídeos para os árbitros?</summary><p>Não. O link desafiae.com/tutoriais/arbitro já vem preso no topo do chat.</p></details>
+  </div>
+</section>
+
+<script src="../kit.js"></script>
+</body>
+</html>
