@@ -74,7 +74,7 @@
       <div class="container">
         <span class="eyebrow"><span class="dot"></span> Como funciona</span>
         <h1>Regras do Desafiaê</h1>
-        <p class="legal-meta">Última atualização: novembro de 2026</p>
+        <p class="legal-meta">Última atualização: dezembro de 2026</p>
         <p class="legal-intro" style="margin-top:16px">Tudo o que o app aplica em torneios, partidas, desafios, aulas e reservas de quadra: quem pode fazer o quê, como o placar é lançado, como a pontuação é calculada e o que acontece quando um prazo passa.</p>
         <div class="rules-tabs" role="tablist" aria-label="Regras">
           <button class="rules-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="torneios" data-tab="torneios">Torneios</button>
@@ -100,8 +100,8 @@
         <article class="legal-section">
           <h2><span>01</span>Formatos</h2>
           <ul class="rule-list">
-            <li><b>Eliminação simples (mata-mata):</b> a ordem das equipes é sorteada. Quando o número de equipes não fecha a chave, algumas passam direto para a rodada seguinte.</li>
-            <li><b>Dupla eliminação:</b> a ordem das equipes é sorteada e todas começam na chave principal. Quem perde cai na repescagem e continua no torneio; quem perde de novo está fora, então cada equipe joga pelo menos 2 partidas. A grande final é em jogo único, entre a equipe invicta da chave principal e a campeã da repescagem. Não há disputa de 3º lugar: o 3º é quem perde a final da repescagem e o 4º quem perde a rodada anterior. Precisa de pelo menos 4 equipes.</li>
+            <li><b>Eliminação simples (mata-mata):</b> a ordem das equipes é sorteada. Com 7 equipes ou mais, <b>todas jogam a 1ª rodada</b>: se o número for ímpar, quem sobra no sorteio joga na rodada seguinte. Com 5 ou 6, algumas passam direto para a semifinal.</li>
+            <li><b>Dupla eliminação:</b> a ordem das equipes é sorteada e todas começam na chave principal. Quem perde cai na repescagem e continua no torneio; quem perde de novo está fora, então cada equipe joga pelo menos 2 partidas. Todas jogam a 1ª rodada; com número ímpar, quem sobra no sorteio joga na rodada seguinte. A chave principal joga até sobrarem 2 equipes invictas, e a repescagem até sobrarem 2. Aí vem a <b>semifinal cruzada</b>: cada invicta enfrenta uma equipe da repescagem do outro lado da chave. Quem vence vai pra final; quem perde joga a disputa de 3º lugar. Com 4 equipes não há repescagem: quem perde a 1ª rodada vai direto pra semifinal. Precisa de pelo menos 4 equipes.</li>
             <li><b>Grupos + eliminação:</b> as equipes são sorteadas nos grupos, que ficam do mesmo tamanho ou com 1 equipe de diferença. Cada grupo joga em turno único e os melhores colocados de cada grupo seguem para o mata-mata, onde o 1º de um grupo enfrenta o 2º de outro. Classificados por grupo precisa ser menor que o menor grupo, e não pode haver mais grupos que equipes. Equipe sozinha no grupo é classificada direto.</li>
             <li><b>Todos contra todos:</b> cada equipe enfrenta todas as outras, no número de turnos definido pela arena. No returno, os mandos se invertem.</li>
             <li><b>Pontos corridos:</b> liga com pontuação por vitória definida pela arena; vence quem terminar em 1º na classificação. Turnos é opcional: 1 se ficar vazio, 2 para ida e volta, com os mandos invertidos no returno.</li>
@@ -164,15 +164,24 @@
             <li><b>Procurando parceiro:</b> quem vai se inscrever numa categoria de equipe fixa já vê as equipes com vaga em que pode jogar, primeiro as que completam o seu lado. Pedir para entrar é <b>pagar a sua inscrição na hora</b>: o pedido só chega ao capitão quando o pagamento cai. Aceito, você entra na equipe com o seu pagamento; recusado ou sem resposta em 24h, você <b>continua inscrito</b>, aparece para quem procura parceiro e pode pedir em outra equipe sem pagar de novo. Um pedido por vez. O capitão escolhe se a equipe dele aparece na lista. No navegador, a lista fica no passo "Quem joga com você?".</li>
             <li>Até o chaveamento, o capitão pode <b>tirar um integrante</b> (ou cancelar um convite) e <b>passar a capitania</b> para um integrante confirmado. Qualquer integrante pode <b>sair da equipe</b>; se quem sai é o capitão, a capitania passa para o confirmado mais antigo, e sem ninguém a equipe é desfeita.</li>
             <li>A organização (arena e organizador do torneio) pode <b>substituir um atleta</b> confirmado até o primeiro jogo da equipe começar, mesmo com a chave pronta. Quem entra já fica confirmado e herda a vaga: pagamento, lote, uniforme e aprovação. Quem sai não recebe estorno, o acerto é entre os dois. Se a inscrição foi paga pelo app e quem entrou sair com estorno, o dinheiro volta pra conta que pagou.</li>
+            <li>A organização pode <b>travar a saída dos atletas</b> no torneio. Travada, quem está confirmado numa equipe não sai nem cancela a inscrição pelo app, o capitão não tira o parceiro e quem já tem dupla não troca de equipe: só a organização tira ou move, com o estorno de sempre. Vale também depois do chaveamento. Quem está sozinho na equipe ainda pode entrar em outra, e convite pendente continua podendo ser recusado.</li>
+            <li>A organização escolhe se quem sai da equipe (ou é tirado pelo capitão) recebe o <b>estorno</b> e <b>até que dia</b>; sem data, vale até o chaveamento. Desligado ou depois da data, o atleta ainda sai, mas <b>sem estorno</b>: o valor fica com a organização. A organização tirando, a categoria ou o torneio cancelado sempre estornam.</li>
             <li>A equipe tem um número máximo de atletas definido pela categoria. Convites e pedidos pendentes também contam.</li>
             <li>Depois que o chaveamento é gerado, não entram novas equipes e atletas confirmados não podem sair.</li>
-            <li>A categoria escolhe como as equipes se formam: <b>equipe fixa</b> (o capitão monta e convida) ou <b>sorteio</b>.</li>
+            <li>A categoria escolhe como as equipes se formam: <b>equipe fixa</b> (o capitão monta e convida), <b>sorteio</b> ou <b>rotativo</b>.</li>
             <li>No <b>sorteio</b>, cada atleta se inscreve sozinho, paga a própria inscrição e a arena aprova cada um. Ninguém convida nem pede para entrar.</li>
             <li>As equipes são <b>sorteadas ao gerar o chaveamento</b>, no mesmo passo, com quem pagou e foi aprovado, no tamanho de equipe da categoria (dupla, trio, time). O check-in não entra no sorteio.</li>
             <li>O sorteio <b>equilibra o nível</b> da modalidade: o mais forte joga com o mais fraco, e quem não tem nível conta como o nível do meio. Na categoria mista, toda equipe tem uma mulher e um homem.</li>
+            <li>Na <b>dupla</b> de futevôlei, vôlei de praia, beach tennis, padel e pickleball, o sorteio põe <b>um da direita e um da esquerda</b>, pelo lado que cada atleta marcou no perfil. Quem joga dos dois lados (ou não marcou) completa o lado que falta; dois do mesmo lado só jogam juntos quando falta gente de um lado. No vôlei de praia, depois do lado, o sorteio forma <b>um bloqueador com um defensor</b>.</li>
+            <li>Na equipe de <b>3 ou mais</b> de futebol, society, futsal, handebol, vôlei de quadra e basquete, entra a <b>posição</b> que cada atleta marcou no perfil: um goleiro para cada equipe (no vôlei de quadra, um levantador e um líbero; no basquete, um pivô), e quem sobra dessa posição vai para equipes diferentes. Na mista, isso nunca tira a mulher ou o homem de uma equipe. O sorteio só dá preferência: nunca trava o chaveamento.</li>
+            <li>Na dupla por sorteio (fora do misto), a categoria pode <b>sortear por listas</b>: cada dupla sai com um atleta de cada lista, o mais forte de uma com o mais fraco da outra. As listas são <b>Direita e Esquerda</b> (a lista vem do lado marcado no perfil, nas modalidades de dupla) ou têm o nome que a arena escolher.</li>
+            <li>A arena decide quem põe o atleta na lista: a organização ou o próprio atleta, ao se inscrever. Nos dois casos <b>a organização troca qualquer inscrito até o sorteio</b>. Sem lista, o sorteio não sai; se uma lista tiver mais gente, sobra quem se inscreveu por último nela.</li>
             <li>Se os inscritos não fecham as equipes, <b>sobra quem se inscreveu por último</b> (na mista, o último do gênero que sobra) e o chaveamento só sai depois que a arena resolve: remove a inscrição, com estorno de quem pagou pelo app, ou espera mais inscritos.</li>
             <li>Na equipe sorteada, o capitão é quem se inscreveu primeiro e o nome é automático ("Bia e Léo"). Cada atleta recebe um aviso com quem vai jogar.</li>
             <li>A forma das equipes só muda enquanto a categoria não tem inscrito. O desafio entre arenas não tem sorteio.</li>
+            <li>No <b>rotativo</b> (só dupla), cada atleta se inscreve e paga uma vez e a categoria tem de <b>2 a 6 etapas</b>. Em cada etapa as duplas são <b>sorteadas de novo</b> e jogam uma chave comum, no formato da categoria. A arena escolhe como o atleta pontua (vitórias, pontos feitos ou colocação na etapa), se o parceiro pode repetir, se o sorteio equilibra o nível, a ordem do desempate e o tamanho do pódio.</li>
+            <li>A etapa 1 sai ao gerar o chaveamento, com quem pagou e foi aprovado (número ímpar trava). A <b>etapa seguinte só é sorteada depois que a anterior termina</b>, com os mesmos atletas: ninguém entra nem sai depois da etapa 1. Sem repetir parceiro, cabem no máximo (atletas − 1) etapas; no misto, uma por homem.</li>
+            <li>No rotativo o <b>ranking é por atleta</b>: cada vitória da dupla conta para os dois (folga não conta), e o pódio mostra atletas. O link ao vivo mostra as etapas e o ranking por atleta. Por enquanto a categoria rotativa não pontua na temporada.</li>
           </ul>
           <h3>Inscrição pelo navegador, sem o app</h3>
           <ul class="rule-list">
@@ -202,11 +211,13 @@
             <li><b>Todos pagam:</b> a equipe confirma quando não há convites pendentes, tem o mínimo de atletas e todos os confirmados pagaram.</li>
             <li><b>Categoria gratuita:</b> todo atleta confirmado conta como pago. Categoria nova sempre tem taxa de inscrição — as gratuitas criadas antes dessa mudança seguem valendo.</li>
           </ul>
-          <p>Completa e paga, a inscrição <b>espera a aprovação</b> da arena ou de um moderador: só equipe aprovada fica confirmada e entra no chaveamento. Se a formação mudar depois da aprovação (alguém sai, é tirado ou entra), ela volta a esperar. Assim que a equipe fica esperando, a gestão da arena (dono, administrador e gerente) recebe um aviso, e o toque abre a equipe já com o botão de aprovar. No desafio entre arenas não há essa etapa, porque quem monta as equipes já é a arena.</p>
+          <p>Completa e paga, a inscrição <b>espera a aprovação</b> da arena ou do organizador do torneio: só equipe aprovada fica confirmada e entra no chaveamento. Se a formação mudar depois da aprovação (alguém sai, é tirado ou entra), ela volta a esperar; substituir um atleta não tira a aprovação. Assim que a equipe fica esperando, a gestão da arena (dono, administrador e gerente) e o organizador do torneio recebem um aviso, e o toque abre a equipe já com o botão de aprovar. No desafio entre arenas não há essa etapa, porque quem monta as equipes já é a arena.</p>
           <p>Quem pagou a inscrição em dinheiro ou Pix direto para a arena pode ser marcado pela organização como <b>"pagou por fora"</b>: conta como pago, mas fica fora do valor recebido no app e não tem estorno automático. A inscrição de <b>cortesia</b> (patrocinador, convidado) é um "pagou por fora" de valor zero: aparece como "Cortesia" e não soma no resultado do torneio.</p>
-          <p>Montando a equipe, a organização acha o atleta pelo nome ou pelo e-mail, ou cadastra quem ainda não tem conta (nome, e-mail, gênero e nível). O atleta cadastrado pela organização já entra confirmado e tem 30 minutos para pagar: a organização gera o Pix ou marca "pagou por fora". A organização escolhe entre <b>inscrever direto</b> (todos já entram confirmados, inclusive quem tem conta, e a equipe pode ser só de atletas cadastrados na hora) ou <b>enviar convite</b> (quem tem conta aceita antes de entrar).</p>
-          <p>Quem pagou e <b>sai da equipe por conta própria</b> tem 30 minutos para entrar em outra equipe da mesma categoria: o <b>pagamento vai junto</b> e ninguém paga de novo. Passado esse tempo, ou se a pessoa foi tirada da equipe, o estorno sai automaticamente.</p>
-          <p>Até o chaveamento, a arena ou um moderador pode <b>remover uma equipe</b>; quem está nela é avisado. Quem pagou pelo app recebe o <b>estorno automático</b> no Pix ou cartão, e o mesmo vale para quem sai da equipe ou é tirado dela.</p>
+          <p>Montando a equipe, a organização acha o atleta pelo nome ou pelo e-mail, ou cadastra quem ainda não tem conta (nome, e-mail, gênero e nível). Se o atleta não tem e-mail, a conta nasce com um <b>e-mail do Desafiaê</b>, e ele não recebe aviso por e-mail. O atleta cadastrado pela organização já entra confirmado e tem 30 minutos para pagar: a organização gera o Pix ou marca "pagou por fora". A organização escolhe entre <b>inscrever direto</b> (todos já entram confirmados, inclusive quem tem conta, e a equipe pode ser só de atletas cadastrados na hora) ou <b>enviar convite</b> (quem tem conta aceita antes de entrar). Também dá pra <b>convocar pela tela Inscritos</b>, escolhendo a categoria: na de sorteio entra um atleta só, na de equipe fixa a equipe inteira.</p>
+          <p>A organização baixa a <b>lista de inscritos em PDF</b>, por categoria: atletas em ordem alfabética com equipe, pagamento, uniforme e check-in. A lista não traz telefone nem e-mail.</p>
+          <p>Na <b>equipe fixa</b>, quando a dupla fica completa e todo mundo pagou, cada atleta recebe <b>"Sua dupla fechou"</b> ("Sua equipe fechou" de 3 pra cima) e vê a mesma tela da dupla sorteada, com os dois lado a lado. O compartilhar abre o "Postar que vou jogar", com o story da dupla e os outros modelos (cartaz, capa, foto da dupla e contagem), pro Stories, WhatsApp ou link. O aviso sai uma vez por equipe; quem não tocou nele vê a tela na primeira vez que abre a equipe. A prova de corrida fica de fora.</p>
+          <p>Quem pagou e <b>sai da equipe por conta própria</b> tem 30 minutos para entrar em outra equipe da mesma categoria: o <b>pagamento vai junto</b> e ninguém paga de novo. Passado esse tempo, vale a regra de estorno do torneio, e ela também vale para quem é tirado pelo capitão. Se foi a organização que tirou, o estorno sai automaticamente.</p>
+          <p>Até o chaveamento, a arena ou o organizador do torneio pode <b>remover uma equipe</b>; quem está nela é avisado. Quem pagou pelo app recebe o <b>estorno automático</b> no Pix ou cartão, e o mesmo vale para quem é tirado dela pela organização. Para quem sai por conta própria, vale a regra de estorno do torneio.</p>
           <p>Toda categoria de torneio tem <b>taxa de inscrição</b>, e a arena organizadora precisa ter a conta do Mercado Pago conectada para publicar: é por ela que o dinheiro da inscrição entra.</p>
           <p>O pagamento da inscrição é feito dentro do app ou na página de inscrição do navegador, depois de aceitar o convite, por <b>Pix</b> ou <b>cartão</b>. Taxas, reembolsos e condições são definidos por cada arena (veja os <a href="/termos">Termos de Uso</a>).</p>
           <p>Em cada categoria a arena escolhe quem paga a taxa de serviço do Desafiaê: ela pode <b>absorver</b> a taxa, e o atleta paga só o valor da inscrição, ou <b>repassar</b>, e o valor mostrado no app já vem com a taxa somada — nesse caso a arena recebe a inscrição cheia. O preço que aparece na categoria é sempre o que o atleta vai pagar.</p>
@@ -217,7 +228,9 @@
             <li><b>Adicionar e já pagar:</b> quem monta a equipe adiciona o parceiro pelo nome (quem tem conta) ou, sem conta, com nome, e-mail, gênero e nível; a conta nasce com esse e-mail. Pagando a inscrição dele, ele <b>entra direto</b> na equipe, sem precisar aceitar, e recebe um aviso.</li>
             <li><b>Uniforme:</b> se o parceiro ainda não escolheu, quem paga escolhe por ele. Ele pode trocar até o prazo do uniforme.</li>
             <li><b>Quem pode entrar:</b> o parceiro passa pelas mesmas regras da categoria (nível, gênero, idade) e não pode estar em outra equipe dela. Enquanto alguém tem um Pix ou cartão aberto pagando a inscrição de outra pessoa, ela não abre outro pagamento.</li>
-            <li><b>Se o parceiro sair:</b> ele pode sair até o chaveamento. A parte dele (inscrição e taxa) volta para quem pagou, e a inscrição de quem pagou continua paga. O pagamento feito por outra pessoa não vai junto para outra equipe.</li>
+            <li><b>Se o parceiro sair:</b> ele pode sair até o chaveamento. Quando a saída tem estorno, a parte dele (inscrição e taxa) volta para quem pagou, e a inscrição de quem pagou continua paga. O pagamento feito por outra pessoa não vai junto para outra equipe.</li>
+            <li><b>Desconto no pagamento casado:</b> a arena pode dar, na categoria, um desconto de 1% a 50% em cada inscrição quando uma pessoa paga a dela e a de mais alguém da equipe num pagamento só. O desconto sai do que a arena recebe; a taxa de serviço é calculada sobre o valor cheio. Vale sobre o lote de cada atleta e só na equipe fixa. Se o parceiro sair, a parte que volta já vem com desconto. Quando a arena não cadastra desconto, nada disso aparece.</li>
+            <li><b>Desconto por tempo limitado:</b> a arena pode dar, na categoria, de 1% a 50% de desconto até uma data e hora. Ela liga, muda, prorroga ou encerra quando quiser, mesmo com inscritos. Vale o desconto do momento em que o Pix ou o cartão é aberto (o Pix aberto com desconto vale até vencer), e quem já pagou o valor cheio não recebe a diferença. Com o desconto casado, primeiro entra o por tempo e o casado vem sobre o que sobrou. Os dois saem do que a arena recebe; a taxa do Desafiaê continua sobre o valor cheio.</li>
             <li><b>Se algo mudar antes de o pagamento cair</b> (alguém saiu, já tinha pago ou não pode jogar a categoria), o pagamento inteiro é devolvido e quem pagou é avisado.</li>
           </ul>
           <h3>Ingresso por lote</h3>
@@ -246,10 +259,27 @@
             <li>A arena vê o pedido com o total por modelo e tamanho de quem já pagou, e pode lembrar quem ainda não escolheu (um aviso a cada 6 horas).</li>
             <li>A organização pode deixar uma <b>observação no pedido</b>, como a troca de modelo de um atleta. Ela sai no fim da lista, no arquivo baixado e no pedido copiado.</li>
           </ul>
+          <h3>Postar que vou jogar</h3>
+          <p>Com a inscrição paga, você posta um <b>story</b> com a sua equipe, o torneio e a categoria, logo depois de pagar ou pela tela da equipe, até o dia do jogo. Vale em qualquer plano.</p>
+          <ul class="rule-list">
+            <li>São quatro modelos: o <b>cartaz</b> (o torneio, a categoria com a premiação e cada um com a foto, o nível e a posição), a <b>capa do torneio</b>, uma <b>foto da sua galeria</b> (ela não sai do aparelho) e a <b>contagem regressiva</b>, que vira "É hoje" no dia do jogo.</li>
+            <li>No cartaz aparece a equipe inteira até 12 pessoas; acima disso, 11 fotos e "+N". Nos outros modelos, até 3 pessoas o story mostra a foto e o nome de cada uma; acima disso, 2 fotos, "+N" e o nome da equipe.</li>
+            <li>No primeiro post dá para <b>avisar o resto da equipe</b>. Cada integrante que pagou recebe um aviso só por torneio, e quem já postou não é avisado.</li>
+            <li>No torneio por sorteio, antes do chaveamento o story sai só com você; depois do sorteio, com a equipe sorteada.</li>
+            <li>O link leva quem recebe direto para a sua equipe no link ao vivo, com Seguir e o bolão. Torneio privado (desafio entre arenas) sai sem link.</li>
+          </ul>
+          <h3>Vídeo de divulgação</h3>
+          <p>Todo torneio publicado ganha um <b>vídeo de "como se inscrever"</b> em formato de story, com a capa, as datas, o valor, as categorias e a premiação dele, pra organização baixar e postar. O mesmo vale para o desafio de missões aberto, com as missões, a pontuação e os prêmios.</p>
+          <ul>
+            <li>Sai alguns minutos depois de publicar, e a gestão da arena (e o organizador do torneio) recebe um aviso. Fica no card <b>Vídeo de divulgação</b> do Gerenciar torneio, com o botão de compartilhar.</li>
+            <li>Mudou a capa, o nome, a data, o valor ou as categorias, o vídeo é <b>refeito sozinho</b>; o anterior continua disponível até o novo sair.</li>
+            <li>Vem ligado. Quem não quiser desliga no próprio card, a qualquer hora.</li>
+            <li>Torneio com categoria por sorteio, prova de corrida e desafio entre arenas não têm o vídeo.</li>
+          </ul>
           <h3>Patrocínios e despesas</h3>
           <p>No Gerenciar torneio, a arena lança o <b>patrocínio</b> que entrou e as <b>despesas</b> do evento (troféu e medalha, brinde, uniforme, arbitragem, estrutura, alimentação, divulgação) e vê quanto o torneio deu.</p>
           <ul>
-            <li>Só a gestão da arena (dono, administrador e gerente) vê e lança. Moderador, professor e atleta não veem.</li>
+            <li>Só a gestão da arena (dono, administrador e gerente) e o organizador do torneio veem e lançam. Moderador, professor e atleta não veem.</li>
             <li>Cada lançamento é <b>recebido/pago</b> ou <b>previsto</b>. O previsto é só lembrete e fica fora da conta. Por enquanto, patrocínio é só em dinheiro.</li>
             <li><b>Pagaram por fora:</b> os atletas marcados como "pagou por fora", pelo valor da inscrição (a cortesia entra com R$ 0). Eles continuam fora do Recebido, que é só o que passou pelo Mercado Pago.</li>
             <li><b>Resultado</b> = recebido pelo app (já sem a taxa do Desafiaê) − taxa do Mercado Pago + pagos por fora + patrocínio recebido − despesas pagas.</li>
@@ -260,7 +290,7 @@
           <ul>
             <li>Traz o que a arena recebeu e pagou: recebido no app, <b>taxa do Mercado Pago</b> de cada pagamento e por forma (Pix e cartão), líquido, pagos por fora, estornos, inscritos que faltam pagar, patrocínios, despesas e o resultado, por categoria e pagamento por pagamento.</li>
             <li>O recebido já vem sem a taxa de manutenção do Desafiaê, que aparece só como percentual no rodapé.</li>
-            <li>Só a gestão da arena (dono, administrador e gerente) baixa. Moderador, professor e atleta não.</li>
+            <li>Só a gestão da arena (dono, administrador e gerente) e o organizador do torneio baixam. Moderador, professor e atleta não.</li>
           </ul>
         </article>
 
@@ -295,6 +325,7 @@
             <li>A aba <b>Quadras</b> da categoria mostra, para todo mundo, o jogo em cada quadra do torneio, os próximos na ordem da fila e os já jogados. A fila é compartilhada entre as quadras: o próximo jogo vai para a primeira quadra da categoria dele que liberar.</li>
             <li>A organização (arena ou moderador) tem a <b>Mesa do placar</b>, no Gerenciar torneio e no chaveamento de cada categoria: uma tela só com todas as quadras do torneio, o jogo da vez em cada uma e os jogos prontos sem quadra num bloco à parte. Sem pulseira, o ponto é marcado pelos botões <b>+1 Laranja</b> (equipe de cima) e <b>+1 Preto</b> (equipe de baixo), e dá pra marcar pela <b>tela de bloqueio do iPhone</b>: no jogo da mesa, <b>Marcar pela tela de bloqueio</b> começa no toque, é só bloquear o celular e tocar em +1 da equipe que fez o ponto (Desfazer tira o último); precisa das Atividades ao Vivo ligadas. Quando a regra fecha o jogo, aparece <b>Fim de jogo</b>: sem pulseira, quem finaliza é a mesa, pelo <b>Finalizar Partida pela mesa</b>; com pulseira, a mesa também mostra quais equipes já confirmaram na pulseira. Vale em qualquer plano ativo da arena; a pulseira e o controle do juiz continuam do Elite. Cada quadra fica numa mesa por vez. Basquete não tem +1 na mesa: o placar é lançado no jogo.</li>
             <li>Na <b>Mesa do placar</b>, cada árbitro escolhe a quadra que vai apitar: na primeira vez no torneio a mesa abre em <b>Qual quadra você vai apitar?</b>, com o jogo de cada quadra e se ela está livre ou com quem. Uma quadra por padrão; <b>Pegar mais uma quadra</b> é pra mesa central da organização, e <b>Trocar</b> muda a escolha. Escolher a quadra de outro árbitro pede <b>Assumir</b>, e ele vê que a quadra passou. Marcar ponto pelo botão da mesa ou pela tela de bloqueio deixa a quadra com quem marcou. A organização vê <b>Árbitros nas quadras</b> no Gerenciar torneio.</li>
+            <li>Na <b>Mesa do placar</b>, a organização e os moderadores usam <b>Trocar quadra</b> pra mudar o jogo de quadra, entre as quadras da categoria: quadra livre recebe o jogo, quadra com jogo que ainda não começou troca com ele e quadra com jogo começado não aceita. Quem joga é avisado da quadra nova.</li>
             <li>A arena <b>inclui e tira quadras da categoria a qualquer momento</b>, mesmo com inscritos, com o chaveamento gerado e com o torneio rolando. O jogo que já está numa quadra continua nela; a mudança vale para os próximos que a fila chamar.</li>
           </ul>
         </article>
@@ -320,7 +351,8 @@
             </table>
           </div>
           <ul class="rule-list">
-            <li>Nos sets por pontos, o set só termina com <b>2 pontos de vantagem</b>.</li>
+            <li>Nos sets por pontos, o set só termina com <b>2 pontos de vantagem</b> — a menos que a categoria esteja marcada como <b>sem 2 de vantagem</b>: aí quem chega no alvo primeiro vence (no futevôlei, 18 x 17 vale). A opção é da categoria e muda só até a primeira inscrição.</li>
+            <li>No <b>beach tennis</b>, no tênis e no padel o placar é por games (6 x 4), mas a categoria pode escolher <b>Pontos</b>: o jogo vira 1 set até o alvo (18, por exemplo) e, com <b>sem 2 de vantagem</b>, 18 x 17 encerra. Vale no placar, na mesa, na pulseira e no W.O., e muda só até a primeira inscrição.</li>
             <li>Nos sets por games, os placares válidos são de 6-0 a 6-4, 7-5 ou 7-6.</li>
             <li>Todo jogo precisa ter vencedor. Não dá para lançar sets depois que o jogo já estava decidido.</li>
           </ul>
@@ -367,9 +399,10 @@
         <article class="legal-section">
           <h2><span>10</span>Quem lança o placar</h2>
           <ul class="rule-list">
-            <li>Em torneio, o placar é lançado <b>somente pela organização</b>: dono, administrador ou gerente da arena, e moderadores convidados.</li>
+            <li>Em torneio, o placar é lançado <b>somente pela organização</b>: dono, administrador ou gerente da arena, o organizador do torneio e moderadores convidados.</li>
             <li>Atletas não lançam placar de torneio.</li>
-            <li>O moderador pode ser convidado a qualquer momento, inclusive no dia e durante o torneio, até ele ser encerrado ou cancelado, e perde o acesso depois da data de fim do torneio. Ele não edita categorias, não publica e não cancela o torneio.</li>
+            <li>O moderador pode ser convidado a qualquer momento, inclusive no dia e durante o torneio, até ele ser encerrado ou cancelado, e perde o acesso depois da data de fim do torneio. Ele opera o jogo — placar, mesa, check-in, chaveamento e começar os jogos — e não edita categorias, não publica, não cancela, não aprova nem remove equipe e não gera Pix da inscrição.</li>
+            <li>A arena também pode pôr um <b>organizador do torneio</b>: uma pessoa que cuida de tudo daquele torneio por ela — editar, publicar e cancelar, categorias, quadras e lotes, uniforme, aprovar e remover equipes, Pix da inscrição, patrocínios e despesas, divisão do recebimento e relatório — e chama moderadores. Ele não vê o resto da arena (agenda, aulas, financeiro, outros torneios) e segue com acesso depois do fim, para fechar as contas, até a arena tirar. Só a arena troca o papel de alguém da equipe do torneio.</li>
             <li>Quem lança o placar pode <b>corrigir um placar já lançado</b> enquanto a categoria não encerrou. Mantendo o vencedor, a correção vale sempre. Trocar o vencedor só vale enquanto o jogo seguinte (e, conforme o formato, a repescagem ou a disputa de 3º) ainda não tem placar; na fase de grupos, só antes de o mata-mata ser montado. Com a troca, quem passa a vencer ocupa a vaga no jogo seguinte (com a mesma quadra e o mesmo horário), e os pontos e o ranking competitivo são refeitos; os atletas não são avisados da correção. A final e o último jogo da liga não são corrigidos, porque o placar deles encerra a categoria.</li>
             <li>Quem lança o placar pode escolher o <b>craque do jogo</b>, entre os atletas das duas equipes. É opcional e dá para trocar ou tirar até a data de fim do torneio. Jogo de torneio não tem votação de craque entre os atletas.</li>
             <li>A categoria destaca com a <b>coroa</b> quem foi escolhido craque mais vezes nela. Empate fica com quem tem mais vitórias na categoria e, se continuar, com quem chegou primeiro a esse número.</li>
@@ -397,13 +430,14 @@
         <article class="legal-section">
           <h2><span>12</span>Cancelamento e estorno</h2>
           <ul class="rule-list">
-            <li>Quem cancela é a <b>arena organizadora</b>. Moderador não cancela — ele lança placar.</li>
+            <li>Quem cancela é a <b>arena organizadora</b> ou o <b>organizador do torneio</b>. Moderador não cancela — ele lança placar.</li>
             <li>Só dá para cancelar <b>antes de o torneio começar</b>. Com o chaveamento já gerado, ou com o torneio em andamento ou pausado, o caminho é o encerramento (acima), não o cancelamento.</li>
             <li>Dá para cancelar <b>uma categoria só</b>, e as outras seguem normalmente. Cancelar a última categoria ativa cancela o torneio inteiro, para não deixar um evento publicado sem nada para acontecer. A categoria cancelada some da lista dos atletas; só a arena continua vendo, marcada como cancelada.</li>
             <li>O torneio <b>encerra</b> quando todas as categorias que não foram canceladas terminam. Se alguma ficar sem o placar final, ele encerra sozinho no dia seguinte à data de fim. O chat de cada categoria fecha 48h depois do fim dela e, nessa hora, é <b>apagado</b>.</li>
             <li>Quem já tinha pago a inscrição é <b>estornado automaticamente</b>, no Pix ou no cartão, sem precisar pedir.</li>
             <li>Torneio cancelado aparece como cancelado para todo mundo e não aceita novas equipes, convites nem check-ins.</li>
             <li>Se a <b>conta da arena for excluída</b>, o torneio que ainda não teve chaveamento é cancelado e quem pagou recebe o <b>estorno na hora</b>, antes de a conta sair. Se algum estorno não passar, a conta não é excluída até que todos voltem.</li>
+            <li>No <b>desafio de missões pago</b>, a organização escolhe se quem sai recebe a entrada de volta e até que dia (vem desligado). Na <b>parada do Circuito Desafiaê</b>, dá para cancelar a inscrição até a parada começar, sem check-in, e cada parada diz se o valor volta e até que dia. Pago por fora não volta.</li>
           </ul>
         </article>
 
@@ -428,7 +462,7 @@
           <p>Além da temporada da arena, o <b>Desafiaê</b> organiza circuitos com paradas de fim de semana, cada uma numa <b>arena parceira</b> diferente. Não é torneio com chave: é uma <b>lista</b> por categoria, e quem ganha no ranking leva o prêmio.</p>
           <ul class="rule-list">
             <li>Cada parada é num dia e horário, numa arena que aceitou o convite. Você se inscreve numa <b>categoria da parada</b> pelo app (gênero e níveis aceitos, como na categoria de torneio) e pode <b>trocar de categoria a cada parada</b>.</li>
-            <li>A inscrição é paga por <b>Pix ou cartão</b>, <b>sem taxa de serviço</b> e <b>sem estorno</b> se você desistir. Premium e Elite pagam o mesmo valor. O valor do ingresso é definido pelo Desafiaê, e a arena recebe a parte dela na hora do pagamento.</li>
+            <li>A inscrição é paga por <b>Pix ou cartão</b>, <b>sem taxa de serviço</b>. Se você desistir, o <b>estorno depende da parada</b>: cada uma diz se o valor volta e até que dia. Premium e Elite pagam o mesmo valor. O valor do ingresso é definido pelo Desafiaê, e a arena recebe a parte dela na hora do pagamento.</li>
             <li>Cada inscrição se divide em quatro partes que somam 100%: <b>arena, Desafiaê, prêmio do dia e prêmio final</b>, que acumula de parada em parada. No app, o prêmio de cada categoria sobe a cada inscrição.</li>
             <li>Na chegada, a <b>equipe do Desafiaê</b> faz o check-in pelo QR do ingresso. <b>A ordem da lista é a ordem do check-in</b>; a dupla chamada pelo app entra junta quando as duas pessoas chegaram, e quem chega sem dupla forma par com o próximo que chegar sozinho.</li>
             <li><b>Não é eliminatória</b>: a lista anda a cada jogo, quem perde volta pro fim e joga de novo quantas vezes quiser no horário. Com várias quadras, quem ganha sobe e no topo fica até o limite de vitórias seguidas. O <b>placar é obrigatório</b> e conta no ranking competitivo.</li>
@@ -450,7 +484,7 @@
             <li>O pedido vale <b>24 horas</b> ou até a inscrição fechar. Aceito, a equipe nasce com quem contratou de capitão.</li>
             <li>São <b>dois pagamentos seguidos</b>, cada um com o seu recebedor: os ingressos pra arena e o valor do atleta pro Mercado Pago dele, com a taxa de serviço por cima. Quem contrata escolhe se paga também a inscrição do atleta.</li>
             <li>A equipe só confirma com <b>tudo pago</b>. Sem pagamento até o prazo, ela é desfeita e o que já foi pago volta.</li>
-            <li>Quem sai antes do chaveamento, a arena removendo a equipe ou a categoria cancelada <b>desfazem a equipe com estorno integral</b>. Depois do chaveamento, a equipe não muda.</li>
+            <li>A arena removendo a equipe ou a categoria cancelada <b>desfazem a equipe com estorno integral</b>. Quem sai antes do chaveamento recebe o estorno se a organização deixou ligado e dentro da data limite. Depois do chaveamento, a equipe só muda quando a organização substitui um atleta.</li>
           </ul>
         </article>
 
@@ -483,6 +517,53 @@
             <li>O que as entradas dão entra no Recebido e no resultado do torneio, no relatório da arena, no Financeiro e no extrato do mês.</li>
           </ul>
         </article>
+
+        <article class="legal-section" id="wake" style="scroll-margin-top:100px">
+          <h2><span>18</span>Wakesurf e wakeboard</h2>
+          <p>No wake não tem placar: quem decide é um <b>painel de juízes</b>. Cada atleta faz a própria volta, sozinho na água, e a categoria é disputada em <b>baterias com nota</b>.</p>
+          <h3>A categoria</h3>
+          <ul class="rule-list">
+            <li>Cada categoria tem uma <b>disciplina</b>: surf, skim ou prancha livre no wakesurf; barco ou cabo no wakeboard. Gênero é livre, masculino ou feminino (a volta é individual, não existe misto).</li>
+            <li>A arena define a volta: <b>passadas</b> (1 a 3), <b>tempo por passada</b>, <b>quedas permitidas</b> e <b>quantos juízes</b>. O padrão do wakesurf é o da IWWF: 2 passadas de 45 s, até 3 quedas e 3 juízes; o do wakeboard, 2 passadas, até 2 quedas e 3 juízes. Queda não desconta nota, mas o tempo segue correndo, e a volta acaba na última queda permitida.</li>
+            <li>Os <b>itens de avaliação</b> são o que cada juiz pontua. O wakesurf começa com Execução, Intensidade, Dificuldade e Variedade, de 1 a 10 em décimos; o wakeboard, com Execução, Intensidade e Composição. A arena troca, tira ou cria itens, cada um com nome e formato: <b>nota</b> (mínimo, máximo, casas e peso), <b>sim ou não</b> (vale pontos se acontecer), <b>contagem</b> (pontos a cada vez) ou <b>penalidade</b> (desconta a cada vez).</li>
+            <li>A <b>ordem dos itens é a ordem do desempate</b>. Os itens travam com o primeiro inscrito.</li>
+            <li>Os níveis do wake são próprios, pelas manobras: Iniciante, Intermediário, Avançado e Open. No perfil você marca as disciplinas e a <b>base</b> (regular, goofy ou os dois).</li>
+          </ul>
+          <h3>Juízes e nota</h3>
+          <ul class="rule-list">
+            <li>A arena convida os <b>juízes</b>, um papel separado do moderador. Só juiz que aceitou lança nota, e juiz não dá nota pra própria volta.</li>
+            <li>Cada juiz lança a <b>súmula</b> de cada atleta pelo app. A nota do atleta junta a dos juízes: a <b>média</b>, ou a média <b>tirando a maior e a menor</b> (com 3 juízes ou mais).</li>
+            <li>A bateria fecha sozinha quando todos os juízes lançaram. Se faltar juiz, a organização fecha com pelo menos uma súmula por atleta.</li>
+          </ul>
+          <h3>Baterias e classificação</h3>
+          <ul class="rule-list">
+            <li>Gerar o chaveamento monta a primeira rodada com quem pagou e foi aprovado, em <b>ordem de largada sorteada</b>, em baterias de até o número de atletas da categoria (padrão 6). Na <b>volta única</b>, todo mundo numa bateria só.</li>
+            <li>Passa de fase a <b>metade de cada bateria</b>, arredondando pra cima, pela colocação na bateria, até a final caber numa bateria só. Nas rodadas seguintes, quem teve a nota mais alta larga por último.</li>
+            <li>Empate na nota: decide a nota do primeiro item, depois a do segundo, e assim por diante.</li>
+            <li>A final define do 1º pra baixo; quem caiu numa rodada vem depois de todo mundo da rodada seguinte, e quem caiu na mesma rodada com a mesma colocação divide a posição. É essa colocação que pontua a temporada.</li>
+            <li>Cada bateria entra no <b>ranking competitivo</b> na hora: quem ficou na frente venceu quem ficou atrás.</li>
+          </ul>
+          <h3>No perfil</h3>
+          <ul class="rule-list">
+            <li>Etapas, pódios, melhor nota e resultados ficam abertos a todos. A sua média em cada item é do <b>Premium</b>; comparar cada item com a média da modalidade e ver a nota etapa a etapa é do <b>Elite</b>.</li>
+            <li>Pra compartilhar um resultado com o <b>vídeo da volta</b>, você escolhe o vídeo da galeria na hora (até 20 s no story) e a faixa com a nota vai por cima. O vídeo não fica salvo no Desafiaê.</li>
+          </ul>
+        </article>
+
+        <article class="legal-section" id="torcida-e-bolao" style="scroll-margin-top:100px">
+          <h2><span>19</span>Torcida e bolão</h2>
+          <p>Quem acompanha o torneio, jogando ou não, pode seguir equipes e entrar no bolão. É grátis, não vale dinheiro e não mexe no ranking de ninguém. Ver o link ao vivo e o bolão não pede conta. Seguir e palpitar pedem conta de atleta.</p>
+          <ul class="rule-list">
+            <li><b>Seguir uma equipe</b>: você recebe um aviso quando o jogo dela vai pra quadra e quando sai o resultado. Sem o app, o aviso vai pro seu e-mail. Dá pra seguir quantas equipes quiser.</li>
+            <li><b>Bolão</b>: um por torneio, com todas as categorias e um ranking só. Prova de corrida fica de fora.</li>
+            <li><b>Campeão da categoria</b> vale 5 pontos. A escolha abre quando sai o chaveamento e fecha quando a categoria começa.</li>
+            <li><b>Vencedor de cada jogo</b> vale 1 ponto. O palpite fecha quando o jogo vai pra quadra. W.O. e jogo anulado não contam.</li>
+            <li>Conta só quem vence, sem placar exato. Empate no ranking divide a posição.</li>
+            <li>Quando o torneio acaba, quem ficou em 1º ganha o selo <b>Campeão do bolão</b> no perfil, e todo mundo recebe a própria colocação.</li>
+            <li>Em torneio privado e no desafio entre arenas, seguir e o bolão ficam só pra quem já vê o torneio.</li>
+            <li>No <b>Postar que vou jogar</b>, o link leva quem recebe direto pra equipe no link ao vivo, com Seguir e o bolão.</li>
+          </ul>
+        </article>
       </div>
 
       <!-- PARTIDAS -->
@@ -497,12 +578,14 @@
           <h2><span>01</span>Criar uma partida</h2>
           <ul class="rule-list">
             <li>Atletas e arenas podem criar partidas. É obrigatório escolher a modalidade e a data e hora.</li>
+            <li>O <b>horário de fim</b> é opcional: fica depois do início, no mesmo dia ou até o dia seguinte. Quem criou edita ou apaga a partida pelo menu do topo, e apagar pede confirmação.</li>
             <li><b>Onde vai ser:</b> por endereço (digitado ou pela localização do celular, e pode ficar em branco) ou por arena, nunca os dois. Por endereço não há aprovação: a partida já sai confirmada. Corrida, CrossFit e Hyrox seguem a mesma regra: por endereço ou por arena.</li>
             <li>Também é possível definir nível (qualquer, E, D, C, B ou A), visibilidade (pública ou privada), formato de 1x1 a 15x15 e como os times são formados.</li>
             <li>Em esportes de sets, escolhe-se a pontuação: <b>seguir a modalidade</b> (padrão) ou <b>livre</b> (veja <a href="#placar-partida">Placar</a>).</li>
             <li>Quem cria a partida entra como capitão confirmado.</li>
             <li>Partida marcada numa arena fica <b>pendente até a arena aprovar</b> (partida criada por desafio não passa por isso). Se a arena recusar, a partida é cancelada. Quem organizou é avisado nos dois casos.</li>
             <li>Partida pública aprovada numa arena avisa atletas da mesma cidade que praticam a modalidade. Partida pública por endereço avisa, já na criação, quem pratica a modalidade na cidade do endereço.</li>
+            <li>Na <b>corrida</b>, quem marcou no perfil as distâncias que corre (5, 10, 21 ou 42 km) só recebe o aviso das partidas dessas distâncias; quem não marcou nenhuma recebe todas.</li>
           </ul>
         </article>
 
@@ -531,6 +614,8 @@
             <li>Toda enquete tem data para encerrar, escolhida na criação (24 horas depois, por padrão) e nunca depois do fechamento do chat. Quem criou muda a data ou encerra antes. Ao encerrar, o resultado vai para o chat e para o push de todo mundo do chat, menos quem silenciou o chat.</li>
             <li><b>Marcar e copiar:</b> em qualquer chat, digite <b>@</b> para marcar quem está na conversa. Quem foi marcado recebe o aviso na hora, mesmo com o chat silenciado (menos quem bloqueou você). Segure qualquer mensagem para copiar o texto.</li>
             <li><b>Sorteio dos jogos:</b> entra primeiro quem jogou menos jogos na partida (quem ficou de fora no último sorteio ou chegou depois). Em cada jogo, os times são equilibrados pelo nível na modalidade: o mais forte e o mais fraco ficam juntos contra os do meio; quem não tem nível conta como o nível do meio. Com times fixos e número ímpar de times, fica de fora o time que jogou mais.</li>
+            <li><b>Posição no sorteio:</b> no futebol, society, futsal, handebol, vôlei de quadra e basquete, cada jogo sai com um goleiro (no vôlei de quadra, um levantador e um líbero; no basquete, um pivô) de cada lado, pela posição que os atletas marcaram no perfil. Quem entra no jogo continua sendo quem jogou menos.</li>
+            <li><b>Montar partida:</b> em vez de sortear, quem organiza escolhe o parceiro e os adversários entre os confirmados, inclusive quem está em pausa, no tamanho do formato (no 2x2, 2 de cada lado). Vale nos dois tipos de seleção de time. O placar é lançado depois, tocando na partida da lista. A partida montada vale ponto e ranking igual à sorteada.</li>
             <li><b>Chave pela lista:</b> antes do primeiro jogo, quem pode gerar os jogos cola a lista do grupo (uma linha por pessoa, ou por dupla já fechada) e o app gera uma chave de <b>dupla eliminação</b>: quem perde cai na repescagem e só sai na segunda derrota, e a grande final é jogo único. Mínimo de 4 duplas. As duplas da lista ficam como vieram; os soltos são sorteados pelo nível (o mais forte com o mais fraco) e, nas modalidades de dupla, com um de cada lado. Se sobrar alguém, fica de fora o último solto da lista. Tudo depois de "Reservas" fica fora da chave.</li>
             <li>Cada nome da lista é ligado a quem está confirmado na partida. Quem não está entra como <b>convidado</b>, só com o nome, e o jogo com convidado vale para a chave, mas não dá pontos nem conta no ranking de ninguém. Quem está confirmado e tem o mesmo nome de um convidado pode dizer <b>"sou eu"</b>: os jogos da dupla que ainda não têm placar passam a contar para ele. O placar avança a chave sozinho, e o da grande final encerra a partida.</li>
             <li>Os convidados aparecem na aba Atletas da partida, em "Da lista". Quem pode gerar os jogos <b>vincula</b> cada convidado a um atleta do app: ele entra na partida na hora, sem precisar aceitar, fica no lugar do convidado na dupla e os jogos dela que ainda não têm placar passam a contar para ele. Não dá para vincular conta de arena, atleta bloqueado, quem já está na chave ou quem tem outro jogo no mesmo horário.</li>
@@ -650,10 +735,12 @@
         <article class="legal-section">
           <h2><span>04</span>Resultado</h2>
           <ul class="rule-list">
+            <li>Desafio em dupla ou time já nasce com o <b>Jogo 1 montado</b>: os dois times como foram convocados. Dá para pedir <b>revanche</b> com os mesmos times, <b>sortear misturando</b> ou <b>montar a partida</b>, como numa partida comum. Qualquer atleta confirmado gera, monta e lança placar.</li>
+            <li>O <b>placar do desafio</b> conta só os jogos entre os times (o primeiro e as revanches): vence quem ganhar mais jogos, e empate fica empate. O jogo misturado vale ponto por atleta (+3 para quem vence, +1 para quem joga) e não mexe no placar do desafio. Desafio 1x1 segue com um placar só.</li>
             <li>O placar do desafio é lançado como numa partida comum (veja <a href="#placar-partida">Placar</a>): por um atleta confirmado que jogou ou pela organização. Sem aposta, os pontos valem sem a confirmação do adversário; para o <a href="#ranking-competitivo">ranking competitivo</a>, vale a mesma espera de 24 horas da partida comum.</li>
-            <li><b>Com aposta</b>, o time que perdeu confirma ou contesta o placar em até 24 horas. Sem resposta, vale o placar lançado. Se contestar, a aposta é cancelada e a partida conta só os pontos de sempre. Quem lança a própria derrota paga na hora.</li>
-            <li>Aposta paga: cada atleta do time vencedor ganha o valor apostado e cada um do perdedor perde o mesmo valor, sem ficar com saldo negativo. Empate não mexe em ninguém. Os pontos da aposta entram no saldo de pontos da modalidade, na data do jogo.</li>
-            <li>A tela de resultado mostra o placar, os vencedores, os pontos (+3 para quem vence, +1 para quem joga, mais a aposta quando houver), se a provocação foi sustentada e o histórico entre os capitães.</li>
+            <li><b>Com aposta</b>, o outro time de quem encerrou o jogo confirma ou contesta o placar em até 24 horas. Sem resposta, vale o placar lançado. Se contestar, a aposta é cancelada e a partida conta só os pontos de sempre. Quando o placar não dá vantagem a ninguém do time de quem lançou, paga na hora.</li>
+            <li>Aposta paga <b>por atleta</b>, somando todos os jogos da partida (os misturados também): quem venceu mais jogos do que perdeu ganha o valor apostado, quem perdeu mais perde o mesmo valor, sem ficar com saldo negativo, e quem empatou não muda. Os pontos da aposta entram no saldo de pontos da modalidade, na data do jogo.</li>
+            <li>A tela de resultado mostra o placar do desafio, os vencedores, quantos jogos misturados ficaram fora da conta, a aposta de cada atleta, os pontos (+3 por jogo vencido, +1 por jogo jogado), se a provocação foi sustentada e o histórico entre os capitães, em que só conta o placar do desafio.</li>
             <li>A partida do desafio também tem votação de craque do jogo.</li>
             <li>Cada jogo com placar lançado tem o próprio <b>compartilhar</b>, inclusive o misturado: a imagem leva quem jogou aquele jogo e o placar dele. Dá pra compartilhar com o desafio ainda em andamento. O compartilhar do desafio inteiro continua como antes.</li>
             <li>Quem recebe o link do desafio e não está nele <b>vê o desafio e os jogos</b>, em qualquer momento, inclusive pendente: os times, quem falta aceitar, o local, a aposta e o placar de cada jogo. Só olha — não lança placar, não gera jogo, não entra no chat e não vê as provocações. Quem tem bloqueio com alguém do desafio não vê.</li>
@@ -728,6 +815,8 @@
             <li><b>Trocar de arena</b> na modalidade derruba a validação: o nível volta a declarado até a nova arena validar. A arena anterior não é avisada, e o pedido dela fica no histórico.</li>
             <li><b>Mudar o próprio nível</b> também derruba a validação. O app avisa antes de você confirmar.</li>
             <li>Vínculo aprovado é público nos dois lados: o perfil do atleta mostra as <b>arenas com vínculo aprovado</b>, cada uma com as modalidades que ele joga lá, e o perfil da arena mostra <b>quem joga ali</b>. Qualquer atleta vê os dois. Pedido pendente ou recusado não aparece.</li>
+            <li>Nas modalidades de <b>dupla</b> (futevôlei, vôlei de praia, beach tennis, padel e pickleball) você marca o <b>lado em que joga</b>: direita, esquerda ou os dois. É opcional, aparece no seu perfil e serve para o sorteio de dupla nos torneios pôr um de cada lado.</li>
+            <li>Cada modalidade tem o seu jeito, e você marca o seu: <b>posição</b> (até duas; a primeira é a principal) no futebol, society, futsal, vôlei de quadra, basquete e handebol; <b>pé</b> no futebol, society e futsal e pé de ataque no futevôlei; <b>mão</b> no handebol e nas modalidades de raquete; <b>função</b> no vôlei de praia; backhand e piso no tênis; empunhadura no tênis de mesa; distâncias e onde corre na corrida; e como faz a prova no Hyrox. Tudo é opcional e aparece no seu perfil, como o nível. No CrossFit, o nível (Scaled ou RX) já diz como você treina.</li>
           </ul>
         </article>
 
@@ -772,16 +861,17 @@
           <h2><span>01</span>Inscrição</h2>
           <ul class="rule-list">
             <li>As turmas são criadas pela arena, com professor, dia, horário e número de vagas. Aulas valem em <b>todos os planos</b> da arena, a partir do Básico.</li>
-            <li>A inscrição <b>abre 24 horas antes</b> do início da aula e fecha quando a aula começa, sempre pelo horário do servidor.</li>
+            <li>A inscrição <b>abre quando a turma define</b> — 24 horas (o padrão), 2, 3 ou 7 dias antes — e fecha quando a aula começa, sempre pelo horário do servidor.</li>
             <li>Qualquer conta de atleta pode se inscrever, menos o professor daquela aula.</li>
             <li>A turma pode aceitar <b>um, vários ou qualquer nível</b>. Para se inscrever sozinho, você precisa ter um desses níveis na modalidade.</li>
-            <li>A equipe da arena (gestão, recepção ou o professor) também pode pôr você numa aula, até ela acabar, passando por cima da janela de 24 horas e do nível. Com plano que cobre a turma, a aula conta no plano; sem plano, o acerto é com a arena, fora do app.</li>
+            <li>A equipe da arena (gestão, recepção ou o professor) também pode pôr você numa aula, até ela acabar, passando por cima da janela de inscrição e do nível. Com plano que cobre a turma, a aula conta no plano; sem plano, o acerto é com a arena, fora do app.</li>
             <li>Turma sem data final segue sem prazo: as aulas ficam sempre marcadas com um ano de antecedência.</li>
-            <li><b>Aulas perto de você</b>, na Início e no Buscar, mostram as turmas abertas da sua cidade, nas modalidades que você joga, que começam nas próximas 24 horas. Turma de outro nível aparece no fim, marcada.</li>
+            <li><b>Aulas perto de você</b>, na Início e no Buscar, mostram as turmas abertas da sua cidade, nas modalidades que você joga, com a inscrição já aberta. Turma de outro nível aparece no fim, marcada.</li>
             <li>Quando abre a inscrição de uma turma aberta que você frequenta (check-in em pelo menos 2 das últimas 4 aulas dela), você recebe o aviso <b>"Abriu a inscrição"</b>, se ainda não estiver na aula.</li>
             <li>Você recebe um lembrete 1 hora antes de cada aula em que está inscrito.</li>
             <li>A arena pode divulgar a turma por link (desafiae.com/turma/…), que abre a próxima aula no app.</li>
             <li>Não dá para estar inscrito em duas aulas no mesmo horário. Aulas seguidas podem.</li>
+            <li>Se o professor não puder dar a aula, a arena chama um substituto. Você recebe um aviso, e a aula mostra quem vai dar e no lugar de quem.</li>
             <li>Você pode cancelar a inscrição até o início da aula.</li>
           </ul>
         </article>
@@ -805,10 +895,19 @@
           </ul>
           <h3>Turma fixa</h3>
           <ul class="rule-list">
-            <li>A arena pode deixar a turma <b>fixa</b>: só os alunos de uma lista que ela monta. Eles já ficam inscritos em todas as aulas, sem a janela de 24 horas e sem plano.</li>
+            <li>A arena pode deixar a turma <b>fixa</b>: só os alunos de uma lista que ela monta. Eles já ficam inscritos em todas as aulas, sem a janela de inscrição e sem plano.</li>
             <li>Na turma fixa ninguém de fora entra pelo app e não há aula avulsa.</li>
             <li>Se não puder ir, desmarque a aula: a vaga daquele dia é liberada, e você pode voltar para ela enquanto não começou.</li>
             <li>Mudanças na lista valem das próximas aulas em diante. Quem sai da lista é avisado e perde as próximas aulas.</li>
+          </ul>
+          <h3>Reposição de aulas</h3>
+          <ul class="rule-list">
+            <li>A arena decide se tem reposição, até quantas horas antes da aula dá pra desmarcar (padrão: 2 horas) e por quantos dias a reposição vale, contados da aula perdida (padrão: 30). Ela também pode limitar quantas reposições você faz por mês.</li>
+            <li>Desmarcou no prazo uma aula do plano, da turma fixa ou em que a arena pôs você: ganha <b>1 reposição</b>. Fora do prazo, saindo da lista de espera ou na aula avulsa (que tem estorno), não ganha.</li>
+            <li>Se a arena cancelar a aula, quem estava inscrito ganha a reposição mesmo que ela não use reposição.</li>
+            <li>Você repõe numa aula da mesma arena que aconteça até a validade: com plano, numa turma que o seu plano cobre, e com ele em dia; da turma fixa, numa turma da mesma modalidade, enquanto estiver na lista. Valem o nível da turma, a abertura da inscrição e a vaga (lotada, você entra na lista de espera, se a turma tiver).</li>
+            <li>Repor <b>não conta no limite da semana</b> do plano. Desmarcou a reposição no prazo, ela volta com a mesma validade; fora do prazo, é gasta.</li>
+            <li>Voltar para a aula que você desmarcou apaga a reposição que ela gerou. A arena pode dar uma reposição a mais e estender a validade, e você recebe um aviso 3 dias antes de ela vencer.</li>
           </ul>
         </article>
 
@@ -866,7 +965,9 @@
           <ul class="rule-list">
             <li>Funciona nas arenas do plano Elite que conectaram o agregador. Você não precisa do Desafiaê: o check-in e a reserva continuam no app da TotalPass ou da Wellhub.</li>
             <li>O check-in cai sozinho na aula da modalidade que a arena aceita pelo agregador e que começa até 15 minutos antes ou depois. Se a aula já está no limite de vagas do agregador, o check-in é recusado na hora. Fora desse horário, a equipe da arena encaixa você numa aula ou recusa o check-in, e o professor da turma é avisado.</li>
-            <li>Com a agenda da arena publicada no agregador, a reserva abre 24 horas antes e fecha no início da aula. Ela é confirmada na hora se houver vaga; senão, é recusada.</li>
+            <li>Com a agenda da arena publicada no agregador, a reserva abre quando a turma abre pra inscrição (o padrão é 24 horas antes) e fecha no início da aula. Ela é confirmada na hora se houver vaga; senão, é recusada.</li>
+            <li>A turma também diz até quando quem reservou pelo agregador cancela sem contar falta (sem prazo, 2, 6, 12 ou 24 horas antes).</li>
+            <li>A arena pode tirar uma aula do app do agregador sem cancelar quem já reservou, e pode cancelar a reserva de alguém — o agregador avisa o aluno.</li>
             <li>Quem reservou cai direto na aula reservada ao fazer o check-in, de 60 minutos antes até 45 minutos depois do início. Sem check-in até o fim da aula, a reserva fica como falta.</li>
             <li>A vaga de quem vem pelo agregador conta na lotação da turma. A arena define quantas vagas cada agregador pode ocupar em cada turma, e pode tirar uma turma de um agregador.</li>
             <li>Na turma fixa, o agregador só ocupa a vaga de quem da lista desmarcou aquela aula.</li>
@@ -896,6 +997,9 @@
             <li><b>Provas do aluno:</b> nome, data, distância, objetivo de tempo e prioridade (A principal, B preparatória, C treino). O aluno e o professor cadastram; a inscrição paga numa prova do Desafiaê entra sozinha. A prova A mais próxima aparece com a contagem em Meus treinos, e entra na Central de Atenção do professor 14 dias antes.</li>
             <li><b>Chat do grupo de treino:</b> a assessoria pode abrir um chat para cada grupo da planilha. Entram os alunos do grupo com plano ativo (atrasado ou bloqueado também), o professor do grupo e a equipe da assessoria, que fala com o nome da assessoria. Todos escrevem; a assessoria e o professor do grupo podem apagar mensagem e impedir alguém de escrever. Quem sai do grupo deixa de ver o chat na hora, e o chat não fecha.</li>
             <li><b>Aviso da planilha no grupo:</b> quando a semana é liberada, pelo botão ou na liberação automática, o chat de cada grupo com aluno liberado recebe "Treinos de … a … liberados na planilha", com o link para os treinos. Esse aviso não manda notificação: o aluno já recebe "Seus treinos chegaram".</li>
+            <li><b>Encontro do grupo:</b> a gestão, ou o professor responsável pelo grupo, marca o treino em grupo com dia, hora, local (endereço, com GPS opcional) e o treino do dia em texto. Dá para repetir toda semana até uma data, no máximo 3 meses, e cada encontro muda ou é cancelado sozinho. Os alunos do grupo que leem a planilha são avisados quando o encontro é criado, às 18h da véspera e quando muda o dia, a hora ou o local ou ele é cancelado.</li>
+            <li><b>Treinos na agenda:</b> o calendário da assessoria mostra, em cada dia, quantos alunos têm treino, quantos fizeram, fizeram parte, não fizeram ou ainda vão fazer, e quantos treinos estão em rascunho. Abrir o dia mostra cada aluno com o treino e a situação. O professor vê só os alunos que acompanha.</li>
+            <li><b>Planos da assessoria:</b> tudo vale em qualquer plano ativo (financeiro, extrato, planilha, provas, temporada e análise). O plano muda só o limite de <b>alunos ativos</b> (plano de aluno ativo ou atrasado, uma vez por pessoa, sem contar a equipe): Start 20, Básico 50, Premium 100 e Elite 200; acima disso, limite sob medida com o Desafiaê. Chegando no limite, o app avisa e nada trava. A assessoria não tem unidades.</li>
           </ul>
         </article>
 
@@ -998,7 +1102,7 @@
         <h2><span>—</span>Quem participa e o que a arena precisa</h2>
         <p>Duas regras valem em todas as abas acima:</p>
         <ul class="rule-list">
-          <li>Quem entra em partida, torneio, evento, desafio, desafio recorrente, aula ou plano de mensalidade é sempre uma <b>conta de atleta</b>. A conta de arena organiza e recebe, nunca participa — quem tem papel na arena (dono, administrador, gerente, atendente, professor) joga pela conta de atleta dele.</li>
+          <li>Quem entra em partida, torneio, evento, desafio, desafio recorrente, aula ou plano de mensalidade é sempre uma <b>conta de atleta</b>. A conta de arena organiza e recebe, nunca participa — quem tem papel na arena (dono, administrador, gerente, recepção, professor, equipe) joga pela conta de atleta dele.</li>
           <li>A arena precisa de <b>plano ativo para criar</b>: torneio, evento, aula, desafio entre arenas, desafio recorrente, série de horário fixo e reserva lançada pela equipe da arena.</li>
         </ul>
         <p>Para quem joga, nada disso muda: inscrição em torneio, evento e desafio recorrente, aula avulsa, reserva, desafio entre atletas, partida marcada numa arena e pedido de vínculo continuam funcionando, e a arena segue podendo responder a esses pedidos. O que já está publicado também segue: torneio no ar recebe equipes, chaveamento e placar normalmente.</p>
@@ -1012,7 +1116,7 @@
           <li>Vale o mesmo horário de início. Partida às 19h e aula às 19h30 convivem.</li>
           <li>A regra vale para o que o próprio atleta faz: entrar, aceitar convite, se inscrever, pedir entrada numa equipe e reservar. Convite que ainda não foi aceito não ocupa o horário, e a arena pondo o aluno na aula não é barrada.</li>
           <li>Reserva e partida na mesma arena e no mesmo horário são o mesmo compromisso, como no horário relâmpago e no Fecha jogo.</li>
-          <li>Quando bate o horário, o app mostra o compromisso que já existe e oferece <b>cancelar o outro e entrar no novo</b>. Cada cancelamento segue a própria regra de estorno: aula avulsa paga volta faltando mais de 2 horas, reserva segue a regra da reserva e quem sai do torneio recebe o estorno do que pagou pelo app.</li>
+          <li>Quando bate o horário, o app mostra o compromisso que já existe e oferece <b>cancelar o outro e entrar no novo</b>. Cada cancelamento segue a própria regra de estorno: aula avulsa paga volta faltando mais de 2 horas, reserva segue a regra da reserva e quem sai do torneio segue a regra de estorno do torneio.</li>
           <li>Não dá para trocar por ali o que já começou, a partida que você mesmo criou (para sair, cancele a partida) nem o Fecha jogo (saia pelo convite).</li>
         </ul>
       </article>
@@ -1082,6 +1186,67 @@
         </ul>
       </article>
 
+      <article class="legal-section" id="unidades" style="scroll-margin-top:100px">
+        <h2><span>—</span>Unidades e rede de arenas</h2>
+        <ul class="rule-list">
+          <li>A dona de um CT ou de uma rede cadastra as <b>outras unidades na mesma conta</b>. Cada unidade é uma arena completa, com quadras, aulas, alunos, equipe, Mercado Pago e página pública próprios. A arena do cadastro é a matriz.</li>
+          <li>Unidades valem a partir do <b>Premium da dona</b>: o Premium cobre 3 unidades (a matriz e mais 2) e o Elite cobre 10. Unidade além do limite nasce sem plano e pode ser coberta pela assinatura do gerente dela ou por um contrato com o Desafiaê, que soma unidades extras ao limite.</li>
+          <li>O plano da dona cobre a matriz e as unidades mais antigas. Descendo de plano, ou com o contrato vencido, saem as mais novas.</li>
+          <li>Só a dona cria unidade e vê todas. Ela pode adicionar um <b>gestor da rede</b>, que vira administrador em todas as unidades (inclusive nas que nascerem depois) e vê o painel e o extrato da rede, mas não cria unidade nem mexe no plano. Gerente, professor e recepção continuam sendo de uma unidade.</li>
+          <li>O <b>painel e o extrato da rede</b> são da dona com Premium ou Elite. A <b>análise da rede</b> (receita por origem, ocupação por período do dia e atividades, por unidade) é do Elite.</li>
+        </ul>
+      </article>
+
+      <article class="legal-section" id="escala-da-equipe" style="scroll-margin-top:100px">
+        <h2><span>—</span>Escala da equipe</h2>
+        <ul class="rule-list">
+          <li>A arena e a assessoria montam a <b>escala da semana</b>: quem trabalha em cada função e em que horário. Vale em qualquer plano ativo.</li>
+          <li><b>Quem faz o quê:</b> dono, administrador e gerente montam a escala e respondem os pedidos. A recepção só olha. Papel, funções e vínculo (CLT, PJ ou autônomo) só o dono e o administrador mudam.</li>
+          <li><b>Papel Equipe:</b> para quem só trabalha no turno, como manutenção, limpeza e bar. Vê apenas a própria escala, nada da gestão da arena.</li>
+          <li><b>Funções:</b> recepção, professor, manutenção, limpeza, bar e outras com o nome que a arena quiser. Uma pessoa pode ter várias. O professor aparece pelas aulas dele e só tem turno se for plantão.</li>
+          <li><b>Cobertura mínima:</b> quantas pessoas a função precisa ao mesmo tempo, em todo o funcionamento ou numa faixa de horário. Na arena, a recepção já vem com uma pessoa. Na assessoria, a faixa é obrigatória.</li>
+          <li>O horário abaixo do mínimo aparece na escala, e toda <b>quinta às 9h</b> a gestão é avisada se a semana seguinte tem horário descoberto.</li>
+          <li>O turno se repete toda semana nos dias escolhidos ou vale só uma data. Mudar o turno que se repete vale de hoje em diante. Ninguém fica com dois turnos, ou turno e aula, ao mesmo tempo.</li>
+          <li><b>Minha escala:</b> cada um vê os próprios turnos no app, e a Início mostra o turno no dia.</li>
+          <li><b>Troca e folga:</b> na troca, um colega da mesma função, livre no horário, aceita e a gestão aprova. A folga vai direto para a gestão. As duas mudam só aquela data. Sem resposta, o pedido vence no começo do turno, que continua com quem pediu.</li>
+          <li><b>Substituto de aula</b> (só na arena): o professor avisa que não vai poder dar, a gestão convida um ou mais professores da modalidade e entra o primeiro que aceitar. Os alunos são avisados. Sem substituto a 2 horas da aula, a gestão é avisada.</li>
+          <li>Quem sai da equipe perde os turnos daquele dia em diante e os pedidos abertos.</li>
+        </ul>
+      </article>
+
+        <article class="legal-section" id="pagamento-da-equipe" style="scroll-margin-top:100px">
+          <h2><span>—</span>Pagamento da equipe</h2>
+          <ul class="rule-list">
+            <li>A arena define como cada professor ganha, e o app faz a conta do mês com as aulas, os check-ins e os pagamentos que já estão no Desafiaê. Vale em qualquer plano ativo da arena; a assessoria fica de fora.</li>
+            <li>Fica em <b>Equipe interna</b>, na aba Pagamento, ao lado da aba Pessoas, onde a arena convida e define o papel de cada um.</li>
+            <li>Só a gestão da arena (dono, administrador e gerente) define a regra, vê os valores, fecha o mês e marca o pagamento. A recepção não vê. O professor vê só os próprios ganhos, em Meus ganhos e no atalho da Início.</li>
+            <li><b>A regra:</b> um fixo do mês (opcional) e os valores padrão, que valem em todas as modalidades do professor: por aula dada, por aluno presente, uma porcentagem da mensalidade, uma porcentagem da aula avulsa e um valor por visita de TotalPass ou Wellhub. A modalidade em que ele ganha diferente tem valores próprios; modalidade nova entra no padrão.</li>
+            <li><b>Fixo proporcional:</b> quem entra ou sai da equipe no meio do mês recebe o fixo pelos dias trabalhados naquele mês.</li>
+            <li><b>Aula dada</b> é a que terminou e não foi cancelada. A arena pode contar só a aula com pelo menos um aluno presente. Quem recebe é quem deu a aula, pelos valores dele: o substituto recebe a aula que deu.</li>
+            <li><b>Aluno presente</b> é o check-in na aula: aluno de plano, avulso ou de agregador.</li>
+            <li><b>Mensalidade:</b> o valor pago é dividido entre as aulas em que o aluno fez check-in no período da mensalidade, nas modalidades do plano dele. Cada professor fica com a porcentagem dele sobre a parte das próprias aulas. A mensalidade de quem não fez nenhuma aula fica com a arena.</li>
+            <li>A porcentagem é sobre o que a arena recebeu: o que foi pago pelo app entra sem a taxa do Desafiaê; o pago no balcão entra cheio.</li>
+            <li><b>Fechar o mês:</b> até o dia 1º os valores são uma prévia. Depois, a arena fecha o mês; se ninguém fechar, ele fecha sozinho no dia 5. Mês fechado não muda mais, nem com check-in lançado depois. Mudar a regra vale para o mês aberto em diante.</li>
+            <li><b>Bônus e desconto</b> entram com motivo, até o mês ser marcado como pago. O professor vê o motivo no extrato.</li>
+            <li><b>Pagamento:</b> é feito fora do app (Pix, dinheiro ou transferência), e a arena só marca como pago. Dá para desfazer até 7 dias depois. O professor é avisado quando o mês fecha e quando o pagamento é marcado, e baixa o extrato em PDF. O mês fechado entra nas contas a pagar do Financeiro e, marcado como pago, sai do caixa (veja <a href="#financeiro">Financeiro: caixa, contas e folha</a>).</li>
+          </ul>
+        </article>
+
+      <article class="legal-section" id="financeiro" style="scroll-margin-top:100px">
+        <h2><span>—</span>Financeiro: caixa, contas e folha</h2>
+        <ul class="rule-list">
+          <li>O Financeiro mostra o <b>caixa da arena</b>: o saldo de hoje, o previsto até o fim do mês, as entradas e saídas por semana e o dia a dia. A aba Recebido continua mostrando só o que entrou.</li>
+          <li><b>Duas camadas:</b> "Pelo app" é o que passou pelo Mercado Pago, já sem as taxas, e bate com o extrato do provedor. "Lançado" é o que a arena registrou à mão: balcão, despesas, folha e repasse dos professores. O saldo soma as duas, a partir do saldo inicial que a arena informa.</li>
+          <li><b>Contas a receber nascem sozinhas:</b> mensalidade em aberto, reserva confirmada sem pagamento, inscrição com o lote reservado e o aluguel fixo. O que é pago pelo app tem a baixa sozinha; o pago no balcão, a arena marca como recebido. Dá para receber só uma parte, e o resto fica em aberto.</li>
+          <li><b>Contas a pagar</b> são lançadas pela arena (luz, água, fornecedor). A conta que se repete cria a do mês seguinte quando é paga. A folha e o repasse dos professores entram sozinhos.</li>
+          <li><b>Aluguel fixo:</b> a loja, o bar ou a escolinha que paga por mês para usar a arena. A conta de cada mês nasce 10 dias antes do vencimento, a partir do cadastro. Quem aluga não precisa ter conta no app.</li>
+          <li><b>Matrícula:</b> taxa única que a arena pode pôr no plano de aluno. Ela entra na primeira mensalidade de quem nunca foi aluno da arena e não volta na renovação, na pausa nem na troca de plano.</li>
+          <li><b>Folha:</b> é o controle do que a arena paga a cada pessoa da equipe (CLT, PJ ou autônomo): salário proporcional aos dias no mês, diária, vale-transporte por dia e bonificação ou desconto com motivo. A arena fecha a folha e marca cada pessoa como paga. <b>INSS, FGTS, IRRF e eSocial ficam com o contador</b>.</li>
+          <li>A folha e o repasse vencem no dia de pagar a equipe (dia 5 do mês seguinte). Marcar recebido ou pago pode ser desfeito em até 7 dias.</li>
+          <li>É do plano Premium da arena para cima. Veem o dono, o administrador e o gerente; a recepção não.</li>
+        </ul>
+      </article>
+
       <article class="legal-section" id="fotos" style="scroll-margin-top:100px">
         <h2><span>—</span>Venda de fotos e vídeos dos eventos</h2>
         <ul class="rule-list">
@@ -1102,6 +1267,7 @@
           <li>Pra comprar, o atleta dá o <b>WhatsApp</b> (obrigatório) <b>uma vez só</b>: ele fica na conta e as próximas compras só mostram, com a opção de trocar. A página avisa que o nome e o WhatsApp vão pro fotógrafo. Na pasta, o fotógrafo vê <b>quem comprou</b>: nome completo, WhatsApp e as fotos e vídeos que cada um levou, pra falar com ele sobre as fotos.</li>
           <li>Na galeria, tocar numa foto <b>abre ela grande</b>, com a marca d'água; o círculo do canto escolhe sem abrir. A foto que a pessoa já comprou abre no original, e o vídeo comprado toca. As abas <b>Tudo, Fotos e Vídeos</b> separam os arquivos quando a pasta tem os dois.</li>
           <li>Dá pra <b>comprar sem conta</b>: sem login, a pessoa compra com nome, e-mail e WhatsApp. Os originais aparecem na hora e o <b>link da compra chega no e-mail</b>, pra baixar de novo sem senha. Quem depois entra com o mesmo e-mail leva a compra pra conta. Ver só as fotos em que a pessoa aparece continua pedindo login.</li>
+          <li>O fotógrafo pode deixar a pasta <b>grátis</b>: quem abre o link baixa a pasta inteira, sem marca d'água e sem pagar, dando só o nome e o WhatsApp uma vez, sem login. O fotógrafo vê quem baixou.</li>
         </ul>
       </article>
 
