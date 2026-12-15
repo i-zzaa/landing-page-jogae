@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Funcionalidades do Desafiaê para atletas, arenas, equipes de arena e torneios: partidas, desafios, reservas, aulas, torneios, financeiro e muito mais." />
+  <meta name="description" content="Funcionalidades do Desafiaê para jogadores, arenas, equipes de arena, torneios, assessorias de corrida e fotógrafos: partidas, desafios, reservas, aulas, torneios, planilha de treino, venda de fotos e muito mais." />
   <meta name="theme-color" content="#ff6a00" />
   <title>Funcionalidades — Desafiaê</title>
   <link rel="canonical" href="https://desafiae.com/funcionalidades" />
@@ -32,8 +32,8 @@
     .legal-foot a{color:var(--orange);font-weight:600}
     .rules-part{scroll-margin-top:100px}
     .rules-part + .rules-part{padding-top:40px}
-    .rules-tabs{display:flex;gap:4px;padding:4px;margin-top:26px;max-width:560px;background:#f5f5f5;border-radius:8px}
-    .rules-tab{flex:1;display:flex;align-items:center;justify-content:center;padding:8px;border:0;border-radius:6px;background:transparent;color:#8c8c8c;font:500 14px/20px "Poppins",Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+    .rules-tabs{display:flex;gap:4px;padding:4px;margin-top:26px;max-width:720px;background:#f5f5f5;border-radius:8px}
+    .rules-tab{flex:1;display:flex;align-items:center;justify-content:center;padding:8px;white-space:nowrap;border:0;border-radius:6px;background:transparent;color:#8c8c8c;font:500 14px/20px "Poppins",Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s}
     .rules-tab:hover{color:var(--graphite)}
     .rules-tab.is-active{background:var(--orange);color:#fff}
     .rules-tab:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
@@ -58,7 +58,7 @@
     .plan-table th:not(:first-child),.plan-table td:not(:first-child){text-align:center;width:96px}
     .plan-yes{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#fff0e5;color:var(--orange);vertical-align:middle}
     .plan-no{color:#c9c4bf}
-    @media(max-width:640px){.legal-hero{padding-top:110px}.legal-section h2{font-size:19px;gap:12px}.rules-part-head{padding:24px 22px}.rules-tab{font-size:13px;padding:8px 4px}}
+    @media(max-width:640px){.legal-hero{padding-top:110px}.legal-section h2{font-size:19px;gap:12px}.rules-part-head{padding:24px 22px}.rules-tabs{overflow-x:auto;scrollbar-width:none}.rules-tabs::-webkit-scrollbar{display:none}.rules-tab{flex:0 0 auto;font-size:13px;padding:8px 12px}}
   </style>
 </head>
 <body>
@@ -76,13 +76,15 @@
       <div class="container">
         <span class="eyebrow"><span class="dot"></span> O que o app faz</span>
         <h1>Funcionalidades do Desafiaê</h1>
-        <p class="legal-meta">Última atualização: outubro de 2026</p>
-        <p class="legal-intro" style="margin-top:16px">Tudo o que você encontra no app, separado por quem usa: atletas, arenas, a equipe que opera a arena e quem participa ou organiza torneios. As regras de cada formato estão em <a href="/regras" style="color:var(--orange);font-weight:600">Regras</a>.</p>
+        <p class="legal-meta">Última atualização: dezembro de 2026</p>
+        <p class="legal-intro" style="margin-top:16px">Tudo o que você encontra no app, separado por quem usa: atletas, arenas, a equipe que opera a arena, quem participa ou organiza torneios, assessorias de corrida e fotógrafos. As regras de cada formato estão em <a href="/regras" style="color:var(--orange);font-weight:600">Regras</a>.</p>
         <div class="rules-tabs" role="tablist" aria-label="Funcionalidades por perfil">
           <button class="rules-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="jogador" data-tab="jogador">Atleta</button>
           <button class="rules-tab" type="button" role="tab" aria-selected="false" aria-controls="arena" data-tab="arena">Arena</button>
           <button class="rules-tab" type="button" role="tab" aria-selected="false" aria-controls="equipe" data-tab="equipe">Equipe</button>
           <button class="rules-tab" type="button" role="tab" aria-selected="false" aria-controls="torneios" data-tab="torneios">Torneios</button>
+          <button class="rules-tab" type="button" role="tab" aria-selected="false" aria-controls="assessoria" data-tab="assessoria">Assessoria</button>
+          <button class="rules-tab" type="button" role="tab" aria-selected="false" aria-controls="fotografo" data-tab="fotografo">Fotógrafo</button>
         </div>
       </div>
     </section>
@@ -95,23 +97,25 @@
         <div class="rules-part-head">
           <span class="eyebrow"><span class="dot"></span> Parte 1</span>
           <h2>Atleta</h2>
-          <p>Encontrar jogo, desafiar, reservar quadra, fazer aula e acompanhar a própria evolução.</p>
+          <p>Encontrar jogo, desafiar, reservar quadra, fazer aula, treinar com a assessoria e acompanhar a própria evolução.</p>
         </div>
 
         <article class="legal-section">
           <h2><span>01</span>Primeiros passos</h2>
           <ul class="rule-list">
-            <li>Comece sem conta: escolha suas <b>modalidades</b>, seu nível, seus objetivos e onde costuma jogar.</li>
+            <li>Comece sem conta: escolha suas <b>modalidades</b>, seu nível em cada uma (de Aprendiz a Profissional), seus objetivos e onde costuma jogar.</li>
             <li>Veja os planos e crie a conta com e-mail e senha, confirmando por código. O que você preencheu antes do cadastro não se perde.</li>
+            <li>Também dá para entrar com <b>Apple ou Google</b>. O app se monta pelas suas modalidades: quem só corre vê corrida, quem joga em quadra vê jogo, quem faz os dois vê tudo.</li>
           </ul>
         </article>
 
         <article class="legal-section">
           <h2><span>02</span>Encontrar jogo</h2>
           <ul class="rule-list">
-            <li>A <b>Home</b> mostra partidas e torneios perto de você.</li>
-            <li><b>Arenas perto de você</b> na Home, da mais perto para a mais longe, cada uma com o logo. O alcance é do plano da arena (15, 30 ou 45 km), e buscar pelo nome acha a arena em qualquer cidade.</li>
-            <li>Veja o perfil de cada arena: fotos, estrutura, modalidades, localização, eventos, aulas e quem joga ali.</li>
+            <li><b>Partidas públicas</b> na Início: com a localização do celular, as que estão a até 30 km, da mais perto para a mais longe, com a distância no card. Sem localização, as da cidade do seu perfil.</li>
+            <li><b>Torneios perto de você</b>, com a mesma regra dos 30 km, só das modalidades que você pratica.</li>
+            <li><b>Arenas perto de você</b>, da mais perto para a mais longe, cada uma com o logo. O alcance é do plano da arena (15, 30 ou 45 km), e buscar pelo nome acha a arena em qualquer cidade.</li>
+            <li>Veja o perfil de cada arena: fotos, estrutura, modalidades, localização, eventos, aulas, a fila da quadra e <b>quem joga ali</b> (os atletas com vínculo aprovado).</li>
             <li>Receba um <b>aviso no celular</b> quando abrir um torneio ou uma partida pública perto de você, na modalidade que você joga.</li>
           </ul>
         </article>
@@ -119,14 +123,18 @@
         <article class="legal-section">
           <h2><span>03</span>Partidas</h2>
           <ul class="rule-list">
-            <li>Crie uma partida com modalidade, data, local (por endereço ou numa arena), nível, visibilidade (pública ou privada) e formato. O formato já vem sugerido pela modalidade (2x2, 3x3…) e pode ser alterado.</li>
+            <li>Crie uma partida com modalidade, data, horário de início e, se quiser, de fim, local (por endereço ou numa arena), nível, visibilidade (pública ou privada) e formato. O formato já vem sugerido pela modalidade (2x2, 3x3…) e pode ser alterado.</li>
             <li>Convide atletas, entre em partidas abertas e forme os times manualmente ou por sorteio.</li>
             <li>A partida é um <b>encontro</b>: a turma joga vários jogos, cada um com seu placar.</li>
             <li>Escolha a pontuação: <b>seguir a regra da modalidade</b>, com cada set validado, ou <b>livre</b>.</li>
-            <li>No sorteio, entra primeiro quem jogou menos, e os times saem <b>equilibrados pelo nível</b> de cada um.</li>
-            <li>Cansou? Fique <b>em pausa</b>: você segue na partida, mas fica fora dos próximos jogos.</li>
+            <li>No sorteio, entra primeiro quem jogou menos, e os times saem <b>equilibrados pelo nível</b> de cada um. Posições como goleiro, levantador e pivô são espalhadas entre os times.</li>
+            <li><b>Montar partida</b>: ao lado do sorteio, escolha o parceiro e os adversários entre os confirmados. Serve para lançar o jogo que a turma combinou ou já jogou, e ele vale ponto e ranking como o sorteado.</li>
+            <li><b>Chave pela lista</b>: cole a lista do grupo e o app monta uma chave de dupla eliminação. Quem ainda não tem o app entra só com o nome, e depois pode ser ligado à conta dele.</li>
+            <li>Cansou? Fique <b>em pausa</b>: você segue na partida, mas fica fora dos próximos jogos sorteados.</li>
             <li>Lançou errado? Quem criou <b>reabre a partida</b> até 24 horas depois de encerrar.</li>
             <li>Veja a classificação da partida e vote no <b>craque do jogo</b>.</li>
+            <li>Converse no <b>chat da partida</b>, com reações e <b>enquetes</b> (uma ou várias respostas, voto secreto opcional e data para encerrar). O resultado chega para todo mundo do chat.</li>
+            <li>Digite <b>@</b> para marcar alguém: a pessoa é avisada na hora, mesmo com o chat silenciado. Segure uma mensagem para <b>copiar</b>.</li>
           </ul>
         </article>
 
@@ -135,26 +143,37 @@
           <ul class="rule-list">
             <li>Desafie outro atleta ou time: escolha o rival, monte sua equipe, defina arena, data e formato e mande uma <b>provocação</b>, escolhida entre as frases prontas do app.</li>
             <li>O rival aceita ou recusa, e cada capitão convoca o próprio time. Com os times completos, o desafio vira partida. Até lá, o desafio mostra <b>quem já aceitou e quem falta</b>.</li>
+            <li>Parceiro não pode mais ir? Depois do aceite, o capitão <b>troca um parceiro</b> do próprio time até a hora do jogo. Quem entra precisa aceitar a convocação.</li>
             <li>Coloque <b>5, 10 ou 20 pontos do ranking</b> em jogo: quem vence leva, e o time que perdeu confirma o placar em até 24 horas.</li>
             <li>Veja o <b>histórico de confrontos</b> contra o rival e os desafios expirados ou cancelados.</li>
-            <li>Compartilhe o desafio confirmado nos <b>Stories</b>, com uma imagem pronta — ou <b>cada jogo</b> com placar, com quem jogou aquele jogo, mesmo com o desafio em andamento.</li>
+            <li>Compartilhe o desafio confirmado nos <b>Stories</b>, com uma imagem pronta, ou <b>cada jogo</b> com placar, com quem jogou aquele jogo, mesmo com o desafio em andamento.</li>
             <li>Mandou o <b>link do desafio</b>? Quem recebe vê os times, quem falta aceitar, o local, a aposta e o placar de cada jogo, só olhando.</li>
-            <li>Recebeu o <b>link de um desafio entre arenas</b>? Escolha a arena e a categoria e peça entrada numa equipe — o capitão ou a arena daquela equipe aprova.</li>
+            <li>Recebeu o <b>link de um desafio entre arenas</b>? Escolha a arena e a categoria e peça entrada numa equipe. O capitão ou a arena daquela equipe aprova.</li>
           </ul>
           <h3>Desafio de marca (corrida, Hyrox e CrossFit)</h3>
           <ul class="rule-list">
             <li>Todo mundo faz a mesma prova, onde e quando quiser. Defina a data limite, chame o rival e quantos participantes quiser.</li>
             <li>Se quiser, marque um <b>ponto de encontro</b>, por endereço ou numa arena. A marca vale de qualquer lugar.</li>
-            <li><b>Corrida</b>: a mesma distância para todos — 3 km, 5 km, 10 km, meia maratona ou maratona. Vence o menor tempo, e o ranking mostra o ritmo por km.</li>
+            <li><b>Corrida</b>: a mesma distância para todos (3 km, 5 km, 10 km, meia maratona ou maratona). Vence o menor tempo, e o ranking mostra o ritmo por km.</li>
             <li><b>Hyrox</b>: Individual Open, Individual Pro ou simulado, com a descrição da prova. Vence o menor tempo.</li>
             <li><b>CrossFit</b>: o mesmo WOD para todos, medido por For Time (menor tempo), AMRAP (mais rounds e reps) ou carga máxima (maior carga). Quem fez RX fica na frente de quem fez Scaled.</li>
             <li>Cada um lança a própria marca e pode corrigir até o prazo.</li>
             <li>No fim do prazo, o resultado sai sozinho: a melhor marca ganha <b>3 pontos</b> e quem lançou marca ganha <b>1 ponto</b> no ranking.</li>
           </ul>
+          <h3>Desafio de missões</h3>
+          <ul class="rule-list">
+            <li>A sua assessoria ou arena monta um desafio com começo e fim e uma <b>missão por dia</b> (corrida, caminhada, bike, força, mobilidade…), cada uma valendo pontos.</li>
+            <li>A missão conta sozinha pelo relógio, ou você marca à mão até o meio-dia do dia seguinte. Nos dias sem missão, qualquer atividade com o tempo mínimo vale o ponto do dia livre.</li>
+            <li>Acompanhe o ranking do desafio, com lembrete no fim da tarde quando a missão do dia ainda não foi feita e o resumo da semana.</li>
+            <li>O desafio pode ser <b>grátis ou pago</b>, com camiseta ou outro uniforme. No pago, dá para pagar a entrada de até 5 amigos num pagamento só, e você tem 48 horas para pagar.</li>
+            <li>Entram os alunos com plano e, se a organização abrir, qualquer pessoa: pelo link ou na página <a href="/torneios">Torneios</a> do site, sem baixar o app para entrar. As missões são registradas no app. No fim, o resultado e os prêmios saem sozinhos.</li>
+          </ul>
           <h3>Recordes e relógio</h3>
           <ul class="rule-list">
-            <li>A melhor marca de cada prova vira o seu <b>recorde</b>, na Home e em "Meus recordes", com quanto você melhorou. O recorde atual é grátis; a evolução de cada prova (gráfico e todas as marcas) é do Premium e do Elite.</li>
-            <li>Conecte o <b>Apple Saúde</b> ou a <b>Polar</b> em "Relógios e apps": o tempo do treino entra sozinho na marca, com o selo do relógio no ranking. Também dá para enviar o arquivo do treino (FIT, GPX ou TCX).</li>
+            <li>A melhor marca de cada prova vira o seu <b>recorde</b>, na Início e em "Meus recordes", com quanto você melhorou. O recorde atual é grátis; a evolução de cada prova (gráfico e todas as marcas) é do Premium e do Elite.</li>
+            <li>Corrida feita sozinho e treino do relógio também contam para o recorde em 3, 5, 10, 21 e 42 km. <b>Só você vê</b> os seus treinos, e o recorde que sai deles só aparece no perfil se você ligar.</li>
+            <li><b>Tabela da corrida</b> (Elite): só entra tempo validado pela sua arena ou assessoria, nunca pelo próprio atleta.</li>
+            <li>Conecte o <b>Apple Saúde</b>, o <b>Health Connect</b> ou a <b>Polar</b> em "Relógios e apps": o tempo do treino entra sozinho na marca, com o selo do relógio no ranking. Também dá para enviar o arquivo do treino (FIT, GPX ou TCX).</li>
           </ul>
           <h3>Rival da semana</h3>
           <ul class="rule-list">
@@ -170,56 +189,101 @@
         </article>
 
         <article class="legal-section">
-          <h2><span>05</span>Torneios</h2>
+          <h2><span>05</span>Fila da quadra e Circuito Desafiaê</h2>
           <ul class="rule-list">
-            <li>Inscreva sua equipe ou peça para entrar na equipe de outra pessoa. O torneio pode ter várias modalidades, e cada categoria mostra a modalidade, a data, quem pode jogar, a premiação e o regulamento.</li>
-            <li>Pague a inscrição pelo app, por <b>Pix ou cartão</b> — em valor único ou no <b>lote</b> aberto na hora —, e receba o <b>ingresso com QR code</b> para o check-in. Saiu da equipe ou ela foi removida antes do chaveamento? O estorno é automático.</li>
-            <li>Acompanhe chaveamento, confrontos, classificação e placar set a set. Receba o aviso quando for a vez da sua equipe na quadra.</li>
-            <li>Quando a categoria repassa a taxa do app, o preço mostrado já vem com ela: é o valor que você paga.</li>
-            <li>Se o torneio é etapa de uma <b>temporada</b>, seus pontos entram no ranking do circuito assim que a categoria é encerrada — e o circuito tem página pública.</li>
+            <li>Chegou na arena e a quadra está cheia? Entre na <b>fila da quadra</b> pelo celular, sozinho ou com a sua dupla. Quem perde volta para o fim da fila; quem ganha fica na quadra até o limite de vitórias.</li>
+            <li>Qualquer pessoa na fila lança quem ganhou. Com o placar, o jogo conta para o ranking e para o <b>ranking do dia</b> da fila.</li>
+            <li>Acompanhe a fila na aba Fila do perfil da arena ou pelo link público dela, sem precisar de conta.</li>
+            <li><b>Circuito Desafiaê</b>: paradas de fim de semana em arenas parceiras, com fila e placar, ao longo da temporada do ranking. Inscreva-se numa categoria da parada e pague por Pix ou cartão.</li>
+            <li>Em cada parada, quem mais vence na categoria leva o <b>prêmio do dia</b>. No fim da temporada, o <b>prêmio final</b> é dividido entre os três melhores do ranking que jogaram o mínimo de paradas e a final.</li>
+            <li>O pódio e a sua posição no circuito são abertos a todos; a tabela completa é do Elite.</li>
           </ul>
-          <p>Veja tudo sobre equipes, capitão e organização na aba <a href="#torneios">Torneios</a>.</p>
         </article>
 
         <article class="legal-section">
-          <h2><span>06</span>Reservas e aulas</h2>
+          <h2><span>06</span>Torneios</h2>
+          <ul class="rule-list">
+            <li>Inscreva sua equipe ou peça para entrar na equipe de outra pessoa. O torneio pode ter várias modalidades, e cada categoria mostra a modalidade, a data, quem pode jogar, a premiação e o regulamento.</li>
+            <li>Sem parceiro? Veja as <b>equipes com vaga</b> que combinam com você antes de criar a sua, ou contrate um atleta pelo <b>Jogue comigo</b>.</li>
+            <li>Pague a inscrição pelo app, por <b>Pix ou cartão</b>, em valor único ou no <b>lote</b> aberto na hora, e receba o <b>ingresso com QR code</b>. Dá para pagar a sua e a do parceiro num pagamento só. Quem sai da equipe recebe o estorno se a organização oferecer e até a data limite dela; a regra aparece na tela da equipe. Se a organização tira você ou cancela a categoria, o dinheiro sempre volta.</li>
+            <li>Fechou a dupla? O app avisa que <b>a sua dupla fechou</b> e monta a imagem para postar que você vai jogar.</li>
+            <li>Nas <b>duplas rotativas</b>, você se inscreve sozinho, muda de parceiro a cada etapa e o ranking é seu.</li>
+            <li>Vai só torcer? <b>Siga as equipes</b> e receba o aviso do jogo e do resultado. No <b>bolão</b>, grátis e sem dinheiro, palpite o campeão (5 pontos) e o vencedor de cada jogo (1 ponto).</li>
+            <li>Quando o torneio vende <b>entrada do público</b>, compre pelo app ou pelo navegador: cada entrada tem o próprio QR code.</li>
+            <li>Também dá para se inscrever <b>pelo navegador</b>, sem baixar o app: entre com o código que chega no e-mail, preencha só o que a categoria pede e pague.</li>
+            <li>Acompanhe chaveamento, confrontos, classificação, os jogos de cada quadra e o placar set a set. Receba o aviso quando for a vez da sua equipe na quadra.</li>
+            <li>Se o torneio é etapa de uma <b>temporada</b>, seus pontos entram no ranking do circuito assim que a categoria é encerrada, e o circuito tem página pública.</li>
+            <li>Corrida e caminhada têm torneio no formato <b>prova</b>, com número de peito e retirada de kit.</li>
+          </ul>
+          <p>Veja tudo sobre equipes, pagamento, uniforme e organização na aba <a href="#torneios">Torneios</a>.</p>
+        </article>
+
+        <article class="legal-section">
+          <h2><span>07</span>Reservas e aulas</h2>
           <ul class="rule-list">
             <li><b>Reserve quadra</b> nos horários livres da arena, pague pelo app e acompanhe tudo em "Minhas reservas".</li>
-            <li>Receba o aviso de <b>horário relâmpago</b>: quadra que ia ficar vazia sai com desconto, e quem joga a modalidade na cidade é avisado. A oferta aparece na Home e vira uma reserva comum.</li>
+            <li>Receba o aviso de <b>horário relâmpago</b>: quadra que ia ficar vazia sai com desconto, e quem joga a modalidade na cidade é avisado. A oferta aparece na Início e, reservada, é uma reserva comum.</li>
             <li>Veja as <b>aulas</b> da arena, inscreva-se, pague pelo app e use o ingresso com QR code no check-in. Suas aulas ficam em "Minhas aulas".</li>
-            <li><b>Aulas perto de você</b>, na Home e no Buscar: as turmas da sua cidade, nas modalidades que você joga, nas próximas 24 horas. Cada aula já diz como você entra — pelo plano e quanto dele você já usou na semana, avulsa com o preço ou só com plano.</li>
+            <li><b>Aulas perto de você</b>, na Início e no Buscar: as turmas da sua cidade, nas modalidades que você joga, nas próximas 24 horas. Cada aula já diz como você entra: pelo plano (e quanto dele você já usou na semana), avulsa com o preço ou só com plano.</li>
             <li>Frequenta uma turma? Receba o aviso quando <b>abrir a inscrição</b> da próxima aula.</li>
             <li>Bateu horário com outro compromisso (aula, partida, torneio ou reserva)? O app mostra qual é e deixa <b>cancelar o outro e entrar no novo</b> num toque.</li>
-            <li>Contrate um <b>plano de mensalidade</b> da arena, com as modalidades e o número de aulas por semana que cabem na sua rotina. Pague a mensalidade por Pix ou cartão e acompanhe tudo em "Meus planos".</li>
+            <li>Contrate um <b>plano de mensalidade</b> da arena, com as modalidades e o número de aulas por semana que cabem na sua rotina. Pague por Pix ou cartão e acompanhe tudo em "Meus planos".</li>
+            <li><b>Fidelidade</b>: na arena que liga o cartão de selos, cada reserva, aula avulsa ou mensalidade paga vale um selo. Completou, ganha um cupom ou um brinde, e o cupom já vem aplicado no próximo pagamento.</li>
+            <li>O professor não vai poder dar a aula? Você é avisado de quem entra no lugar.</li>
           </ul>
           <p>As regras de inscrição, lista de espera, estorno e mensalidade estão em <a href="/regras#aulas">Regras</a>; as de reserva, prazo de pagamento e horário relâmpago, em <a href="/regras#reservas">Reservas</a>.</p>
         </article>
 
         <article class="legal-section">
-          <h2><span>07</span>Perfil e evolução</h2>
+          <h2><span>08</span>Treinos com a assessoria</h2>
           <ul class="rule-list">
-            <li>Nível por modalidade (E, D, C, B, A e Profissional), <b>pedido a uma arena</b> e aprovado por ela.</li>
-            <li><b>Nível validado</b>: quando a arena aprova, o perfil ganha o selo com o nome dela e a data. Trocar de arena na modalidade, ou mudar o próprio nível, derruba a validação.</li>
-            <li><b>Ranking competitivo</b>: um rating por modalidade que mede habilidade, com divisões de Bronze a Lenda e temporadas por trimestre. Todo atleta, no plano grátis também, vê o seu rating, as suas posições (cidade, estado, Brasil e arena) e o histórico; no Elite, também as tabelas com os outros atletas. O emblema da divisão no perfil aparece para todos.</li>
+            <li>Aluno de uma assessoria de corrida ou caminhada vê a <b>planilha</b> em "Meus treinos", semana a semana, assim que ela é liberada.</li>
+            <li>O treino do relógio entra sozinho e mostra se você fez, fez parte ou não fez. Sem relógio, toque em <b>"Fiz este treino"</b>. Dê a nota de esforço e avise se sentiu dor.</li>
+            <li>Precisa trocar o dia? Mude o treino para outro dia da mesma semana, de hoje em diante.</li>
+            <li>Responda o <b>questionário de saúde</b> (PAR-Q), cadastre suas <b>provas</b> e veja as suas zonas de treino, ajustadas pelo professor a partir dos testes.</li>
+            <li>Converse com a turma no <b>chat do grupo</b> e receba o aviso dos <b>encontros</b> do grupo, com dia, hora e local.</li>
+          </ul>
+          <p>Como a assessoria monta e acompanha tudo isso está na aba <a href="#assessoria">Assessoria</a>.</p>
+        </article>
+
+        <article class="legal-section">
+          <h2><span>09</span>Perfil e evolução</h2>
+          <ul class="rule-list">
+            <li><b>Nível por modalidade</b>, em seis degraus: E Aprendiz, D Iniciante, C Iniciante avançado, B Intermediário, A Avançado e P Profissional (CrossFit e Hyrox têm escala própria).</li>
+            <li><b>Nível validado</b>: a arena onde você tem vínculo aprovado naquela modalidade confirma o seu nível, e o perfil ganha o selo com o nome dela e a data. Trocar de arena na modalidade, ou mudar o próprio nível, derruba a validação.</li>
+            <li><b>Como você joga</b>: em cada modalidade, diga o lado (direita, esquerda ou os dois, nas modalidades de dupla), a posição, o pé ou a mão, e outros detalhes do seu jeito de jogar. Tudo opcional e público como o nível; ajuda o sorteio e quem procura parceiro.</li>
+            <li><b>Ranking competitivo</b>: um rating por modalidade que mede habilidade, com divisões de Bronze a Lenda e temporadas por trimestre. Todo atleta vê o próprio rating, as posições (cidade, estado, Brasil e arena) e o histórico, inclusive no plano grátis. As tabelas com os outros atletas são do Elite. O emblema da divisão no perfil aparece para todos.</li>
             <li><b>Estatísticas</b>: totais, sequências, últimos jogos e desempenho por modalidade no Premium; sets, mês a mês, parceiros e arenas no Elite. Histórico de partidas e conquistas.</li>
+            <li><b>Títulos</b>: o torneio e a corrida que você ganhou aparecem em Conquistas, e tocar abre o campeonato.</li>
             <li>Compartilhe o <b>selo e a posição</b> como story, já montados com a sua marca.</li>
-            <li>No perfil de outro atleta, veja o <b>confronto</b> entre vocês (vitórias, empates e derrotas), a sua chance contra ele e as arenas onde ele tem vínculo aprovado. As sequências contra o rival são do Premium; os últimos confrontos e o resultado por arena e por parceiro, do Elite.</li>
+            <li>No perfil de outro atleta, veja o <b>confronto</b> entre vocês (vitórias, empates e derrotas), a sua chance contra ele, como ele joga e as arenas onde ele tem vínculo aprovado. As sequências contra o rival são do Premium; os últimos confrontos e o resultado por arena e por parceiro, do Elite.</li>
+            <li><b>Jogue comigo</b>: ligue no seu perfil e cobre para fazer dupla em torneio com quem está sem parceiro. Você escolhe o preço por modalidade e as cidades onde joga, e recebe direto no seu Mercado Pago. Só para maiores de 18 anos.</li>
             <li>"Meus tickets" reúne os ingressos de torneios e aulas.</li>
             <li>Depois de jogar numa arena, <b>avalie a arena</b> com estrelas e um comentário.</li>
-            <li>Veja o perfil de outros atletas. Bloqueie ou denuncie quando precisar — dá para denunciar atleta, avaliação de arena, arena, torneio e desafio entre arenas.</li>
+            <li>Bloqueie ou denuncie quando precisar: dá para denunciar atleta, avaliação de arena, arena, torneio, desafio entre arenas e mensagem de chat.</li>
           </ul>
         </article>
 
         <article class="legal-section">
-          <h2><span>08</span>Notificações e conta</h2>
+          <h2><span>10</span>Fotos dos seus jogos</h2>
           <ul class="rule-list">
-            <li>Notificações no celular, com preferências por categoria, e lembretes.</li>
+            <li>Ache <b>fotógrafos</b> em Buscar › Atletas › Fotógrafos, pelo nome ou pela sua cidade, filtrando pela modalidade.</li>
+            <li>Com o <b>reconhecimento facial</b> ligado (uma selfie, só para maiores de 18 anos), você é avisado quando aparece numa pasta de fotos publicada. Desligar apaga a selfie e os rostos encontrados.</li>
+            <li>Compre as fotos e os vídeos em que você aparece, ou o pacote inteiro, pelo navegador, por Pix ou cartão. Dá para comprar <b>sem criar conta</b>: o link dos originais chega no e-mail.</li>
+            <li><b>Pasta grátis</b>: informe o nome e o WhatsApp uma vez e baixe a pasta inteira, sem pagar.</li>
+          </ul>
+        </article>
+
+        <article class="legal-section">
+          <h2><span>11</span>Notificações e conta</h2>
+          <ul class="rule-list">
+            <li>Notificações no celular, com preferências por categoria, e lembretes. Sem aparelho com notificação, os avisos de torneio chegam por e-mail.</li>
             <li>Idioma (português ou inglês), segurança da conta, assinatura, ajuda e exclusão de conta.</li>
           </ul>
         </article>
 
         <article class="legal-section">
-          <h2><span>09</span>Planos do atleta</h2>
+          <h2><span>12</span>Planos do atleta</h2>
           <div class="rules-table-wrap">
             <table class="rules-table">
               <thead><tr><th>Plano</th><th>O que inclui</th></tr></thead>
@@ -239,24 +303,26 @@
         <div class="rules-part-head">
           <span class="eyebrow"><span class="dot"></span> Parte 2</span>
           <h2>Arena</h2>
-          <p>Agenda, quadras, reservas, torneios, aulas e o financeiro da arena num só painel.</p>
+          <p>Agenda, quadras, reservas, torneios, aulas e o financeiro da arena num só painel, de uma unidade ou de uma rede.</p>
         </div>
 
         <article class="legal-section">
           <h2><span>01</span>Cadastro e perfil</h2>
           <ul class="rule-list">
-            <li>Cadastre a arena em poucos passos: nome, localização, fotos, modalidades, estrutura e comodidades, preço e forma de pagamento.</li>
+            <li>Cadastre a arena em poucos passos: nome, localização, fotos, modalidades, estrutura e comodidades, preço e forma de pagamento. O cadastro é feito no app ou no computador, pelo navegador.</li>
             <li>Mantenha o <b>perfil público</b> atualizado, com fotos, serviços, modalidades e níveis atendidos. A página mostra também <b>quem joga ali</b> (atletas com vínculo aprovado).</li>
-            <li>Mande o <b>logo da arena</b> (opcional): ele é o círculo da arena em "Arenas perto de você", na Home dos atletas. A arena aparece até onde o plano alcança: Básico 15 km, Premium 30 km e Elite 45 km.</li>
+            <li>Mande o <b>logo da arena</b> (opcional): ele é o círculo da arena em "Arenas perto de você", na Início dos atletas. A arena aparece até onde o plano alcança: Básico 15 km, Premium 30 km e Elite 45 km.</li>
           </ul>
         </article>
 
         <article class="legal-section">
           <h2><span>02</span>Painel e agenda</h2>
           <ul class="rule-list">
-            <li><b>Painel</b> com o dia inteiro da arena — partidas, reservas e aulas — e os desafios ativos, lado a lado, para responder ou convocar na hora.</li>
+            <li><b>Painel</b> com o dia inteiro da arena (partidas, reservas e aulas) e os desafios ativos, lado a lado, para responder ou convocar na hora.</li>
             <li>Avisos do que pede ação: quadra parada há dias e mensalidade vencida a cobrar.</li>
             <li>Abas de jogos, calendário e um atalho central para agendar.</li>
+            <li>No computador, o mesmo painel abre no navegador, com a agenda em colunas.</li>
+            <li><b>Datas comemorativas</b> marcadas na agenda, com aviso antes e o torneio ou evento já aberto com nome e data.</li>
           </ul>
         </article>
 
@@ -269,23 +335,32 @@
             <li><b>Horário relâmpago</b>: solte um horário ocioso com desconto sobre a sua tabela e avise quem joga a modalidade na cidade. Acompanhe as ofertas no ar e quanto de quadra parada virou dinheiro. Está no mesmo plano das reservas.</li>
             <li>Conecte a conta do <b>Mercado Pago</b> para receber os pagamentos de reservas, aulas e inscrições.</li>
           </ul>
+          <h3>Fila da quadra</h3>
+          <ul class="rule-list">
+            <li>Cadastre filas por modalidade e categoria (livre, masculino, feminino ou misto), com as quadras, o formato, os dias e o horário. Cada fila liga e desliga sozinha e zera no fim do dia.</li>
+            <li>Os atletas entram pelo celular e lançam quem ganhou. A equipe da arena, professor incluído, pausa, reordena, tira, põe convidado sem conta e corrige a última rodada.</li>
+            <li>Um <b>link público</b> e um <b>telão</b> por arena, para deixar a fila na TV.</li>
+            <li>Grátis, em qualquer plano ativo.</li>
+          </ul>
         </article>
 
         <article class="legal-section">
           <h2><span>04</span>Jogos, eventos e torneios</h2>
           <ul class="rule-list">
             <li>Crie jogos com formato sugerido pela modalidade e escolha da pontuação, e crie eventos.</li>
-            <li>Organize <b>torneios</b> completos, com uma ou mais modalidades: categorias, equipes, ingresso por lote, moderadores, chaveamento com fila por quadra, check-in por QR code, disputa de 3º lugar e página ao vivo. Detalhes na aba <a href="#torneios">Torneios</a>.</li>
+            <li>Organize <b>torneios</b> completos, com uma ou mais modalidades: categorias, ingresso por lote, uniforme, moderadores, chaveamento com fila por quadra, mesa do placar, check-in por QR code, entrada do público e página ao vivo. Corrida e caminhada têm o formato <b>prova</b>. Detalhes na aba <a href="#torneios">Torneios</a>.</li>
             <li>Guarde um <b>modelo de regulamento</b> por modalidade (atraso, W.O., uniforme, bola). Ao criar cada categoria, o app copia o modelo da modalidade dela.</li>
             <li>Toda categoria de torneio tem <b>taxa de inscrição</b>, e a conta do Mercado Pago da arena precisa estar conectada para publicar: é por ela que o dinheiro entra.</li>
-            <li>Escolha, em cada categoria, se a arena <b>absorve</b> a taxa do app ou se a <b>repassa</b> ao atleta — no repasse, o preço mostrado já vem com a taxa e a arena recebe a inscrição cheia.</li>
+            <li>Escolha, em cada categoria, se a arena <b>absorve</b> a taxa do app ou se a <b>repassa</b> ao atleta. No repasse, o preço mostrado já vem com a taxa e a arena recebe a inscrição cheia.</li>
             <li><b>Cancele</b> o torneio inteiro ou só uma categoria, antes de começar: quem já pagou é estornado automaticamente, no Pix ou no cartão.</li>
+            <li>Todo torneio publicado e todo desafio de missões ganha um <b>vídeo de divulgação</b> pronto para postar.</li>
+            <li>Seja <b>parada do Circuito Desafiaê</b>: o Desafiaê convida, a arena aceita, bloqueia as quadras e recebe a parte dela de cada inscrição direto no Mercado Pago.</li>
           </ul>
           <h3>Temporada (circuito)</h3>
           <ul class="rule-list">
-            <li>Junte vários torneios numa <b>temporada</b>: cada etapa é um torneio normal e o circuito só soma os pontos, sempre do <b>atleta</b> — dupla e time podem mudar de formação entre as etapas.</li>
+            <li>Junte vários torneios numa <b>temporada</b>: cada etapa é um torneio normal e o circuito só soma os pontos, sempre do <b>atleta</b>. Dupla e time podem mudar de formação entre as etapas.</li>
             <li>Crie em etapas: informações e capa, categorias, tabela de pontuação e revisão.</li>
-            <li>Tabela padrão de 100 a 10 pontos do 1º ao 8º, mais pontos de participação e <b>descarte</b> opcional das piores etapas — tudo editável.</li>
+            <li>Tabela padrão de 100 a 10 pontos do 1º ao 8º, mais pontos de participação e <b>descarte</b> opcional das piores etapas, tudo editável.</li>
             <li>Ligue o torneio como etapa e aponte a categoria dele para a categoria da temporada. Etapa com a categoria encerrada entra no ranking sozinha.</li>
             <li><b>Página pública</b> com o ranking do circuito, e esse link não expira.</li>
           </ul>
@@ -297,8 +372,9 @@
           <ul class="rule-list">
             <li><b>Arena x arena</b>: desafie outra arena montando um torneio com categorias por nível. A arena desafiada aceita, recusa ou sugere ajustes.</li>
             <li>Divulgue o desafio entre arenas por <b>link ou Stories</b>: quem tem conta escolhe a arena e a categoria e pede entrada numa equipe. Só o capitão ou a arena daquela equipe aprova, até o chaveamento ser gerado.</li>
-            <li>O desafio entre arenas também tem <b>taxa de inscrição</b> por categoria, cobrada só de quem entra pelo link — atleta convocado pela arena não paga. As duas arenas precisam da conta do Mercado Pago conectada, porque cada uma recebe a inscrição dos atletas da própria equipe.</li>
+            <li>O desafio entre arenas também tem <b>taxa de inscrição</b> por categoria, cobrada só de quem entra pelo link; atleta convocado pela arena não paga. As duas arenas precisam da conta do Mercado Pago conectada, porque cada uma recebe a inscrição dos atletas da própria equipe.</li>
             <li><b>Desafio recorrente</b>: crie o desafio do mês, com dois lados e categorias por dia, horário e quadra. O app sorteia os confrontos toda semana.</li>
+            <li><b>Desafio de missões</b>: monte um período com uma missão por dia, os pontos de cada uma e os prêmios, grátis ou pago, com uniforme. No pago, você decide se quem sai recebe a entrada de volta, e até que dia. Abra só para os alunos ou para quem tiver o link. A gestão ou o professor cria, em qualquer plano ativo.</li>
           </ul>
         </article>
 
@@ -308,9 +384,10 @@
             <li>Crie turmas e sessões com professores da sua equipe, com os níveis aceitos, vagas, lista de espera e preço de aula avulsa.</li>
             <li><b>Turma aberta</b>, para quem tem plano ou paga a avulsa, ou <b>turma fixa</b>, só com os alunos da lista que você monta: eles já ficam em todas as aulas e podem desmarcar um dia.</li>
             <li>A gestão, a recepção ou o professor põe na aula quem pediu no balcão ou chegou na hora.</li>
+            <li><b>Substituto de aula</b>: o professor avisa que não vai poder, a gestão convida um ou mais professores e entra o primeiro que aceitar. Os alunos são avisados.</li>
             <li>Alunos se inscrevem e pagam pelo app. O check-in é feito pela câmera, lendo o QR code do ingresso.</li>
             <li>No check-in, veja o <b>nível e a situação de cada aluno</b>: plano em dia ou atrasado, uso da semana, avulsa paga ou posto pela equipe. O aviso não trava a chegada.</li>
-            <li>Suas turmas abertas aparecem em <b>"Aulas perto de você"</b> para os jogadores da cidade, e quem frequenta é avisado quando a inscrição abre.</li>
+            <li>Suas turmas abertas aparecem em <b>"Aulas perto de você"</b> para os atletas da cidade, e quem frequenta é avisado quando a inscrição abre.</li>
             <li>Turma criada por engano, sem inscrição nem agregador, pode ser <b>excluída</b>. Com histórico, ela é encerrada.</li>
           </ul>
           <h3>Planos de alunos (mensalidade)</h3>
@@ -321,14 +398,14 @@
             <li>Coloque os alunos que já frequentam a arena num plano. A cobrança só começa quando você confirma.</li>
             <li>Você é avisado quando um aluno é bloqueado por atraso ou cancela o plano.</li>
           </ul>
-          <h3>TotalPass e Wellhub</h3>
+          <h3>TotalPass (Wellhub em breve)</h3>
           <ul class="rule-list">
-            <li>Conecte os agregadores: o check-in do aluno cai sozinho na aula da modalidade aceita, mesmo sem ele ter o Desafiaê. O que não bate com nenhuma aula fica para a equipe encaixar ou recusar.</li>
-            <li>Publique as aulas no app do agregador para reserva e defina quantas <b>vagas por turma</b> cada um pode ocupar. Na turma fixa, o agregador só pega a vaga de quem desmarcou.</li>
+            <li>Conecte o agregador: o check-in do aluno cai sozinho na aula da modalidade aceita, mesmo sem ele ter o Desafiaê. O que não bate com nenhuma aula fica para a equipe encaixar ou recusar. Com a aula cheia, o check-in é recusado sozinho.</li>
+            <li>Publique as aulas no app do agregador para reserva e defina quantas <b>vagas por turma</b> ele pode ocupar e quando a reserva abre (24 horas, 2, 3 ou 7 dias antes). Na turma fixa, o agregador só pega a vaga de quem desmarcou.</li>
             <li>Confira as visitas do mês na <b>conciliação</b>, com a receita estimada pelo valor por visita.</li>
           </ul>
           <p>As regras estão em <a href="/regras#aulas">Regras</a>.</p>
-          <p>Aulas, turma fixa e planos de alunos valem em <b>todos os planos</b> da arena, a partir do Básico. TotalPass e Wellhub são do plano <b>Elite</b>.</p>
+          <p>Aulas, turma fixa e planos de alunos valem em <b>todos os planos</b> da arena, a partir do Básico. O TotalPass é do plano <b>Elite</b>; o Wellhub chega em breve.</p>
         </article>
 
         <article class="legal-section">
@@ -338,20 +415,41 @@
             <li>"Meus atletas" mostra quem frequenta a arena e destaca <b>quem sumiu</b>, para chamar de volta.</li>
             <li>Receba <b>avaliações</b> só de quem jogou na arena: o app pede a nota depois de uma partida, torneio, aula ou reserva.</li>
           </ul>
+          <h3>Fidelidade</h3>
+          <ul class="rule-list">
+            <li>Ligue um <b>cartão de selos</b> para reserva, aula avulsa ou mensalidade. Você escolhe quantos selos, o prêmio (5% a 50% de desconto, um item grátis ou um brinde com foto) e a validade do cupom.</li>
+            <li>O selo nasce do pagamento, inclusive o do balcão, e o cupom já vem aplicado quando o cliente vai pagar de novo.</li>
+            <li>No brinde, o cliente mostra o QR code e a recepção entrega. É do plano Premium para cima.</li>
+          </ul>
         </article>
 
         <article class="legal-section">
           <h2><span>08</span>Gestão</h2>
           <ul class="rule-list">
-            <li><b>Financeiro</b> com o resumo do que a arena recebe: reservas, torneios, aulas e mensalidades. É do plano Premium para cima.</li>
-            <li><b>Analytics</b> com o mapa de ocupação por dia e horário, o movimento repartido entre aula, torneio, desafio e jogo, as <b>quadras mais paradas</b>, <b>quem mais frequenta</b> (separando aluno de quem ainda não é) as visitas pelo agregador e a adesão de cada plano de mensalidade. É do plano Elite.</li>
+            <li><b>Financeiro</b>: o caixa da arena, com o que entrou pelo app (reservas, torneios, aulas e mensalidades) separado do que você lançou à mão, o saldo de hoje e o previsto do mês.</li>
+            <li><b>Contas a pagar e a receber</b>: mensalidade, reserva e inscrição em aberto aparecem sozinhas. Lance as despesas, com repetição todo mês, e o <b>aluguel fixo</b> de loja, bar ou escolinha.</li>
+            <li><b>Folha</b>: salário, diária, vale-transporte, bônus e desconto de cada pessoa. INSS, FGTS e outros encargos ficam com o contador. Dá para cobrar <b>matrícula</b> na primeira mensalidade. O Financeiro é do plano Premium para cima.</li>
+            <li><b>Ganhos do professor</b>: fixo do mês, por aula, por aluno presente ou porcentagem. O app faz a conta do mês e o professor recebe o extrato em PDF. Em qualquer plano ativo.</li>
+            <li><b>Escala da equipe</b>: turnos da semana por função, aviso quando falta gente num horário, troca e folga com a sua aprovação. Em qualquer plano ativo.</li>
+            <li><b>Analytics</b> com o mapa de ocupação por dia e horário, o movimento repartido entre aula, torneio, desafio e jogo, as <b>quadras mais paradas</b>, <b>quem mais frequenta</b> (separando aluno de quem ainda não é), as visitas pelo agregador e a adesão de cada plano de mensalidade. É do plano Elite.</li>
             <li>Convide a sua <b>equipe</b> e defina o papel de cada pessoa (veja a aba <a href="#equipe">Equipe</a>).</li>
             <li>Lembretes, notificações por categoria, idioma, assinatura e exclusão de conta.</li>
           </ul>
         </article>
 
+        <article class="legal-section" id="unidades" style="scroll-margin-top:100px">
+          <h2><span>09</span>Unidades (rede de arenas)</h2>
+          <ul class="rule-list">
+            <li>Tem mais de um endereço? Cadastre as outras <b>unidades</b> na mesma conta. Cada unidade é uma arena completa, com quadras, aulas, alunos, equipe, Mercado Pago e página pública próprios. A arena do cadastro é a matriz.</li>
+            <li>O plano Premium da dona cobre <b>3 unidades</b> (a matriz e mais 2), e o Elite cobre <b>10</b>. Para ir além, o Desafiaê libera unidades extras por contrato.</li>
+            <li>Só a dona cria unidade e vê todas. A equipe de cada unidade (gerente, administrador, professor, recepção) trabalha só na unidade dela.</li>
+            <li>Adicione um <b>gestor da rede</b>: ele administra todas as unidades, inclusive as que nascerem depois, sem criar unidade nem mexer no plano.</li>
+            <li><b>Painel da rede</b> e <b>extrato da rede</b>, com o período que você escolher, no Premium e no Elite. A <b>análise da rede</b> (receita por origem, ocupação por período do dia e atividades, por unidade) é do Elite.</li>
+          </ul>
+        </article>
+
         <article class="legal-section">
-          <h2><span>09</span>Planos da arena</h2>
+          <h2><span>10</span>Planos da arena</h2>
           <div class="rules-table-wrap">
             <table class="rules-table plan-table">
               <thead><tr><th>Recurso</th><th>Básico</th><th>Premium</th><th>Elite</th></tr></thead>
@@ -359,21 +457,28 @@
                 <tr><td>Perfil, visibilidade no Desafiaê e serviços</td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
                 <tr><td>Cadastro das quadras</td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
                 <tr><td>Partidas</td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
-                <tr><td>Torneios</td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
-                <tr><td>Reservas de quadras</td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
-                <tr><td>Financeiro completo</td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
-                <tr><td>Desafio das arenas</td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
-                <tr><td>Desafio recorrente</td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
+                <tr><td>Torneios, uniforme e mesa do placar</td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
+                <tr><td>Fila da quadra</td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
                 <tr><td>Aulas e turmas com professores, inclusive turma fixa</td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
                 <tr><td>Planos de mensalidade dos alunos</td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
+                <tr><td>Escala da equipe e ganhos do professor</td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
+                <tr><td>Datas comemorativas na agenda</td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
+                <tr><td>Desafio de missões</td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
+                <tr><td>Reservas de quadras e horário relâmpago</td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
+                <tr><td>Financeiro com caixa, contas, aluguel fixo e folha</td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
+                <tr><td>Fidelidade com cartão de selos</td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
+                <tr><td>Desafio das arenas</td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
+                <tr><td>Desafio recorrente</td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
+                <tr><td>Painel e extrato da rede de unidades</td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
                 <tr><td>Temporada (circuito) com ranking público</td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
-                <tr><td>TotalPass e Wellhub</td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
-                <tr><td>Analytics da arena</td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
+                <tr><td>TotalPass (Wellhub em breve)</td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
+                <tr><td>Analytics da arena e análise da rede</td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-no" aria-label="Não incluso">—</span></td><td><span class="plan-yes" aria-label="Incluso"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></td></tr>
+                <tr><td>Unidades na mesma conta (com a matriz)</td><td>1</td><td>3</td><td>10</td></tr>
                 <tr><td>Alcance em "Arenas perto de você"</td><td>15 km</td><td>30 km</td><td>45 km</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Os valores de cada plano aparecem no app, na hora de assinar.</p>
+          <p>Os valores de cada plano aparecem no app, na hora de assinar. A assessoria de corrida tem planos próprios, contados por aluno (veja a aba <a href="#assessoria">Assessoria</a>).</p>
           <p>Sem plano ativo, a arena não cria torneio, evento, aula, desafio entre arenas, desafio recorrente, série de horário fixo nem reserva pela equipe. O que já está publicado continua, e o atleta não sente: inscrição, reserva e pedido de vínculo seguem normais.</p>
         </article>
       </div>
@@ -392,12 +497,15 @@
             <table class="rules-table">
               <thead><tr><th>Papel</th><th>O que pode fazer</th></tr></thead>
               <tbody>
-                <tr><td>Dono</td><td>Tudo: perfil, quadras, reservas, torneios, desafios, aulas, clientes, financeiro, analytics, equipe e assinatura</td></tr>
-                <tr><td>Administrador</td><td>Tudo o que o dono faz, inclusive convidar e remover membros da equipe</td></tr>
-                <tr><td>Gerente</td><td>Tudo, menos convidar ou remover membros. Lança placar de torneio e decide confrontos anulados</td></tr>
-                <tr><td>Atendente</td><td>O dia a dia: reservas, partidas comuns, lembretes e notificações, e a recepção das aulas (põe aluno na aula e faz o check-in). Vê a equipe, sem editar</td></tr>
-                <tr><td>Professor</td><td>Dá aulas: vê só as próprias aulas e turmas, põe aluno na aula e faz o check-in. Não cria nem edita turma e não opera a arena</td></tr>
-                <tr><td>Moderador</td><td>Não faz parte da equipe fixa: é convidado por e-mail para um torneio, a qualquer momento até ele ser encerrado. Lança e corrige o placar, escolhe o craque do jogo, faz o check-in, aprova e remove equipes, marca quem pagou por fora e decide quem avança em confronto anulado. Não edita categorias, não publica nem cancela o torneio, e perde o acesso depois da data de fim</td></tr>
+                <tr><td>Dono</td><td>Tudo: perfil, quadras, reservas, torneios, desafios, aulas, clientes, financeiro, analytics, equipe e assinatura. Só o dono cria unidade e vê a rede inteira</td></tr>
+                <tr><td>Gestor da rede</td><td>Administrador em todas as unidades da rede, inclusive nas que nascerem depois, com o painel e o extrato da rede. Não cria unidade nem mexe no plano</td></tr>
+                <tr><td>Administrador</td><td>Tudo o que o dono faz na unidade, inclusive convidar e remover membros da equipe</td></tr>
+                <tr><td>Gerente</td><td>Tudo, menos convidar ou remover membros. Lança placar de torneio, decide confrontos anulados e registra patrocínios e despesas do torneio</td></tr>
+                <tr><td>Recepção</td><td>O dia a dia: reservas, partidas comuns, lembretes e notificações, a recepção das aulas (põe aluno na aula e faz o check-in), a fila da quadra e a entrega do brinde da fidelidade. Vê a equipe e a escala, sem editar</td></tr>
+                <tr><td>Professor</td><td>Dá aulas: vê só as próprias aulas e turmas, põe aluno na aula e faz o check-in. Na assessoria, monta a planilha e marca os encontros dos alunos e grupos dele. Vê os próprios ganhos e avisa quando não pode dar uma aula. Não cria nem edita turma e não opera a arena</td></tr>
+                <tr><td>Equipe</td><td>Limpeza, manutenção, bar e outros: vê só a própria escala, pede troca e folga. Não abre o painel da arena</td></tr>
+                <tr><td>Organizador do torneio</td><td>Cuida de um torneio inteiro pela arena: categorias, inscrições, Pix, chaveamento, placar, patrocínios, despesas e cancelamento. Não vê nada da arena fora daquele torneio</td></tr>
+                <tr><td>Moderador</td><td>Não faz parte da equipe fixa: é convidado por e-mail para um torneio, a qualquer momento até ele ser encerrado. Começa os jogos, usa a mesa do placar, lança e corrige o placar, escolhe o craque do jogo, faz o check-in, troca equipes de lugar no chaveamento, muda jogo de quadra e decide quem avança em confronto anulado. Não aprova inscrição, não gera Pix, não edita categorias, não publica nem cancela o torneio, e perde o acesso depois da data de fim</td></tr>
               </tbody>
             </table>
           </div>
@@ -425,22 +533,69 @@
           <h2><span>01</span>Organização (arena)</h2>
           <ul class="rule-list">
             <li>Crie o torneio em etapas: informações, categorias e revisão.</li>
-            <li>Um torneio pode ter <b>várias modalidades</b>. Cada categoria tem a sua modalidade, data e hora (dentro do período do torneio), regulamento, <b>quem pode jogar</b> (níveis, só nível validado, gênero — inclusive misto — e idade) e premiação do 1º ao 3º.</li>
-            <li>Com o torneio publicado, ainda dá para incluir categoria nova.</li>
-            <li>Formatos: eliminação simples, dupla eliminação, grupos + eliminação, todos contra todos e pontos corridos, com turno e returno.</li>
+            <li>Um torneio pode ter <b>várias modalidades</b>. Cada categoria tem a sua modalidade, data e hora (dentro do período do torneio), regulamento, <b>quem pode jogar</b> (níveis, só nível validado, gênero, inclusive misto, e idade) e premiação do 1º ao 3º.</li>
+            <li>Com o torneio publicado, ainda dá para incluir categoria nova, e editar ou apagar a que não tem inscrito.</li>
+            <li>Formatos: eliminação simples, dupla eliminação (com semifinal cruzada, disputa de 3º e final), grupos + eliminação, todos contra todos e pontos corridos, com turno e returno.</li>
             <li>Disputa de <b>3º lugar</b> opcional em cada categoria de mata-mata.</li>
-            <li>Crie equipes pela arena e convide <b>moderadores</b> por e-mail, a qualquer momento até o torneio encerrar — inclusive no dia.</li>
-            <li><b>Aprove as inscrições</b>: equipe completa e paga só entra no chaveamento depois da aprovação. Marque quem <b>pagou por fora</b> e remova equipe antes do chaveamento, com estorno automático para quem pagou pelo app.</li>
-            <li>Venda o ingresso em valor único ou em <b>lotes</b>, um aberto por vez, virando ao esgotar, numa data ou no que vier primeiro.</li>
-            <li>Check-in pela câmera, lendo o QR code do ingresso.</li>
-            <li>Chaveamento com <b>fila por quadra</b>: quando uma quadra libera, o próximo confronto entra nela. O horário também pode ser marcado à mão.</li>
-            <li>O app avisa quando a configuração da categoria não fecha com as equipes inscritas, antes de gerar o chaveamento. <b>"Gerar de todas"</b> sorteia as categorias prontas e avisa quem está travando as outras.</li>
-            <li>Placar com a <b>regra de cada esporte</b> (gols, pontos ou sets) e desempate automático por modalidade. Errou? <b>Corrija o placar</b> enquanto a categoria não encerra.</li>
-            <li>Escolha o <b>craque do jogo</b> ao lançar o placar; a categoria destaca com a coroa quem foi escolhido mais vezes.</li>
+            <li>Equipe fixa, montada pelo capitão, ou <b>equipes por sorteio</b>: cada atleta se inscreve sozinho e as equipes saem equilibradas pelo nível ao gerar o chaveamento, ou sorteadas entre as <b>listas</b> que você montar. Na mista, toda equipe tem uma mulher e um homem; nas modalidades de dupla, cada dupla sai com um atleta de cada lado.</li>
+            <li><b>Duplas rotativas</b>: de 2 a 6 etapas, com as duplas sorteadas de novo em cada uma e ranking por atleta. Você escolhe como se pontua, se o parceiro pode repetir e o desempate.</li>
+            <li>Na dupla eliminação e no mata-mata com 7 equipes ou mais, <b>todo mundo joga a 1ª rodada</b>.</li>
+            <li>Convide <b>moderadores</b> por e-mail, a qualquer momento até o torneio encerrar, inclusive no dia, ou um <b>organizador</b>, que cuida do torneio inteiro pela arena.</li>
+            <li>Quem trabalha no torneio tem um <b>chat da equipe</b>, com o tutorial do árbitro fixado no topo.</li>
             <li><b>Regulamento</b> de cada categoria em texto livre, já preenchido com o modelo da modalidade da arena e editável até o torneio terminar. Mudou o regulamento de um torneio publicado, quem está inscrito é avisado.</li>
-            <li>Passada a data de fim, jogos sem placar são anulados. No mata-mata, a organização escolhe quem avança.</li>
-            <li>Toda categoria cobra <b>inscrição</b> (com a conta do Mercado Pago conectada para publicar), e cada uma define se a arena absorve a taxa do app ou a repassa ao atleta.</li>
             <li>Junte torneios numa <b>temporada</b>: cada etapa pontua o atleta e o circuito tem ranking com página pública. Recurso do plano Elite.</li>
+          </ul>
+          <h3>Inscrição e pagamento</h3>
+          <ul class="rule-list">
+            <li>Toda categoria cobra <b>inscrição</b> (com a conta do Mercado Pago conectada para publicar), e cada uma define se a arena absorve a taxa do app ou a repassa ao atleta.</li>
+            <li>Venda o ingresso em valor único ou em <b>lotes</b>, um aberto por vez, virando ao esgotar, numa data ou no que vier primeiro. Quem abre o pagamento segura a vaga do lote por 30 minutos.</li>
+            <li>Defina um <b>limite de equipes</b> por categoria e escolha se ele aparece. A gestão abre ou fecha vagas até o chaveamento.</li>
+            <li><b>Desconto por tempo limitado</b>: de 1% a 50%, até a data e hora que você escolher. Liga, prorroga ou encerra a qualquer hora, mesmo com inscritos.</li>
+            <li><b>Desconto no pagamento casado</b>: de 1% a 50% em cada inscrição quando um pagamento só cobre duas ou mais pessoas da equipe. Com os dois descontos, o casado vem depois do por tempo.</li>
+            <li><b>Aprove as inscrições</b>: equipe completa e paga só entra no chaveamento depois da aprovação, e a gestão é avisada quando há equipe esperando.</li>
+            <li>Atleta que ainda não pagou? A organização <b>gera o Pix dele</b> na folha da equipe, para a equipe inteira ou para um atleta, e manda o código. O dinheiro entra no recebido e tem o mesmo estorno de quando ele paga pelo app. Pagou direto para a arena? Marque <b>"Pagou por fora"</b>.</li>
+            <li><b>Inscreva direto ou mande convite</b>, na categoria ou pelo botão "Convocar atletas" dos Inscritos. Quem não tem conta é cadastrado ali, até sem e-mail.</li>
+            <li><b>Substitua um atleta</b>: alguém não pode ir? Coloque outra pessoa na vaga até o primeiro jogo da equipe. O pagamento, o lote e a aprovação continuam.</li>
+            <li><b>Estorno e data limite</b>: você decide se quem sai recebe o dinheiro de volta, e até que dia. Também dá para <b>travar a saída</b>: aí só a organização tira alguém.</li>
+            <li>Baixe a <b>lista de inscritos em PDF</b>, por categoria.</li>
+            <li>Remova equipe antes do chaveamento, com estorno automático para quem pagou pelo app. Mova um atleta de uma equipe para outra direto, sem pedido.</li>
+          </ul>
+          <h3>Uniforme</h3>
+          <ul class="rule-list">
+            <li>Ligue o <b>uniforme</b> no torneio, crie os modelos com os tamanhos (PP a XGG), as fotos do kit e um prazo. Vem incluso na inscrição.</li>
+            <li>Até o prazo, cada atleta escolhe modelo e tamanho antes de pagar. Acompanhe o <b>pedido</b> (total por modelo e tamanho de quem pagou), deixe uma observação para a confecção e lembre quem falta.</li>
+            <li>Lance quantas peças <b>encomendou</b>: depois do prazo, quem chega escolhe dentro da <b>sobra</b>. Marque a entrega do kit de cada atleta.</li>
+          </ul>
+          <h3>Entrada do público</h3>
+          <ul class="rule-list">
+            <li>Venda entrada para quem vem assistir a um torneio público: crie os tipos (inteira, meia, grátis), com preço, quantidade e os dias em que valem.</li>
+            <li>A pessoa compra pelo app ou pelo link, sem baixar nada, e recebe um QR code por entrada. Na portaria, cada uma passa uma vez por dia.</li>
+            <li>Torneio cancelado devolve tudo sozinho. Fora isso, só a organização estorna.</li>
+          </ul>
+          <h3>No dia</h3>
+          <ul class="rule-list">
+            <li>Gerar o chaveamento não chama ninguém para a quadra. Cada categoria <b>começa no horário dela</b> ou quando a organização toca em "Começar jogos" (por categoria ou todas).</li>
+            <li><b>Check-in opcional</b> pela câmera, lendo o QR code do ingresso. Ligado, a equipe sem check-in quando chega a vez do jogo perde por <b>W.O.</b>; quem chega atrasado faz o check-in e joga dali para frente.</li>
+            <li>Chaveamento com <b>fila por quadra</b>: quando uma quadra libera, o próximo confronto entra nela. Inclua ou tire quadras da categoria a qualquer momento, até com o torneio rolando.</li>
+            <li>O <b>número do jogo</b> (J1, J2…) é a ordem em que ele vai para a quadra.</li>
+            <li><b>Edite o chaveamento</b>: troque duas equipes de lugar na primeira rodada ou entre grupos, enquanto o jogo não tem placar. As equipes envolvidas são avisadas.</li>
+            <li>A aba <b>Quadras</b> mostra o jogo de cada quadra, os próximos da fila e os já jogados, para quem acompanha o torneio.</li>
+            <li>O app avisa quando a configuração da categoria não fecha com as equipes inscritas, antes de gerar o chaveamento. <b>"Gerar de todas"</b> sorteia as categorias prontas e avisa quem está travando as outras.</li>
+          </ul>
+          <h3>Placar</h3>
+          <ul class="rule-list">
+            <li>Placar com a <b>regra de cada esporte</b> (gols, pontos ou sets) e desempate automático por modalidade. Dá para jogar <b>sem 2 de vantagem</b> e, no beach tennis, tênis e padel, <b>por pontos</b> em vez de games. Errou? <b>Corrija o placar</b> enquanto a categoria não encerra.</li>
+            <li><b>Mesa do placar</b>: cada árbitro pega a sua quadra no celular, toca em "Iniciar partida" e marca ponto a ponto, até com a <b>tela bloqueada</b>. Funciona sem internet e manda depois. Em qualquer plano ativo.</li>
+            <li><b>Troque o jogo de quadra</b> num toque; quem joga é avisado. A organização vê qual árbitro está em cada quadra.</li>
+            <li>Escolha o <b>craque do jogo</b> ao lançar o placar; a categoria destaca com a coroa quem foi escolhido mais vezes.</li>
+            <li>Passada a data de fim, jogos sem placar são anulados. No mata-mata, a organização escolhe quem avança.</li>
+            <li>O torneio é <b>finalizado</b> quando todas as categorias encerram, ou no dia seguinte à data de fim. O chat de cada categoria fecha 48 horas depois do fim e é apagado.</li>
+          </ul>
+          <h3>Dinheiro do torneio</h3>
+          <ul class="rule-list">
+            <li>Veja o recebido pelo app, o que foi pago por fora, a arrecadação estimada e quanto foi dado de desconto.</li>
+            <li>Lance os <b>patrocínios</b> que entraram e as <b>despesas</b> (troféu e medalha, brinde, uniforme, arbitragem, estrutura e outras), recebidos, pagos ou previstos. O torneio mostra o resultado. Só a gestão da arena e o organizador do torneio veem e lançam.</li>
+            <li>Baixe o <b>relatório do torneio em PDF</b>, com inscrições, dinheiro e resultado.</li>
           </ul>
           <p>A regra de cada formato, placar e desempate está em <a href="/regras#torneios">Regras</a>.</p>
         </article>
@@ -448,11 +603,12 @@
         <article class="legal-section">
           <h2><span>02</span>Capitão da equipe</h2>
           <ul class="rule-list">
-            <li>Crie a equipe numa categoria e convide colegas, pela busca ou por e-mail.</li>
-            <li>Aprove ou recuse os <b>pedidos de entrada</b> de quem quer jogar com você.</li>
+            <li>Crie a equipe numa categoria e convide colegas, pela busca, por e-mail ou mandando o <b>link da equipe</b>, que já entra confirmado.</li>
+            <li>Parceiro sem conta? Cadastre com nome, e-mail, gênero e nível e pague a inscrição dele junto com a sua.</li>
+            <li>Aprove ou recuse os <b>pedidos de entrada</b> e os pedidos de quem quer trocar de equipe para a sua. Deixe a equipe aberta para aparecer para quem procura parceiro.</li>
             <li>Dupla leva o nome dos dois ("Bia e Carla"); de 3 atletas para cima, você escolhe o nome.</li>
             <li>Até o chaveamento, tire um integrante ou <b>passe a capitania</b> para outro confirmado.</li>
-            <li>Acompanhe quem já aceitou, pagou e fez check-in.</li>
+            <li>Acompanhe quem já aceitou, pagou, escolheu o uniforme e fez check-in.</li>
           </ul>
         </article>
 
@@ -460,9 +616,13 @@
           <h2><span>03</span>Atleta inscrito</h2>
           <ul class="rule-list">
             <li>Aceite o convite ou peça para entrar numa equipe. O app confere se você pode jogar na categoria (nível, gênero e idade).</li>
-            <li>Pague a inscrição pelo app e receba o ingresso com QR code, que também pode ser aberto na horizontal. Na categoria que repassa a taxa do app, o preço mostrado já inclui a taxa.</li>
-            <li>Com a equipe completa e paga, aguarde a aprovação da organização. Até o chaveamento, dá para sair da equipe; quem pagou pelo app recebe o estorno.</li>
-            <li>Acompanhe chaveamento, confrontos, classificação e o ranking da categoria, e receba avisos de "Sua vez na quadra", fim da fase de grupos e disputa de 3º lugar.</li>
+            <li><b>Procurando parceiro</b>: antes de criar a sua equipe, veja as equipes com vaga em que você pode entrar. Pague a sua inscrição e o pedido chega ao capitão; recusado, você segue inscrito e pede em outra.</li>
+            <li><b>Jogue comigo</b>: contrate um atleta que cobra para fazer dupla. Ele aceita o pedido, você paga e a equipe é formada. Se alguém sair antes do chaveamento, tudo volta.</li>
+            <li>Pague a inscrição pelo app, ou a sua e a do parceiro <b>num pagamento só</b>, e receba o ingresso com QR code, que também abre na horizontal. Na categoria que repassa a taxa do app, o preço mostrado já inclui a taxa.</li>
+            <li>Escolha o <b>uniforme</b> antes de pagar, até o prazo da arena.</li>
+            <li>Quer jogar com outra dupla? Peça para <b>trocar de equipe</b> até o chaveamento: a inscrição paga vai junto, sem estorno.</li>
+            <li>Com a equipe completa e paga, aguarde a aprovação da organização. Até o chaveamento, dá para sair da equipe, a não ser que a organização tenha travado a saída. O estorno segue a regra dela, que aparece na tela da equipe.</li>
+            <li>Acompanhe chaveamento, confrontos, classificação, a aba Quadras e o ranking da categoria. Receba os avisos de "Sua vez na quadra", fim da fase de grupos e disputa de 3º lugar, e converse no chat da categoria.</li>
           </ul>
         </article>
 
@@ -471,14 +631,153 @@
           <ul class="rule-list">
             <li>Convidado pela arena por e-mail. Ao entrar no app, os torneios dele aparecem em "Torneios que modero".</li>
             <li>Pode ser convidado a qualquer momento, inclusive no dia e durante o torneio, até ele ser encerrado.</li>
-            <li>Lança e corrige o placar dos confrontos, set a set nos esportes de set, escolhe o craque do jogo, faz o check-in, aprova e remove equipes e decide quem avança num confronto anulado.</li>
+            <li>Começa os jogos, usa a mesa do placar, lança e corrige o placar (set a set nos esportes de set), escolhe o craque do jogo, faz o check-in, edita o chaveamento, muda jogo de quadra e decide quem avança num confronto anulado. Aprovar inscrição, remover equipe e gerar Pix são da arena e do organizador do torneio.</li>
+            <li>Tem tutorial: veja a <a href="/tutoriais/arbitro">mesa do placar e a tela de bloqueio</a>.</li>
           </ul>
         </article>
 
         <article class="legal-section">
-          <h2><span>05</span>Página ao vivo</h2>
+          <h2><span>05</span>Prova de corrida e caminhada</h2>
           <ul class="rule-list">
-            <li>Qualquer pessoa acompanha o torneio <b>pelo navegador, sem conta</b>: chaveamento, placares, sets de cada jogo e disputa de 3º lugar.</li>
+            <li>Corrida e caminhada entram no torneio no formato <b>prova</b>: sem chaveamento, placar nem quadra. Qualquer arena com essas modalidades cria prova, a assessoria inclusive.</li>
+            <li>Cada categoria é uma distância, <b>individual</b> ou <b>revezamento</b> em dupla (cada um corre uma perna e vale o tempo da dupla).</li>
+            <li>Inscrição completa e paga já vale, sem aprovação. O <b>número de peito</b> sai quando o pagamento cai, em sequência, sem repetir na prova.</li>
+            <li>A <b>retirada de kit</b> é o check-in, pelo QR code do ingresso ou pelo número. A prova mostra o percurso e os itens do kit.</li>
+            <li>Lote, uniforme, Pix, cartão e estorno funcionam como nos outros torneios. No navegador, a organização exporta a lista de inscritos para a cronometragem.</li>
+          </ul>
+        </article>
+
+        <article class="legal-section">
+          <h2><span>06</span>Página ao vivo</h2>
+          <ul class="rule-list">
+            <li>Qualquer pessoa acompanha o torneio <b>pelo navegador, sem conta</b>: chaveamento, placares, sets de cada jogo, número de cada jogo e disputa de 3º lugar. Dá para seguir uma equipe e entrar no bolão ali mesmo.</li>
+            <li>Um dia depois do fim, a página ao vivo mostra a capa, o nome e o <b>campeão de cada categoria</b>. Vale para torneio público.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- ASSESSORIA -->
+      <div class="rules-part" id="assessoria">
+        <div class="rules-part-head">
+          <span class="eyebrow"><span class="dot"></span> Parte 5</span>
+          <h2>Assessoria</h2>
+          <p>Para assessorias de corrida e caminhada: alunos, planilha de treino, acompanhamento e provas, sem quadra nem reserva.</p>
+        </div>
+
+        <article class="legal-section">
+          <h2><span>01</span>Conta de assessoria</h2>
+          <ul class="rule-list">
+            <li>Conta própria para corrida e caminhada, com CNPJ ou CPF: alunos, planos, provas, treinos em grupo e desafios.</li>
+            <li>O plano do aluno é a planilha, sem limite de aulas por semana. Ele paga a mensalidade por Pix ou cartão, com as mesmas regras de atraso e bloqueio das arenas.</li>
+            <li>Na Início, a assessoria aparece junto das arenas em "Perto de você"; no Buscar, ela tem a própria seção.</li>
+            <li>Os professores da equipe acompanham os alunos atribuídos a eles e os dos grupos de que são responsáveis.</li>
+          </ul>
+        </article>
+
+        <article class="legal-section">
+          <h2><span>02</span>Planilha de treino</h2>
+          <ul class="rule-list">
+            <li>Monte a planilha da turma de uma vez, por grupo, ou a de cada aluno. O professor monta só a dos alunos dele.</li>
+            <li><b>Libere a semana</b> pelo botão ou no automático, no dia e hora que você escolher. Cada liberação avisa o aluno.</li>
+            <li>O aluno pode mudar o treino de dia dentro da semana; o professor é avisado e pode desfazer, e a assessoria pode desligar essa opção.</li>
+            <li>O <b>calendário</b> mostra, em cada dia, quantos alunos têm treino, quantos fizeram, fizeram parte, não fizeram ou ainda vão fazer. Abra o dia para ver aluno por aluno.</li>
+            <li>Marque o <b>encontro do grupo</b> com dia, hora, local e o treino do dia, uma vez ou toda semana até uma data. Os alunos recebem o aviso na criação, na véspera e quando algo muda.</li>
+          </ul>
+        </article>
+
+        <article class="legal-section">
+          <h2><span>03</span>Treino feito e Central de Atenção</h2>
+          <ul class="rule-list">
+            <li>O treino do relógio (Apple Saúde, Health Connect, Polar ou arquivo) se encaixa no treino planejado do dia, com tempo, distância e frequência cardíaca, se o aluno compartilhar com a assessoria. Sem relógio, ele marca "Fiz este treino".</li>
+            <li>O aluno dá uma <b>nota de esforço</b> de 0 a 10 e pode avisar que sentiu dor. Nota alta ou dor avisa o professor, que marca como visto ou responde.</li>
+            <li>A <b>Central de Atenção</b> reúne quem sentiu dor ou deu esforço alto, quem fez menos da metade da semana passada, quem sumiu há 7 dias, quem está sem treino para a semana seguinte e quem está com a mensalidade atrasada. O professor vê só os alunos dele.</li>
+          </ul>
+        </article>
+
+        <article class="legal-section">
+          <h2><span>04</span>Carga e tiro a tiro</h2>
+          <ul class="rule-list">
+            <li>A <b>carga</b> de cada treino vem da nota de esforço e dos minutos. O professor vê o gráfico e a relação entre a última semana e as quatro anteriores; quem passa do limite entra na Central de Atenção.</li>
+            <li>O aluno vê só a carga da semana.</li>
+            <li><b>Tiro a tiro</b>: no treino gravado no relógio, cada passo da planilha mostra o ritmo e a frequência cardíaca média, comparados com a zona. O professor ajusta onde começou o primeiro tiro depois do aquecimento.</li>
+          </ul>
+        </article>
+
+        <article class="legal-section">
+          <h2><span>05</span>Testes, PAR-Q e provas</h2>
+          <ul class="rule-list">
+            <li>Marque um treino como <b>teste de 3 km ou de 30 minutos</b>. Quando o resultado chega, o app propõe as zonas de ritmo e de frequência cardíaca, e o professor ajusta e aplica.</li>
+            <li><b>PAR-Q</b>: questionário de saúde com 7 perguntas, válido por 12 meses, com atestado opcional. Um "sim" avisa o professor. A assessoria pode exigir o questionário para liberar os treinos.</li>
+            <li><b>Provas do aluno</b>: principal, preparatória ou de treino, cadastradas por ele ou por quem monta a planilha. A inscrição paga numa prova do Desafiaê entra sozinha.</li>
+            <li>A Central de Atenção avisa PAR-Q com "sim" ou vencido e prova principal chegando sem tempo-alvo.</li>
+          </ul>
+        </article>
+
+        <article class="legal-section">
+          <h2><span>06</span>Chat do grupo e desafio de missões</h2>
+          <ul class="rule-list">
+            <li>Abra um <b>chat para cada grupo</b> da planilha, com mensagens, enquetes e reações. Entram os alunos do grupo, o professor do grupo e a equipe da assessoria, que fala com o nome da assessoria.</li>
+            <li>Quem sai do grupo deixa de ver o chat na hora. Ao liberar a semana, o chat recebe uma mensagem com o período, sem notificação a mais.</li>
+            <li>Crie um <b>desafio de missões</b> com uma missão por dia, pontos, ranking e prêmios. Os alunos cumprem pelo relógio ou marcam à mão. Pode ser grátis ou pago, com uniforme, e aberto a quem não é aluno.</li>
+          </ul>
+        </article>
+
+        <article class="legal-section">
+          <h2><span>07</span>Planos da assessoria</h2>
+          <ul class="rule-list">
+            <li>Na assessoria, <b>tudo vale em qualquer plano ativo</b>: planilha, provas, financeiro, extrato, temporada e análise.</li>
+            <li>O plano muda o número de <b>alunos ativos</b>: Start até 20, Básico até 50, Premium até 100 e Elite até 200. Ao chegar no limite, o app só avisa. Acima disso, o limite é combinado com o Desafiaê.</li>
+            <li>A assessoria não tem unidades.</li>
+          </ul>
+          <p>Os valores de cada plano aparecem no app, na hora de assinar.</p>
+        </article>
+      </div>
+
+      <!-- FOTOGRAFO -->
+      <div class="rules-part" id="fotografo">
+        <div class="rules-part-head">
+          <span class="eyebrow"><span class="dot"></span> Parte 6</span>
+          <h2>Fotógrafo</h2>
+          <p>Para quem fotografa e filma torneios e eventos e quer vender direto para os atletas.</p>
+        </div>
+
+        <article class="legal-section">
+          <h2><span>01</span>Conta e perfil</h2>
+          <ul class="rule-list">
+            <li>Conta própria de fotógrafo, ao lado da de atleta e da de arena, criada no app ou no navegador.</li>
+            <li>No computador, o painel faz o mesmo que o app: criar pasta, enviar arrastando os arquivos, publicar, ver as vendas e editar o perfil.</li>
+            <li>Perfil público com foto, Instagram, um texto "Sobre você", as modalidades que você fotografa e as suas pastas publicadas. O perfil abre no navegador, sem login, pelo link de compartilhar.</li>
+            <li>Os atletas acham você em Buscar › Atletas › Fotógrafos, pelo nome ou pela cidade, filtrando pela modalidade.</li>
+          </ul>
+        </article>
+
+        <article class="legal-section">
+          <h2><span>02</span>Pastas e preços</h2>
+          <ul class="rule-list">
+            <li>Crie uma pasta de qualquer torneio publicado, sem precisar de aprovação da arena, ou de um evento livre, com nome, data, modalidade e local.</li>
+            <li>Defina o preço da foto, do vídeo e do pacote (tudo em que a pessoa aparece) e <b>faixas de desconto</b> por quantidade.</li>
+            <li>Para publicar à venda, conecte o seu Mercado Pago e aceite o termo de direito de imagem.</li>
+            <li><b>Pasta grátis</b>: libere tudo de graça, sem precisar do Mercado Pago. Quem baixa deixa o nome e o WhatsApp, e você vê a lista.</li>
+            <li>As prévias saem pequenas e com a marca d'água do Desafiaê, aplicada antes do envio. Na pasta à venda, o arquivo original só é liberado depois de pago.</li>
+          </ul>
+        </article>
+
+        <article class="legal-section">
+          <h2><span>03</span>Venda e reconhecimento facial</h2>
+          <ul class="rule-list">
+            <li>Quem ligou o reconhecimento facial e aparece numa pasta publicada recebe um aviso com o link, uma vez por pasta. As fotos são buscadas rosto a rosto; os vídeos, pelos atletas cadastrados.</li>
+            <li>A compra é feita no navegador, por Pix ou cartão. A sua parte cai no seu Mercado Pago, já sem a taxa do app, de 5%.</li>
+            <li>Quem compra não precisa ter conta. Você vê o nome, o WhatsApp e o que cada um levou.</li>
+            <li>Os rostos das fotos são apagados 30 dias depois do evento.</li>
+          </ul>
+        </article>
+
+        <article class="legal-section">
+          <h2><span>04</span>Painel do fotógrafo</h2>
+          <ul class="rule-list">
+            <li>O <b>resumo do mês</b>: quanto entrou para você, as vendas, os atletas encontrados e quantos deles compraram.</li>
+            <li>Quantos compraram em cada pasta e quando termina a busca por rosto de cada uma.</li>
+            <li>Os <b>torneios da sua cidade</b> para fotografar.</li>
           </ul>
         </article>
       </div>
@@ -512,6 +811,10 @@
           var on = t.dataset.tab === id;
           t.classList.toggle('is-active', on);
           t.setAttribute('aria-selected', String(on));
+          // no celular a barra de abas rola: traz a aba ativa para a vista
+          if (on && t.parentNode.scrollWidth > t.parentNode.clientWidth) {
+            t.parentNode.scrollLeft = t.offsetLeft - t.parentNode.offsetLeft - (t.parentNode.clientWidth - t.offsetWidth) / 2;
+          }
         });
       }
 
@@ -531,6 +834,8 @@
       });
       window.addEventListener('hashchange', function () { fromHash(true); });
       fromHash(!!location.hash);
+      // a fonte muda a largura das abas: recentra a ativa depois de carregar
+      window.addEventListener('load', function () { fromHash(false); });
     })();
   </script>
 </body>

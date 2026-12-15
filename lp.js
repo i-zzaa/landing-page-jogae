@@ -22,6 +22,9 @@
     { n: 'Tênis de Mesa', f: '1x1', placar: 'Melhor de 5 sets até 11 pontos, com 2 de vantagem', empate: 'Não existe: todo jogo tem vencedor.' },
     { n: 'Hyrox', marca: true, como: 'Cada um faz a prova por si, onde e quando quiser, e lança o próprio tempo.', formatos: 'Individual Open, Individual Pro ou simulado', vence: 'O menor tempo lançado até a data limite.' },
     { n: 'CrossFit', marca: true, como: 'Todo mundo faz o mesmo WOD e lança a própria marca.', formatos: 'For Time, AMRAP ou carga máxima', vence: 'A melhor marca. Quem fez RX fica na frente de quem fez Scaled.' },
+    { n: 'Caminhada', grande: 'Prova', sub: 'prova com número de peito', linhas: [['Como funciona', 'A arena ou a assessoria monta a prova, você se inscreve e paga pelo app ou pelo navegador.'], ['Formatos', 'Uma distância por categoria, individual ou revezamento em dupla.'], ['Quem vence', 'O menor tempo na distância, medido pela cronometragem da prova.']] },
+    { n: 'Wakesurf', grande: 'Nota', sub: 'nota de juízes', linhas: [['Como funciona', 'O atleta entra sozinho na água e um painel de juízes dá a nota de cada passada.'], ['Formatos', 'Baterias ou bateria única. Padrão: 2 passadas de 45 s, 3 quedas e 3 juízes.'], ['Quem vence', 'A maior nota: média dos juízes, ou sem a maior e a menor quando há 3 juízes ou mais.']] },
+    { n: 'Wakeboard', grande: 'Nota', sub: 'nota de juízes', linhas: [['Como funciona', 'O atleta entra sozinho na água, no barco ou no cabo, e um painel de juízes dá a nota.'], ['Formatos', 'Baterias ou bateria única. Padrão: 2 passadas de 45 s, 3 quedas e 3 juízes.'], ['Quem vence', 'A maior nota: média dos juízes, ou sem a maior e a menor quando há 3 juízes ou mais.']] },
   ];
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -38,12 +41,13 @@
     function mostra(i) {
       var s = SPORTS[i];
       chips.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.i) === i)); });
-      var linhas = s.marca
+      var linhas = s.linhas || (s.marca
         ? [['Como funciona', s.como], ['Formatos', s.formatos], ['Quem vence', s.vence]]
-        : [['Formato sugerido', s.f], ['Placar em torneio', s.placar], ['Empate', s.empate]];
+        : [['Formato sugerido', s.f], ['Placar em torneio', s.placar], ['Empate', s.empate]]);
+      var grande = s.grande || (s.marca ? 'Marca' : s.f), sub = s.sub || (s.marca ? 'desafio de marca' : '');
       ficha.classList.remove('troca'); void ficha.offsetWidth; ficha.classList.add('troca');
-      ficha.innerHTML = '<p class="grande num">' + esc(s.marca ? 'Marca' : s.f) + '</p>' +
-        '<h3>' + esc(s.n) + (s.marca ? '<small>desafio de marca</small>' : '') + '</h3>' +
+      ficha.innerHTML = '<p class="grande num">' + esc(grande) + '</p>' +
+        '<h3>' + esc(s.n) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</h3>' +
         '<dl>' + linhas.map(function (l) { return '<div><dt>' + esc(l[0]) + '</dt><dd>' + esc(l[1]) + '</dd></div>'; }).join('') + '</dl>';
     }
     chips.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) mostra(Number(b.dataset.i)); });
