@@ -1,0 +1,25 @@
+assessoria-de-corrida.html
+  s_bd381cdbb4dae0::t_7fe44a90f7b8c2 81,89-105,145,155,163-166,182,197-200
+fotos-de-eventos.html
+  s_bd381cdbb4dae0::t_e9e5585b4bd575 57,65,73,81-97,131,147,151,153-158,185-190
+pagamentos.html
+  s_bd381cdbb4dae0::t_faffcdc57a156b 6,50,68-69,79,81,84-85,87,98-104,106-107,112-113,115-117,129-132,134-136,141-145,147,153,158,169,209-214,232-239,245-246,253,261
+sitemap.xml
+  s_bd381cdbb4dae0::t_a8de9bcfdeac8b 35,83,89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "935d33f4f5f9a2a45900f7d407d8fb807a3debc0",
+  "prompts": {},
+  "sessions": {
+    "s_bd381cdbb4dae0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3cbe7092-06c5-4f42-97a5-2031174a02f3",
+        "model": "unknown"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
