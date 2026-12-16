@@ -1,0 +1,19 @@
+funcionalidades.html
+  s_bd381cdbb4dae0::t_a4fa114cb2cac9 353,507
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "f441a157666102e37374482b4773fa09d2ad0890",
+  "prompts": {},
+  "sessions": {
+    "s_bd381cdbb4dae0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3cbe7092-06c5-4f42-97a5-2031174a02f3",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
