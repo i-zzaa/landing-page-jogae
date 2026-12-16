@@ -1,0 +1,23 @@
+funcionalidades.html
+  s_bd381cdbb4dae0::t_2b476e9e9ac693 353,507,550
+sitemap.xml
+  s_bd381cdbb4dae0::t_ebb01075358cbc 23,41
+termos.html
+  s_bd381cdbb4dae0::t_284a179203675f 52,91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "9102a34dc833c5b7e547214228ef04fb5a3402cc",
+  "prompts": {},
+  "sessions": {
+    "s_bd381cdbb4dae0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3cbe7092-06c5-4f42-97a5-2031174a02f3",
+        "model": "unknown"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
