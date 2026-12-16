@@ -1,0 +1,27 @@
+manual/arena/torneio-conta.html
+  s_e6775f1667de96::t_7307569212d97d 1-85
+manual/index.html
+  s_e6775f1667de96::t_4e498c38d9f3c1 88
+manual/kit.js
+  s_e6775f1667de96::t_96370a0e32e2e0 21
+manual/arena/financeiro.html
+  s_e6775f1667de96::t_b642f5d538170c 127-128,783-784
+manual/arena/torneio.html
+  s_e6775f1667de96::t_f0efdb8db94d00 377,386,392,410,648,1799,1810
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "6cb3a3bb22e0032da41f57510afdf3475899b476",
+  "prompts": {},
+  "sessions": {
+    "s_e6775f1667de96": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0d82acc4-7924-442b-9e4c-1b09b5e2ef50",
+        "model": "unknown"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
