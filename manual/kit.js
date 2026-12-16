@@ -18,6 +18,7 @@
       ['escala', 'Escala da equipe'],
       ['torneio', 'Torneios'],
       ['torneio-inscricoes', 'Torneio: inscrições, uniforme e dinheiro'],
+      ['torneio-conta', 'Torneio: conta que recebe'],
       ['torneio-rotativo', 'Torneio: duplas rotativas'],
       ['torneio-substituir', 'Torneio: substituir um atleta'],
       ['torneio-jogos', 'Torneio: o dia dos jogos'],
