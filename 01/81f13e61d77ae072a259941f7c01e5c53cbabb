@@ -1,0 +1,21 @@
+pagamentos.html
+  s_bd381cdbb4dae0::t_274114c8dde00b 86,100,103,120-128,256
+sitemap.xml
+  s_bd381cdbb4dae0::t_cbdab8b4afd2c5 29,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "0181f13e61d77ae072a259941f7c01e5c53cbabb",
+  "prompts": {},
+  "sessions": {
+    "s_bd381cdbb4dae0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3cbe7092-06c5-4f42-97a5-2031174a02f3",
+        "model": "unknown"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
