@@ -1,0 +1,21 @@
+manual/arena/torneio-mesa.html
+  s_9438dcc62bd108::t_9d7545ddb27f24 181,285
+regras.html
+  s_9438dcc62bd108::t_a2b91d0cf18ed6 334-335
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "07b89e2dd538fb7291d825f836bbddc757c41035",
+  "prompts": {},
+  "sessions": {
+    "s_9438dcc62bd108": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8b0cbed8-f5bb-4ab7-b9ce-1f2585158055",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
