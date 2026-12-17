@@ -1,0 +1,21 @@
+regras.html
+  s_327892b90de622::t_69115b10f2f3f5 284-286
+sitemap.xml
+  s_327892b90de622::t_a96528752fbaa9 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "7abe7973e17062e9c34761a8eecbc7c39c97ae62",
+  "prompts": {},
+  "sessions": {
+    "s_327892b90de622": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "901478f7-9f2e-4cad-9ab8-1d5ec8d555af",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
