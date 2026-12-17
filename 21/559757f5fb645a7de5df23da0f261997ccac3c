@@ -1,0 +1,19 @@
+manual/arena/torneio.html
+  s_473907e5cffcd7::t_3ee0e9c22a4336 403,699,1828
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "21559757f5fb645a7de5df23da0f261997ccac3c",
+  "prompts": {},
+  "sessions": {
+    "s_473907e5cffcd7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_473907e5cffcd7",
+        "model": "unknown"
+      },
+      "human_author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
