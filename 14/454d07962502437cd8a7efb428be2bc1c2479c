@@ -1,0 +1,14 @@
+regras.html
+  h_a0172a54fbbd95 127-132,174,201,222,224,349-350,476
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "14454d07962502437cd8a7efb428be2bc1c2479c",
+  "prompts": {},
+  "humans": {
+    "h_a0172a54fbbd95": {
+      "author": "C1321644 Isa Andressa Novaes Menezes <c1321644@interno.bb.com.br>"
+    }
+  }
+}
